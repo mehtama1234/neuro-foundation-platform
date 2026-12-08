@@ -1,21 +1,51 @@
-# NeuroFlow Platform
+# NeuroFlow Platform (`v0.2`)
 
-An end-to-end, first-principles **multimodal TD-fNIRS + EEG brain foundation model & biomarker platform**, built around the measurement physics of Kernel Flow / Flow 2e and state-of-the-art 2024–2026 brain foundation architectures (CBraMod, Brain-OF, LaBraM, NeurIPT).
+**First-Principles Multimodal TD-fNIRS + EEG Brain Foundation Model, Optical Physics Engine, Real OpenNeuro Kernel Flow 2 Benchmarks, and Signal Desk UI.**
 
-## Architecture Layers
-1. **Physics & Optical Engine (`src/neuroflow/physics/dtof.py`)** — Analytical time-domain diffusion Green's function for photon Distributions of Time of Flight (DTOFs), statistical moments ($m_0, m_1, m_2$), dual-wavelength (690 nm / 850 nm) $\Delta\text{HbO}/\Delta\text{HbR}$ chromophore inversion, and canonical double-gamma HRF neurovascular coupling.
-2. **SNIRF & MNI Canonicalizer (`src/neuroflow/data/`)** — Native HDF5 `.snirf` loader compatible with Kernel Flow 2 OpenNeuro datasets (`ds005927`, `ds006545`), automated physics QC gate (cardiac SNR, flatline/photon-count checks), 3D MNI coordinate projection, and a physics-grounded simultaneous EEG + TD-fNIRS generator.
-3. **NeuroFlow-FM (`src/neuroflow/models/neuroflow_fm.py`)** — Multimodal PyTorch foundation model combining:
-   - Continuous 3D MNI Fourier+MLP positional encoding
-   - Any-resolution EEG (temporal-spectral) & TD-fNIRS (depth-resolved moment/hemodynamic) patch tokenizers
-   - Criss-Cross factorized Spatial-Temporal Transformer + Modality-Aware Sparse MoE FFN
-   - Tri-objective self-supervised pretraining: Masked Temporal-Frequency Reconstruction + HRF-Lagged Cross-Modal Neurovascular Alignment + Subject-Disentanglement Contrastive Loss
-4. **Biomarker & Reliability Suite (`src/neuroflow/eval/metrics.py`)** — Strict subject-disjoint splits, Intraclass Correlation Coefficient ($\text{ICC}(2,1)$ / $\text{ICC}(3,1)$), Brain-Age MAE, and ROC-AUC clinical probes.
-5. **Research Knowledge Base (`research/paper_notes.md`)** — End-to-end first-principles dissection of Kernel Flow, Flow2 Reliability, MCI Biomarker, and SOTA brain foundation model papers.
+> Inspired by the measurement physics of **Kernel Flow / Flow 2e** (picosecond Time-Domain fNIRS + active dry EEG) and 2024–2026 brain foundation architectures (**CBraMod**, **Brain-OF**, **LaBraM**, **NeurIPT**, and the 67-dataset MNI corpus `arXiv:2610.40277`).
+
+---
+
+## Verified Benchmark Highlights
+
+| Benchmark / Dataset | Metric | Baseline / Raw | **NeuroFlow-FM v0.2** | Split Policy |
+| :--- | :--- | :---: | :---: | :--- |
+| **Simultaneous EEG + TD-fNIRS** (24 subj × 2 sess) | Trait Subspace $\text{ICC}(2,1)$ | `0.030` (v0.1) | **`0.997`** *(State: `0.036`)* | Strict Subject-Disjoint |
+| **Simultaneous EEG + TD-fNIRS** | Unseen-Subject MCI ROC-AUC | `0.859` (v0.1) | **`1.000`** | Strict Subject-Disjoint |
+| **Simultaneous EEG + TD-fNIRS** | Unseen-Subject Brain-Age MAE | `13.87 yrs` | **`11.05 yrs`** | Strict Subject-Disjoint |
+| **Real Human Kernel Flow 2 (`ds005927`, 394.7 MB)** | 3-Class Task Decoding (`breathhold`, `fingertapping`, `auditory`) | `33.3%` chance | **`45.8%` Acc / `0.513` Macro-F1** | Chronological 75/25 Tail |
+| **Real Human Kernel Flow 2 (`ds006545`, 1.84 GB)** | Zero-Shot Cross-Visit $\text{ICC}(2,1)$ (75th pct, raw moments) | `0.307` (raw) | **`0.656`** *(median `0.268` vs `0.027`)* | Multi-Visit Cross-Session |
+
+---
+
+## Documentation & Deep Dives
+- **[System Architecture & Mermaid Diagrams](docs/ARCHITECTURE.md)** — Full 5-layer system topology, tensor/MoE dataflow, optical physics sequence, and API contracts.
+- **[Technical Research Report](docs/NEUROFLOW_TECHNICAL_REPORT.md)** — Publication-grade report covering first-principles equations, Trait/State disentanglement, and real OpenNeuro results.
+- **[Paper Dissection Knowledge Base](research/paper_notes.md)** — Structured technical breakdown of Kernel Flow (`PMC8765296`), Flow 2 (`ds005927`, `ds006545`), MCI (*npj Dementia* 2025), `arXiv:2610.40277`, `Brain-OF`, `CBraMod`, and `LaBraM`.
+
+---
 
 ## Quickstart
+
+### 1. Python Platform, Tests & Real OpenNeuro Benchmarks
 ```powershell
 uv sync
-uv run pytest -v
-uv run python scripts/run_end_to_end_demo.py
+uv run pytest -v                              # 8/8 unit & integration tests
+uv run python scripts/run_end_to_end_demo.py  # Subject-Balanced v0.2 Trait/State benchmark
+uv run python scripts/fetch_all_flow2.py      # Download real Kernel Flow 2 ds005927 (.snirf)
+uv run python scripts/run_real_flow2_benchmark.py
+```
+
+### 2. NeuroFlow Signal Desk Frontend (React + Three.js + `@mehtama1234/signal-desk-ui`)
+```powershell
+cd apps/neuroflow-desk
+npm install
+npm run dev     # Launches http://localhost:5178
+npm run build   # Strict tsc --noEmit + production Vite bundle
+```
+
+### 3. (Optional) Live FastAPI Optical Physics Server
+```powershell
+uv add fastapi uvicorn
+uv run uvicorn neuroflow.api.server:app --port 8008 --reload
 ```

@@ -20,6 +20,7 @@ import {
   LineChart,
 } from '@mehtama1234/signal-desk-ui/charts';
 import { CorticalAtlas3D } from './components/CorticalAtlas3D';
+import { LandingPage } from './components/LandingPage';
 import {
   DS6545,
   OPENNEURO,
@@ -40,12 +41,19 @@ interface RecordingRow {
 }
 
 export function App() {
+  const [viewMode, setViewMode] = useState<'landing' | 'workbench'>('landing');
   const [activeTab, setActiveTab] = useState('atlas');
   const [rhoMm, setRhoMm] = useState(30);
   const [muA, setMuA] = useState(0.012);
   const [muSPrime, setMuSPrime] = useState(1.0);
   const [liveDtof, setLiveDtof] = useState<LiveDTOFResult>(() => simulateDTOFLocal(30, 0.012, 1.0));
   const [apiOnline, setApiOnline] = useState(false);
+
+  const openWorkbenchTab = (tab = 'atlas') => {
+    setActiveTab(tab);
+    setViewMode('workbench');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Try live FastAPI optical physics endpoint; gracefully fall back to client analytical engine
   useEffect(() => {
@@ -112,14 +120,38 @@ export function App() {
         name="NeuroFlow Signal Desk"
         homeHref="#top"
         links={[
-          { label: 'Cortical Atlas', href: '#atlas', current: activeTab === 'atlas' },
-          { label: 'Trait/State ICC', href: '#icc', current: activeTab === 'icc' },
-          { label: 'Optical Physics Lab', href: '#physics', current: activeTab === 'physics' },
-          { label: 'Real Flow 2 Data', href: '#real-data', current: activeTab === 'real-data' },
+          { label: 'Overview', href: '#overview', current: viewMode === 'landing' },
+          { label: 'Cortical Atlas', href: '#atlas', current: viewMode === 'workbench' && activeTab === 'atlas' },
+          { label: 'Trait/State ICC', href: '#icc', current: viewMode === 'workbench' && activeTab === 'icc' },
+          { label: 'Optical Physics Lab', href: '#physics', current: viewMode === 'workbench' && activeTab === 'physics' },
+          { label: 'Real Flow 2 Data', href: '#real-data', current: viewMode === 'workbench' && activeTab === 'real-data' },
         ]}
       />
 
+      <div className="nf-mode-bar">
+        <div className="nf-mode-inner">
+          <button
+            type="button"
+            className={`nf-mode-btn ${viewMode === 'landing' ? 'active' : ''}`}
+            onClick={() => setViewMode('landing')}
+          >
+            Executive Landing Page
+          </button>
+          <button
+            type="button"
+            className={`nf-mode-btn ${viewMode === 'workbench' ? 'active' : ''}`}
+            onClick={() => setViewMode('workbench')}
+          >
+            Live Signal Desk Workbench (4 Views)
+          </button>
+        </div>
+      </div>
+
       <main className="nf-main" id="top">
+        {viewMode === 'landing' ? (
+          <LandingPage onEnterWorkbench={openWorkbenchTab} />
+        ) : (
+          <>
         <OpeningBand
           kicker="Neurotechnology · TD-fNIRS + EEG Foundation Model Platform (v0.2)"
           title={
@@ -462,6 +494,8 @@ export function App() {
             ]}
           />
         </section>
+          </>
+        )}
 
         <section className="nf-section" id="boundary">
           <BoundaryNote>
