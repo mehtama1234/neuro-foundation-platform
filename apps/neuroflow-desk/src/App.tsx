@@ -20,6 +20,7 @@ import {
   LineChart,
 } from '@mehtama1234/signal-desk-ui/charts';
 import { CorticalAtlas3D } from './components/CorticalAtlas3D';
+import { InferenceAndScalingTab } from './components/InferenceAndScalingTab';
 import { LandingPage } from './components/LandingPage';
 import {
   DS6545,
@@ -142,7 +143,7 @@ export function App() {
             className={`nf-mode-btn ${viewMode === 'workbench' ? 'active' : ''}`}
             onClick={() => setViewMode('workbench')}
           >
-            Live Signal Desk Workbench (4 Views)
+            Live Signal Desk Workbench (5 Views)
           </button>
         </div>
       </div>
@@ -490,6 +491,11 @@ export function App() {
                     </Card>
                   </div>
                 ),
+              },
+              {
+                id: 'inference',
+                label: '5. Live SNIRF Inference & Scaling Laws',
+                content: <InferenceAndScalingTab />,
               },
             ]}
           />

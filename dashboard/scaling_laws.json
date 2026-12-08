@@ -1,0 +1,51 @@
+{
+  "dataset_id": "ds005927",
+  "empirical_points": [
+    {
+      "n_train_windows": 20,
+      "recon_loss": 1.2453,
+      "accuracy_pct": 62.5,
+      "macro_f1": 0.649,
+      "fraction_pct": 25,
+      "recording_minutes": 5.3
+    },
+    {
+      "n_train_windows": 38,
+      "recon_loss": 0.9797,
+      "accuracy_pct": 37.5,
+      "macro_f1": 0.349,
+      "fraction_pct": 50,
+      "recording_minutes": 10.1
+    },
+    {
+      "n_train_windows": 55,
+      "recon_loss": 0.9629,
+      "accuracy_pct": 33.3,
+      "macro_f1": 0.323,
+      "fraction_pct": 75,
+      "recording_minutes": 14.7
+    },
+    {
+      "n_train_windows": 75,
+      "recon_loss": 0.9245,
+      "accuracy_pct": 50.0,
+      "macro_f1": 0.566,
+      "fraction_pct": 100,
+      "recording_minutes": 20.0
+    }
+  ],
+  "corpus_context": [
+    {
+      "label": "ds005927 Real Flow 2 (this run)",
+      "hours": 0.4
+    },
+    {
+      "label": "67-Dataset Public MNI Corpus (arXiv:2610.40277)",
+      "hours": 1955.0
+    },
+    {
+      "label": "Kernel Target Multimodal Dataset",
+      "hours": 100000.0
+    }
+  ]
+}

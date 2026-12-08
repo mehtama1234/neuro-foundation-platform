@@ -36,6 +36,24 @@
   margin-top: 20px;
 }
 
+.nf-dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 2px dashed rgba(194, 65, 12, 0.45);
+  border-radius: 10px;
+  background: rgba(194, 65, 12, 0.04);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.nf-dropzone input {
+  display: none;
+}
+
 .nf-main {
   max-width: 1240px;
   margin: 0 auto;

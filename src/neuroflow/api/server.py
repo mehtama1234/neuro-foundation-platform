@@ -4,9 +4,14 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import tempfile
 from typing import Any
 import numpy as np
+import torch
 
+from neuroflow.data.flow2_real_dataset import _pair_hbo_hbr_channels
+from neuroflow.data.snirf_loader import load_snirf, normalize_mni_coords, run_optical_qc
+from neuroflow.models.neuroflow_fm import NeuroFlowConfig, NeuroFlowFM
 from neuroflow.physics.dtof import (
     TissueOpticalProps,
     compute_dtof_moments,
@@ -15,11 +20,13 @@ from neuroflow.physics.dtof import (
 )
 
 try:
-    from fastapi import FastAPI
+    from fastapi import FastAPI, File, UploadFile
     from fastapi.middleware.cors import CORSMiddleware
     from pydantic import BaseModel, Field
 except ImportError:  # pragma: no cover - optional server extra
     FastAPI = None  # type: ignore[assignment]
+    File = None  # type: ignore[assignment]
+    UploadFile = Any  # type: ignore[assignment]
     CORSMiddleware = None  # type: ignore[assignment]
     BaseModel = object  # type: ignore[assignment]
     Field = lambda *a, **kw: None  # type: ignore[assignment]
@@ -27,6 +34,7 @@ except ImportError:  # pragma: no cover - optional server extra
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
 DASH_DIR = ROOT_DIR / "dashboard"
+CKPT_PATH = ROOT_DIR / "checkpoints" / "neuroflow_v02_flow2.pt"
 
 
 def _load_json(name: str) -> Any:
@@ -61,6 +69,62 @@ def compute_live_dtof(
         "m0": round(m0, 4),
         "m1_ps": round(m1, 1),
         "std_ps": round(float(np.sqrt(max(m2, 0.0))), 1),
+    }
+
+
+def infer_snirf_file(path: Path) -> dict[str, Any]:
+    """Run Optical QC + NeuroFlow-FM checkpoint inference on a `.snirf` recording."""
+    rec = load_snirf(path)
+    T, C = rec.data.shape
+    n_eval = min(C, 128)
+    qc = run_optical_qc(rec.data[:, :n_eval], fs_hz=rec.fs_hz)
+    finite_snrs = qc.cardiac_snr_db[np.isfinite(qc.cardiac_snr_db) & (qc.cardiac_snr_db > -90)]
+
+    paired, coords_raw = _pair_hbo_hbr_channels(rec.data, rec.channel_coords_mni, rec.data_types, max_spatial_channels=32)
+    coords_mm = coords_raw * 1000.0 if np.max(np.abs(coords_raw)) < 2.0 else coords_raw
+    coords_norm = normalize_mni_coords(coords_mm)
+    paired = np.nan_to_num(paired, nan=0.0, posinf=0.0, neginf=0.0)
+    win_len = min(60, max(15, (paired.shape[-1] // 15) * 15))
+    x = paired[:, :, :win_len]
+    x = np.clip((x - x.mean(axis=-1, keepdims=True)) / (x.std(axis=-1, keepdims=True) + 1e-5), -5.0, 5.0)
+
+    cfg = NeuroFlowConfig(d_model=64, d_trait=32, d_state=32, n_heads=4, n_layers=2, n_experts=4, fnirs_patch_len=15, fnirs_features=2)
+    model = NeuroFlowFM(cfg)
+    ckpt_loaded = False
+    if CKPT_PATH.exists():
+        blob = torch.load(CKPT_PATH, map_location="cpu", weights_only=False)
+        model.load_state_dict(blob["state_dict"], strict=False)
+        ckpt_loaded = True
+    model.eval()
+
+    with torch.no_grad():
+        tok, _ = model.fnirs_tokenizer(torch.from_numpy(x).unsqueeze(0))
+        h, ch_attn = model._encode_stream(
+            tok, torch.from_numpy(coords_norm).unsqueeze(0), modality_id=1, mask=None, return_attn=True
+        )
+        emb = h.mean(dim=(1, 2)).squeeze(0).numpy()
+        attn_np = ch_attn.squeeze(0).numpy()
+
+    top_idx = np.argsort(attn_np)[-5:][::-1]
+    top_channels = [
+        {
+            "channel_rank": int(r + 1),
+            "mni_mm": [round(float(v), 1) for v in coords_mm[idx]],
+            "attention_weight_pct": round(float(attn_np[idx]) * 100.0, 2),
+        }
+        for r, idx in enumerate(top_idx)
+    ]
+
+    return {
+        "filename": path.name,
+        "checkpoint_loaded": ckpt_loaded,
+        "n_channels_raw": int(C),
+        "n_timepoints": int(T),
+        "sampling_rate_hz": round(float(rec.fs_hz), 3),
+        "qc_pass_rate_pct": round(qc.pass_rate * 100.0, 2),
+        "median_cardiac_snr_db": round(float(np.median(finite_snrs)), 2) if len(finite_snrs) else 0.0,
+        "embedding_l2_norm": round(float(np.linalg.norm(emb)), 4),
+        "top_attended_mni_channels": top_channels,
     }
 
 
@@ -106,6 +170,19 @@ def create_app():
             np.array([req.delta_mu_a_850], dtype=np.float64),
         )
         return {"delta_hbo_uM": round(float(hbo[0]), 3), "delta_hbr_uM": round(float(hbr[0]), 3)}
+
+    @app.post("/api/infer/snirf")
+    async def infer_snirf_endpoint(file: UploadFile = File(...)):
+        suffix = Path(file.filename or "upload.snirf").suffix or ".snirf"
+        with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+            tmp.write(await file.read())
+            tmp_path = Path(tmp.name)
+        try:
+            report = infer_snirf_file(tmp_path)
+            report["filename"] = file.filename or "upload.snirf"
+            return report
+        finally:
+            tmp_path.unlink(missing_ok=True)
 
     return app
 

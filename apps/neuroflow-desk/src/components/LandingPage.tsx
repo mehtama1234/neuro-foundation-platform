@@ -165,6 +165,30 @@ export function LandingPage({ onEnterWorkbench }: LandingPageProps) {
           </Card>
         </div>
       </section>
+
+      <section className="nf-section">
+        <Card
+          kicker="Unified Signal Desk OS · Multi-Project Research Ecosystem"
+          title="One shared design system across your frontier science & AI platforms"
+          chips={[
+            'neuro-foundation-platform',
+            'ai-for-sciences',
+            'auralis-voice-os',
+            'meridian',
+            'agentic-enterprise-platform',
+            '@mehtama1234/signal-desk-ui v0.3.0',
+          ]}
+          cta="Open Live SNIRF Inference & Scaling Lab"
+          href="#inference"
+          onClick={(e) => {
+            e.preventDefault();
+            onEnterWorkbench('inference');
+          }}
+        >
+          Built natively on <strong>@mehtama1234/signal-desk-ui</strong> so every research workspace shares
+          accessible WebGL 3D stages, synchronized chart scrubbing, explicit provenance lines, and falsifier gauges.
+        </Card>
+      </section>
     </div>
   );
 }

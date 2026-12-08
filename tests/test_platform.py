@@ -178,3 +178,35 @@ def test_mni_corpus_adapter(tmp_path: Path) -> None:
     assert int(item["channel_mask"].sum()) == 18
 
 
+def test_api_live_dtof_and_snirf_inference(tmp_path: Path) -> None:
+    from neuroflow.api.server import compute_live_dtof, infer_snirf_file
+
+    res = compute_live_dtof(rho_mm=30.0)
+    assert res["m1_ps"] > 500.0
+    assert len(res["time_ps"]) == len(res["dtof"])
+
+    # Create compact synthetic .snirf and verify end-to-end API inference pipeline
+    snirf_path = tmp_path / "api_test.snirf"
+    T, C = 80, 6
+    t = np.arange(T) / 5.0
+    data = np.sin(2 * np.pi * 1.1 * t)[:, None] * np.ones((1, C), dtype=np.float32)
+    with h5py.File(snirf_path, "w") as f:
+        nirs = f.create_group("nirs")
+        d1 = nirs.create_group("data1")
+        d1.create_dataset("time", data=t)
+        d1.create_dataset("dataTimeSeries", data=data)
+        for i in range(C):
+            ml = d1.create_group(f"measurementList{i+1}")
+            ml.create_dataset("sourceIndex", data=1)
+            ml.create_dataset("detectorIndex", data=(i // 2) + 1)
+            ml.create_dataset("dataTypeLabel", data=b"HbO" if i % 2 == 0 else b"HbR")
+        probe = nirs.create_group("probe")
+        probe.create_dataset("sourcePos3D", data=np.array([[0.0, 50.0, 20.0]], dtype=np.float32))
+        probe.create_dataset("detectorPos3D", data=np.array([[10.0, 50.0, 20.0], [-10.0, 50.0, 20.0], [0.0, 60.0, 20.0]], dtype=np.float32))
+
+    report = infer_snirf_file(snirf_path)
+    assert report["n_channels_raw"] == C
+    assert len(report["top_attended_mni_channels"]) >= 1
+
+
+
