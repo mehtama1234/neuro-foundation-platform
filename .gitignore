@@ -15,6 +15,10 @@ data/openneuro/
 *.pt
 *.ckpt
 
+# Node / Frontend
+node_modules/
+apps/*/dist/
+
 # OS
 .DS_Store
 Thumbs.db
