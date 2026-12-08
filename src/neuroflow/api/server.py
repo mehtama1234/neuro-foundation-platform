@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 from pathlib import Path
 import tempfile
@@ -20,13 +21,15 @@ from neuroflow.physics.dtof import (
 )
 
 try:
-    from fastapi import FastAPI, File, UploadFile
+    from fastapi import FastAPI, File, UploadFile, WebSocket, WebSocketDisconnect
     from fastapi.middleware.cors import CORSMiddleware
     from pydantic import BaseModel, Field
 except ImportError:  # pragma: no cover - optional server extra
     FastAPI = None  # type: ignore[assignment]
     File = None  # type: ignore[assignment]
     UploadFile = Any  # type: ignore[assignment]
+    WebSocket = Any  # type: ignore[assignment]
+    WebSocketDisconnect = Exception  # type: ignore[assignment]
     CORSMiddleware = None  # type: ignore[assignment]
     BaseModel = object  # type: ignore[assignment]
     Field = lambda *a, **kw: None  # type: ignore[assignment]
@@ -183,6 +186,37 @@ def create_app():
             return report
         finally:
             tmp_path.unlink(missing_ok=True)
+
+    @app.websocket("/ws/stream")
+    async def ws_live_stream(websocket: WebSocket, speed: float = 2.0):
+        await websocket.accept()
+        trace = _load_json("live_stream_trace.json")
+        if not trace:
+            await websocket.send_json({"error": "No live_stream_trace.json exported yet."})
+            await websocket.close()
+            return
+        fs = float(trace.get("fs_hz", 3.76))
+        dt = max(0.05, (1.0 / fs) / max(speed, 0.25))
+        hbo_frames = trace["hbo_frames"]
+        hbr_frames = trace["hbr_frames"]
+        try:
+            idx = 0
+            while True:
+                f = idx % len(hbo_frames)
+                await websocket.send_json(
+                    {
+                        "frame": f,
+                        "time_sec": round(f / fs, 2),
+                        "hbo": hbo_frames[f],
+                        "hbr": hbr_frames[f],
+                        "mean_hbo": round(float(np.mean(hbo_frames[f])), 3),
+                        "mean_hbr": round(float(np.mean(hbr_frames[f])), 3),
+                    }
+                )
+                idx += 1
+                await asyncio.sleep(dt)
+        except WebSocketDisconnect:
+            return
 
     return app
 

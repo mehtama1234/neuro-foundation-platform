@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" font-family="system-ui,sans-serif">
+  <rect width="600" height="280" fill="#fafaf9"/>
+  <text x="70" y="24" font-size="13" font-weight="700" fill="#1c1917">Fig. 3 — Real Human Kernel Flow 2 (ds005927) Empirical Scaling Law</text>
+  <rect x="70" y="40" width="480" height="195" fill="#fff" stroke="#d6d3d1"/>
+  <polyline fill="none" stroke="#c2410c" stroke-width="2.6" points="98.2,63.7 239.4,178.8 380.6,186.1 521.8,202.7"/>
+  <circle cx="98.2" cy="63.7" r="5" fill="#c2410c"/><text x="98.2" y="51.7" text-anchor="middle" font-size="10" fill="#1c1917">1.245</text><circle cx="239.4" cy="178.8" r="5" fill="#c2410c"/><text x="239.4" y="166.8" text-anchor="middle" font-size="10" fill="#1c1917">0.980</text><circle cx="380.6" cy="186.1" r="5" fill="#c2410c"/><text x="380.6" y="174.1" text-anchor="middle" font-size="10" fill="#1c1917">0.963</text><circle cx="521.8" cy="202.7" r="5" fill="#c2410c"/><text x="521.8" y="190.7" text-anchor="middle" font-size="10" fill="#1c1917">0.924</text>
+  <text x="235" y="262" font-size="11" fill="#57534e">Real Training Data Fraction (25% → 100%)</text>
+</svg>

@@ -3,12 +3,16 @@ import openneuroRaw from '../../../../dashboard/openneuro_real_summary.json';
 import realBenchRaw from '../../../../dashboard/real_flow2_benchmark.json';
 import ds6545Raw from '../../../../dashboard/ds006545_reliability.json';
 import scalingRaw from '../../../../dashboard/scaling_laws.json';
+import ablationRaw from '../../../../dashboard/multimodal_ablation.json';
+import liveTraceRaw from '../../../../dashboard/live_stream_trace.json';
 
 export const TELEMETRY = telemetryRaw;
 export const OPENNEURO = openneuroRaw;
 export const REAL_BENCH = realBenchRaw;
 export const DS6545 = ds6545Raw;
 export const SCALING_LAWS = scalingRaw;
+export const MULTIMODAL_ABLATION = ablationRaw;
+export const LIVE_TRACE = liveTraceRaw;
 
 export interface LiveDTOFResult {
   time_ps: number[];

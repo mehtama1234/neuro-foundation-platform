@@ -209,4 +209,19 @@ def test_api_live_dtof_and_snirf_inference(tmp_path: Path) -> None:
     assert len(report["top_attended_mni_channels"]) >= 1
 
 
+def test_bids_eeg_1020_mni_and_alignment() -> None:
+    from neuroflow.data.bids_eeg_loader import align_eeg_and_fnirs, project_eeg_montage_to_mni
+
+    coords = project_eeg_montage_to_mni(["Fp1", "Fz", "C3", "Cz", "O2"], normalize=True)
+    assert coords.shape == (5, 3)
+    assert np.all(np.abs(coords) <= 1.5)
+
+    eeg = np.zeros((5, 2000), dtype=np.float32)  # 10 s @ 200 Hz
+    fnirs = np.zeros((8, 2, 50), dtype=np.float32)  # 10 s @ 5 Hz
+    eeg_al, fnirs_al = align_eeg_and_fnirs(eeg, eeg_fs=200.0, fnirs=fnirs, fnirs_fs=5.0, target_eeg_fs=100)
+    assert eeg_al.shape == (5, 1000)
+    assert fnirs_al.shape == (8, 2, 50)
+
+
+
 

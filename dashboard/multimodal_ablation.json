@@ -1,0 +1,23 @@
+{
+  "split": "18 train / 6 unseen test subjects",
+  "variants": [
+    {
+      "mode": "eeg_only",
+      "trait_icc_2_1": 0.165,
+      "mci_roc_auc": 0.925,
+      "brain_age_mae": 17.73
+    },
+    {
+      "mode": "fnirs_only",
+      "trait_icc_2_1": 0.228,
+      "mci_roc_auc": 0.556,
+      "brain_age_mae": 22.22
+    },
+    {
+      "mode": "multimodal",
+      "trait_icc_2_1": 0.995,
+      "mci_roc_auc": 1.0,
+      "brain_age_mae": 13.07
+    }
+  ]
+}

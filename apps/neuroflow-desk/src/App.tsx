@@ -22,6 +22,7 @@ import {
 import { CorticalAtlas3D } from './components/CorticalAtlas3D';
 import { InferenceAndScalingTab } from './components/InferenceAndScalingTab';
 import { LandingPage } from './components/LandingPage';
+import { LiveOperatorConsole } from './components/LiveOperatorConsole';
 import {
   DS6545,
   OPENNEURO,
@@ -143,7 +144,7 @@ export function App() {
             className={`nf-mode-btn ${viewMode === 'workbench' ? 'active' : ''}`}
             onClick={() => setViewMode('workbench')}
           >
-            Live Signal Desk Workbench (5 Views)
+            Live Signal Desk Workbench (6 Views)
           </button>
         </div>
       </div>
@@ -496,6 +497,11 @@ export function App() {
                 id: 'inference',
                 label: '5. Live SNIRF Inference & Scaling Laws',
                 content: <InferenceAndScalingTab />,
+              },
+              {
+                id: 'operator',
+                label: '6. Live Operator Console & Ablation',
+                content: <LiveOperatorConsole />,
               },
             ]}
           />
