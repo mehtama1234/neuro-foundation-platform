@@ -1,0 +1,103 @@
+{
+  "dataset_id": "ds005927",
+  "files": [
+    {
+      "filename": "sub-001_task-breathhold_nirs.snirf",
+      "task": "breathhold",
+      "n_channels_raw": 3240,
+      "n_channels_paired": 32,
+      "n_timepoints": 1249,
+      "fs_hz": 3.759,
+      "n_windows": 20
+    },
+    {
+      "filename": "sub-001_task-fingertapping_nirs.snirf",
+      "task": "fingertapping",
+      "n_channels_raw": 3178,
+      "n_channels_paired": 32,
+      "n_timepoints": 3032,
+      "fs_hz": 3.759,
+      "n_windows": 50
+    },
+    {
+      "filename": "sub-002_task-auditory_nirs.snirf",
+      "task": "auditory",
+      "n_channels_raw": 2330,
+      "n_channels_paired": 32,
+      "n_timepoints": 1750,
+      "fs_hz": 3.759,
+      "n_windows": 29
+    }
+  ],
+  "n_train_windows": 75,
+  "n_test_windows": 24,
+  "tasks": [
+    "breathhold",
+    "fingertapping",
+    "auditory"
+  ],
+  "accuracy_pct": 45.8,
+  "macro_f1": 0.513,
+  "pretrain_history": [
+    {
+      "epoch": 1,
+      "recon_loss": 1.4885
+    },
+    {
+      "epoch": 2,
+      "recon_loss": 1.3751
+    },
+    {
+      "epoch": 3,
+      "recon_loss": 1.2506
+    },
+    {
+      "epoch": 4,
+      "recon_loss": 1.1346
+    },
+    {
+      "epoch": 5,
+      "recon_loss": 1.0265
+    },
+    {
+      "epoch": 6,
+      "recon_loss": 0.974
+    },
+    {
+      "epoch": 7,
+      "recon_loss": 0.9542
+    },
+    {
+      "epoch": 8,
+      "recon_loss": 0.9353
+    },
+    {
+      "epoch": 9,
+      "recon_loss": 0.9496
+    },
+    {
+      "epoch": 10,
+      "recon_loss": 0.9245
+    },
+    {
+      "epoch": 11,
+      "recon_loss": 0.9184
+    },
+    {
+      "epoch": 12,
+      "recon_loss": 0.9223
+    },
+    {
+      "epoch": 13,
+      "recon_loss": 0.9172
+    },
+    {
+      "epoch": 14,
+      "recon_loss": 0.9193
+    },
+    {
+      "epoch": 15,
+      "recon_loss": 0.9149
+    }
+  ]
+}

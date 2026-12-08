@@ -1,0 +1,20 @@
+# Python & uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Large neuroimaging binaries (downloadable via scripts/fetch_*.py)
+data/openneuro/
+*.snirf
+*.edf
+*.fif
+*.pt
+*.ckpt
+
+# OS
+.DS_Store
+Thumbs.db

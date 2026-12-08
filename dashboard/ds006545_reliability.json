@@ -1,0 +1,63 @@
+{
+  "dataset_id": "ds006545",
+  "task": "audio",
+  "n_subjects": 2,
+  "visits_per_subject": 2,
+  "total_data_gb": 1.84,
+  "median_raw_icc_2_1": 0.027,
+  "p75_raw_icc_2_1": 0.307,
+  "median_fm_icc_2_1": 0.268,
+  "p75_fm_icc_2_1": 0.656,
+  "same_subject_cross_visit_cosine": 0.9993,
+  "diff_subject_cosine": 0.9987,
+  "recordings": [
+    {
+      "subject": "sub-0043fc1f",
+      "session": "ses-1",
+      "filename": "sub-0043fc1f_ses-1_task-audio_nirs.snirf",
+      "size_mb": 496.3,
+      "n_channels": 8250,
+      "n_timepoints": 1720,
+      "fs_hz": 3.759,
+      "data_types": [
+        "Time Domain - Moments - Amplitude"
+      ]
+    },
+    {
+      "subject": "sub-0043fc1f",
+      "session": "ses-2",
+      "filename": "sub-0043fc1f_ses-2_task-audio_nirs.snirf",
+      "size_mb": 507.6,
+      "n_channels": 8340,
+      "n_timepoints": 1746,
+      "fs_hz": 3.759,
+      "data_types": [
+        "Time Domain - Moments - Amplitude"
+      ]
+    },
+    {
+      "subject": "sub-07f86ca9",
+      "session": "ses-1",
+      "filename": "sub-07f86ca9_ses-1_task-audio_nirs.snirf",
+      "size_mb": 440.8,
+      "n_channels": 5400,
+      "n_timepoints": 1741,
+      "fs_hz": 3.759,
+      "data_types": [
+        "Time Domain - Moments - Amplitude"
+      ]
+    },
+    {
+      "subject": "sub-07f86ca9",
+      "session": "ses-2",
+      "filename": "sub-07f86ca9_ses-2_task-audio_nirs.snirf",
+      "size_mb": 438.6,
+      "n_channels": 5640,
+      "n_timepoints": 1733,
+      "fs_hz": 3.759,
+      "data_types": [
+        "Time Domain - Moments - Amplitude"
+      ]
+    }
+  ]
+}
