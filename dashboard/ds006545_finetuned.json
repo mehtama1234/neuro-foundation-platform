@@ -1,0 +1,9 @@
+{
+  "dataset_id": "ds006545",
+  "split": "Chronological 75% train / 25% strictly held-out future tail",
+  "n_train_windows": 86,
+  "zero_shot_median_icc": 0.634,
+  "zero_shot_p75_icc": 0.824,
+  "finetuned_median_icc": 0.974,
+  "finetuned_p75_icc": 0.981
+}

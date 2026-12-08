@@ -10,6 +10,7 @@ from typing import Any
 import numpy as np
 import torch
 
+from neuroflow.clinical.trial_simulator import simulate_cns_trial_enrichment
 from neuroflow.data.flow2_real_dataset import _pair_hbo_hbr_channels
 from neuroflow.data.snirf_loader import load_snirf, normalize_mni_coords, run_optical_qc
 from neuroflow.models.neuroflow_fm import NeuroFlowConfig, NeuroFlowFM
@@ -154,6 +155,13 @@ def create_app():
         delta_mu_a_690: float = -0.0005
         delta_mu_a_850: float = 0.0012
 
+    class TrialPowerRequest(BaseModel):
+        true_effect_size_d: float = 0.45
+        baseline_icc: float = 0.40
+        biomarker_icc: float = 0.85
+        biomarker_auc: float = 0.86
+        cost_per_patient_kusd: float = 65.0
+
     @app.get("/api/health")
     def health():
         return {"status": "ok", "service": "neuroflow-signal-desk", "version": "0.2.0"}
@@ -173,6 +181,16 @@ def create_app():
             np.array([req.delta_mu_a_850], dtype=np.float64),
         )
         return {"delta_hbo_uM": round(float(hbo[0]), 3), "delta_hbr_uM": round(float(hbr[0]), 3)}
+
+    @app.post("/api/clinical/trial-power")
+    def clinical_trial_power(req: TrialPowerRequest):
+        return simulate_cns_trial_enrichment(
+            true_effect_size_d=req.true_effect_size_d,
+            baseline_icc=req.baseline_icc,
+            biomarker_icc=req.biomarker_icc,
+            biomarker_auc=req.biomarker_auc,
+            cost_per_patient_kusd=req.cost_per_patient_kusd,
+        ).__dict__
 
     @app.post("/api/infer/snirf")
     async def infer_snirf_endpoint(file: UploadFile = File(...)):

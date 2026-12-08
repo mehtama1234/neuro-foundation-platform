@@ -19,6 +19,7 @@ import {
   FalsifierGauge,
   LineChart,
 } from '@mehtama1234/signal-desk-ui/charts';
+import { ClinicalTrialTab } from './components/ClinicalTrialTab';
 import { CorticalAtlas3D } from './components/CorticalAtlas3D';
 import { InferenceAndScalingTab } from './components/InferenceAndScalingTab';
 import { LandingPage } from './components/LandingPage';
@@ -144,7 +145,7 @@ export function App() {
             className={`nf-mode-btn ${viewMode === 'workbench' ? 'active' : ''}`}
             onClick={() => setViewMode('workbench')}
           >
-            Live Signal Desk Workbench (6 Views)
+            Live Signal Desk Workbench (7 Views)
           </button>
         </div>
       </div>
@@ -502,6 +503,11 @@ export function App() {
                 id: 'operator',
                 label: '6. Live Operator Console & Ablation',
                 content: <LiveOperatorConsole />,
+              },
+              {
+                id: 'clinical',
+                label: '7. Clinical Trial Enrichment Lab',
+                content: <ClinicalTrialTab />,
               },
             ]}
           />

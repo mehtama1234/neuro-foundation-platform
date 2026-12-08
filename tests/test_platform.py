@@ -223,5 +223,21 @@ def test_bids_eeg_1020_mni_and_alignment() -> None:
     assert fnirs_al.shape == (8, 2, 50)
 
 
+def test_clinical_trial_enrichment_economics() -> None:
+    from neuroflow.clinical.trial_simulator import simulate_cns_trial_enrichment
+
+    res = simulate_cns_trial_enrichment(
+        true_effect_size_d=0.45,
+        baseline_icc=0.40,
+        biomarker_icc=0.88,
+        biomarker_auc=0.86,
+        cost_per_patient_kusd=65.0,
+    )
+    assert res.enriched_n_total < res.unstratified_n_total
+    assert res.sample_size_reduction_pct > 50.0
+    assert res.net_savings_musd > 0.0
+
+
+
 
 
