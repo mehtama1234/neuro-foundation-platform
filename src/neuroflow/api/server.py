@@ -132,6 +132,26 @@ def infer_snirf_file(path: Path) -> dict[str, Any]:
     }
 
 
+class DTOFRequest(BaseModel):
+    rho_mm: float = Field(default=30.0, ge=5.0, le=55.0)
+    mu_a: float = Field(default=0.012, ge=0.002, le=0.05)
+    mu_s_prime: float = Field(default=1.0, ge=0.4, le=2.5)
+    irf_fwhm_ps: float = Field(default=130.0, ge=0.0, le=400.0)
+
+
+class ChromophoreRequest(BaseModel):
+    delta_mu_a_690: float = -0.0005
+    delta_mu_a_850: float = 0.0012
+
+
+class TrialPowerRequest(BaseModel):
+    true_effect_size_d: float = 0.45
+    baseline_icc: float = 0.40
+    biomarker_icc: float = 0.85
+    biomarker_auc: float = 0.86
+    cost_per_patient_kusd: float = 65.0
+
+
 def create_app():
     if FastAPI is None:
         raise RuntimeError("Install fastapi and uvicorn to run the live API: `uv add fastapi uvicorn`")
@@ -144,23 +164,6 @@ def create_app():
         allow_methods=["*"],
         allow_headers=["*"],
     )
-
-    class DTOFRequest(BaseModel):
-        rho_mm: float = Field(default=30.0, ge=5.0, le=55.0)
-        mu_a: float = Field(default=0.012, ge=0.002, le=0.05)
-        mu_s_prime: float = Field(default=1.0, ge=0.4, le=2.5)
-        irf_fwhm_ps: float = Field(default=130.0, ge=0.0, le=400.0)
-
-    class ChromophoreRequest(BaseModel):
-        delta_mu_a_690: float = -0.0005
-        delta_mu_a_850: float = 0.0012
-
-    class TrialPowerRequest(BaseModel):
-        true_effect_size_d: float = 0.45
-        baseline_icc: float = 0.40
-        biomarker_icc: float = 0.85
-        biomarker_auc: float = 0.86
-        cost_per_patient_kusd: float = 65.0
 
     @app.get("/api/health")
     def health():

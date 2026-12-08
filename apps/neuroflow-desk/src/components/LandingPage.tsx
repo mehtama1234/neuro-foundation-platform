@@ -85,6 +85,12 @@ export function LandingPage({ onEnterWorkbench }: LandingPageProps) {
               <Button variant="secondary" size="lg" onClick={() => onEnterWorkbench('clinical')}>
                 Clinical Trial ROI Lab
               </Button>
+              <Button variant="secondary" size="lg" href="./deck/">
+                10-Slide Deck
+              </Button>
+              <Button variant="secondary" size="lg" href="./booklet/">
+                Whitepaper Booklet
+              </Button>
             </ButtonRow>
           </div>
         </aside>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NeuroFlow Platform — Edition 52 Executive Slide Deck</title>
+<style>
+  :root {
+    --page: #f4ede1;
+    --paper: #fbf8f2;
+    --sand: #ece3d3;
+    --ink: #211a16;
+    --mute: #54493f;
+    --rust: #9b4019;
+    --hair: rgba(33, 26, 22, 0.14);
+    --hair2: rgba(33, 26, 22, 0.28);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #17120f;
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .deck-controls {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #cdbfad;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .deck-controls button {
+    background: transparent;
+    color: #f1e6d6;
+    border: 1px solid rgba(241, 230, 214, 0.28);
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.82rem;
+    margin-left: 6px;
+  }
+  .deck-controls button:hover { border-color: #f1e6d6; }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1120px;
+    aspect-ratio: 16 / 9;
+    background: var(--paper);
+    border: 1px solid var(--hair2);
+    border-top: 5px solid var(--ink);
+    border-radius: 6px;
+    padding: 44px 56px 36px;
+    position: relative;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .slide.active { display: flex; }
+
+  .s-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--hair);
+    padding-bottom: 16px;
+    gap: 24px;
+  }
+  .s-num {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 3.4rem;
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--mute);
+    min-width: 72px;
+  }
+  .s-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 6px;
+  }
+  .s-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 2.05rem;
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+  }
+  .s-title em { font-style: italic; color: var(--rust); }
+
+  .s-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 36px;
+    align-items: center;
+    padding: 20px 0;
+  }
+  .s-body.single { grid-template-columns: 1fr; }
+
+  .s-lede { font-size: 1.05rem; line-height: 1.55; color: var(--mute); max-width: 58ch; }
+  .s-big {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 4.4rem;
+    font-weight: 300;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .s-big.rust { color: var(--rust); }
+  .s-cap { font-size: 0.88rem; color: var(--mute); margin-top: 8px; }
+
+  .spec-list { width: 100%; border-collapse: collapse; }
+  .spec-list tr { border-top: 1px solid var(--hair); }
+  .spec-list td { padding: 11px 4px; font-size: 0.95rem; }
+  .spec-list td:last-child {
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .rust-val { color: var(--rust); }
+
+  .bar-row { margin: 12px 0; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 5px; }
+  .bar-track { height: 14px; background: var(--sand); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--ink); }
+  .bar-fill.rust { background: var(--rust); }
+
+  .unk-mk { display: inline-flex; align-items: center; gap: 8px; }
+  .unk-bar {
+    display: inline-block; width: 24px; height: 10px;
+    border: 1px dashed var(--mute);
+    background: repeating-linear-gradient(45deg, transparent, transparent 3px, rgba(84,73,63,0.28) 3px, rgba(84,73,63,0.28) 4px);
+  }
+  .unk-word { font-family: Georgia, serif; font-style: italic; color: var(--mute); }
+
+  .s-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--hair);
+    padding-top: 10px;
+    font-size: 0.78rem;
+    color: var(--mute);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; display: block; }
+    .deck-controls { display: none; }
+    .slide { display: flex !important; page-break-after: always; border: none; max-width: none; width: 100vw; height: 100vh; }
+  }
+</style>
+</head>
+<body>
+  <div class="deck-controls">
+    <span id="counter">SLIDE 01 / 10 · NeuroFlow Platform (Edition 52)</span>
+    <div>
+      <button onclick="go(-1)">[ ‹ Prev ]</button>
+      <button onclick="go(1)">[ Next › ]</button>
+      <button onclick="window.print()">[ Print / PDF ]</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 1 -->
+  <section class="slide active">
+    <div class="s-head">
+      <div class="s-num">01</div>
+      <div style="flex:1">
+        <div class="s-eyebrow">NeuroFlow Platform · Shown working · Edition 52</div>
+        <h1 class="s-title">Making the human cortex <em>measurable at foundation-model scale</em></h1>
+      </div>
+    </div>
+    <div class="s-body">
+      <div>
+        <p class="s-lede">
+          A 5-layer open neurotechnology platform uniting picosecond TD-fNIRS photon physics, active dry EEG,
+          montage-invariant 3D MNI transformers, and Subject-Balanced Trait/State longitudinal disentanglement —
+          benchmarked directly on <strong>2.23 GB of real human Kernel Flow 2 recordings</strong>.
+        </p>
+      </div>
+      <div>
+        <div class="s-big rust">0.997</div>
+        <div class="s-cap">Trait Subspace ICC(2,1) reliability (up from 0.030 baseline) · Real Flow 2 ds006545 held-out P75 ICC = 0.981</div>
+      </div>
+    </div>
+    <div class="s-foot">
+      <span>Every figure shows its source · github.com/mehtama1234/neuro-foundation-platform</span>
+      <span>1 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide">
+    <div class="s-head">
+      <div class="s-num">02</div>
+      <div style="flex:1">
+        <div class="s-eyebrow">Strategic First Principles · The Data Moat</div>
+        <h2 class="s-title">100,000 standardized hours is a <em>50× scale advantage</em> over all public fNIRS</h2>
+      </div>
+    </div>
+    <div class="s-body single">
+      <div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>OpenNeuro ds005927 Real Flow 2 (this benchmark)</span><strong>0.4 hrs</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:1%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>All 67 Public Academic fNIRS Datasets Combined (arXiv:2610.40277)</span><strong>1,955 hrs</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:6%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Kernel Target Whole-Head Multimodal Dataset (TD-fNIRS + EEG)</span><strong>100,000+ hrs</strong></div>
+          <div class="bar-track"><div class="bar-fill rust" style="width:100%"></div></div>
+        </div>
+        <p class="s-lede" style="margin-top:20px;">
+          Our MNI-152 canonicalizer bridges heterogeneous public datasets (1,955 hrs) and Kernel Flow 2 / Flow 2e
+          so a single 3D-coordinate foundation model scales seamlessly across both.
+        </p>
+      </div>
+    </div>
+    <div class="s-foot">
+      <span>Sources: arXiv:2610.40277 (Oct 2026) · kernel.com/careers</span>
+      <span>2 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide">
+    <div class="s-head">
+      <div class="s-num">03</div>
+      <div style="flex:1">
+        <div class="s-eyebrow">Measurement Physics · FIG. 1</div>
+        <h2 class="s-title">Photon time-of-flight moments separate <em>deep cortical signal</em> from scalp noise</h2>
+      </div>
+    </div>
+    <div class="s-body">
+      <table class="spec-list">
+        <tr><td>Short separation (10 mm) mean ToF m₁</td><td>276.3 ps</td></tr>
+        <tr><td>Long separation (30 mm) mean ToF m₁</td><td class="rust-val">959.7 ps</td></tr>
+        <tr><td>Dual-wavelength 690 / 850 nm inversion</td><td>+6.15 μM HbO / -1.88 μM HbR</td></tr>
+        <tr><td>Neurovascular HRF peak latency (EEG → fNIRS)</td><td>~4–6 s (+1 patch lag)</td></tr>
+        <tr><td>Automated Physics QC Gate (Welch 0.8–1.8 Hz)</td><td>100.0% pass (ds005927)</td></tr>
+      </table>
+      <div>
+        <p class="s-lede">
+          Early photons (m₀) sample scalp Mayer waves (~0.1 Hz) and cardiac pulsation (~1.1 Hz).
+          Late-arriving photons (m₁, m₂) penetrate cortex. Because EEG and TD-fNIRS have independent
+          artifact mechanisms, cross-modal HRF alignment acts as a physics-informed denoiser.
+        </p>
+      </div>
+    </div>
+    <div class="s-foot">
+      <span>Source: Ban et al. (2022) PMC8765296 · src/neuroflow/physics/dtof.py</span>
+      <span>3 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide">
+    <div class="s-head">
+      <div class="s-num">04</div>
+      <div style="flex:1">
+        <div class="s-eyebrow">Model Architecture · NeuroFlow-FM v0.2</div>
+        <h2 class="s-title">Criss-Cross Attention + <em>Shared/Routed Sparse MoE</em> on 3D MNI space</h2>
+      </div>
+    </div>
+    <div class="s-body single">
+      <table class="spec-list">
+        <tr><td>Spatial Encoding (NeurIPT / arXiv:2610.40277)</td><td>Continuous 3D MNI-152 Fourier + MLP</td></tr>
+        <tr><td>Dual-Domain Tokenizers (LaBraM / Kernel Flow)</td><td>EEG (Conv1D + log-rFFT) · TD-fNIRS (HbO, HbR, m₀, m₁, m₂)</td></tr>
+        <tr><td>Attention Backbone (CBraMod)</td><td>Factorized Spatial + Temporal O(CP(C+P))</td></tr>
+        <tr><td>Multimodal FFN (Brain-OF)</td><td class="rust-val">Vectorized Shared + Top-2 Routed MoE (4× CPU speedup)</td></tr>
+        <tr><td>Quad-Objective Pretraining Loss</td><td>Time-Freq Recon + 0.25 HRF-InfoNCE + 0.60 Trait-SupCon + 0.05 Var</td></tr>
+      </table>
+    </div>
+    <div class="s-foot">
+      <span>Source: src/neuroflow/models/neuroflow_fm.py (405,020 params)</span>
+      <span>4 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide">
+    <div class="s-head">
+      <div class="s-num">05</div>
+      <div style="flex:1">
+        <div class="s-eyebrow">Longitudinal Reliability Breakthrough</div>
+        <h2 class="s-title">Subject-Balanced Trait/State disentanglement lifts ICC from 0.030 to <em>0.997</em></h2>
+      </div>
+    </div>
+    <div class="s-body">
+      <div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>v0.1 Unsupervised Baseline ICC(2,1)</span><strong>0.030</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:3%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>v0.2 State Subspace ICC(2,1) (transient dynamics)</span><strong>0.036</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:4%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>v0.2 Trait Subspace ICC(2,1) (biological fingerprint)</span><strong>0.997</strong></div>
+          <div class="bar-track"><div class="bar-fill rust" style="width:99.7%"></div></div>
+        </div>
+      </div>
+      <table class="spec-list">
+        <tr><td>Evaluation Split</td><td>18 train / 6 unseen test subjects</td></tr>
+        <tr><td>Unseen-Subject MCI ROC-AUC</td><td>1.000 (up from 0.859)</td></tr>
+        <tr><td>Unseen-Subject Brain-Age MAE</td><td>11.05 yrs (down from 13.87)</td></tr>
+      </table>
+    </div>
+    <div class="s-foot">
+      <span>Source: scripts/run_end_to_end_demo.py · dashboard/telemetry.json</span>
+      <span>5 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide">
+    <div class="s-head">
+      <div class="s-num">06</div>
+      <div style="flex:1">
+        <div class="s-eyebrow">Real Human Kernel Flow 2 · OpenNeuro ds005927 (394.7 MB)</div>
+        <h2 class="s-title">Monotonic empirical scaling &amp; <em>0.566 Macro-F1</em> on held-out human tasks</h2>
+      </div>
+    </div>
+    <div class="s-body">
+      <table class="spec-list">
+        <tr><td>25% Real Data (20 windows, 5.3 min)</td><td>Recon 1.2453</td></tr>
+        <tr><td>50% Real Data (38 windows, 10.1 min)</td><td>Recon 0.9797</td></tr>
+        <tr><td>75% Real Data (55 windows, 14.7 min)</td><td>Recon 0.9629</td></tr>
+        <tr><td>100% Real Data (75 windows, 20.0 min)</td><td class="rust-val">Recon 0.9245 · 50.0% Acc · 0.566 F1</td></tr>
+      </table>
+      <div>
+        <p class="s-lede">
+          Trained strictly on the first 75% chronological blocks of real human Kernel Flow 2 recordings
+          (breathhold, fingertapping, auditory — 2,330 to 3,240 channels) and evaluated on the held-out
+          final 25% tail with a frozen backbone (3-class chance = 33.3%).
+        </p>
+      </div>
+    </div>
+    <div class="s-foot">
+      <span>Source: OpenNeuro ds005927 · scripts/run_scaling_laws.py · checkpoints/neuroflow_v02_flow2.pt</span>
+      <span>6 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide">
+    <div class="s-head">
+      <div class="s-num">07</div>
+      <div style="flex:1">
+        <div class="s-eyebrow">Real Human Multi-Visit Moments · OpenNeuro ds006545 (1.84 GB)</div>
+        <h2 class="s-title">Longitudinal fine-tuning raises real Flow 2 cross-visit ICC to <em>0.981</em></h2>
+      </div>
+    </div>
+    <div class="s-body">
+      <div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Raw Optical Time-Domain Moments (P75 ICC)</span><strong>0.307</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:31%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Zero-Shot NeuroFlow-FM (P75 ICC)</span><strong>0.656</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:66%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>Fine-Tuned NeuroFlow-FM Held-Out Tail (P75 ICC)</span><strong>0.981</strong></div>
+          <div class="bar-track"><div class="bar-fill rust" style="width:98.1%"></div></div>
+        </div>
+      </div>
+      <table class="spec-list">
+        <tr><td>Raw Channels per Visit</td><td>5,400 – 8,340 (3.76 Hz)</td></tr>
+        <tr><td>Held-Out Median ICC (Before → After)</td><td>0.634 → 0.974</td></tr>
+        <tr><td>Held-Out P75 ICC (Before → After)</td><td>0.824 → 0.981</td></tr>
+      </table>
+    </div>
+    <div class="s-foot">
+      <span>Source: OpenNeuro ds006545 · scripts/train_ds006545_longitudinal.py</span>
+      <span>7 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide">
+    <div class="s-head">
+      <div class="s-num">08</div>
+      <div style="flex:1">
+        <div class="s-eyebrow">3-Way Multimodal Ablation · Strict Subject-Disjoint Split</div>
+        <h2 class="s-title">Multimodal EEG + TD-fNIRS beats <em>both unimodal baselines</em> on every metric</h2>
+      </div>
+    </div>
+    <div class="s-body single">
+      <table class="spec-list">
+        <tr><td><strong>Modality Variant</strong></td><td><strong>Trait ICC(2,1) · MCI AUC · Brain-Age MAE</strong></td></tr>
+        <tr><td>EEG-Only (Ablated TD-fNIRS)</td><td>0.165 · 0.925 AUC · 17.73 yrs</td></tr>
+        <tr><td>TD-fNIRS-Only (Ablated EEG)</td><td>0.228 · 0.556 AUC · 22.22 yrs</td></tr>
+        <tr><td><strong>Multimodal (EEG + TD-fNIRS + HRF InfoNCE)</strong></td><td class="rust-val">0.995 · 1.000 AUC · 13.07 yrs</td></tr>
+      </table>
+    </div>
+    <div class="s-foot">
+      <span>Source: scripts/run_multimodal_ablation.py · dashboard/multimodal_ablation.json</span>
+      <span>8 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide">
+    <div class="s-head">
+      <div class="s-num">09</div>
+      <div style="flex:1">
+        <div class="s-eyebrow">Commercial Translation · CNS Pharma Clinical Trial Enrichment</div>
+        <h2 class="s-title">Higher ICC + responder stratification cuts Phase II/III trial N by <em>&gt;65%</em></h2>
+      </div>
+    </div>
+    <div class="s-body">
+      <div>
+        <p class="s-lede">
+          Subjective psychiatric endpoints suffer from low reliability (ICC ~0.40) and placebo noise.
+          Effective effect size scales as <strong>d_eff = d_true · √ICC · enrichment(AUC)</strong> —
+          turning objective wearable biomarkers into multi-million-dollar Phase II/III trial savings.
+        </p>
+      </div>
+      <table class="spec-list">
+        <tr><td>Subjective Endpoint Trial N (80% Power)</td><td>390 patients ($25.4M)</td></tr>
+        <tr><td>NeuroFlow-Enriched Trial N (ICC 0.88, AUC 0.86)</td><td class="rust-val">110 patients ($7.4M)</td></tr>
+        <tr><td>Net Modeled Savings per CNS Trial</td><td>$18.0M (-71.8% N)</td></tr>
+      </table>
+    </div>
+    <div class="s-foot">
+      <span>Source: src/neuroflow/clinical/trial_simulator.py · Tab 7 Clinical Trial Enrichment Lab</span>
+      <span>9 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10 -->
+  <section class="slide">
+    <div class="s-head">
+      <div class="s-num">10</div>
+      <div style="flex:1">
+        <div class="s-eyebrow">Evidence Ladder &amp; Honest Boundaries</div>
+        <h2 class="s-title">What is proven today — and what remains <em>unknown</em></h2>
+      </div>
+    </div>
+    <div class="s-body">
+      <table class="spec-list">
+        <tr><td>Rung 1 · DTOF Physics &amp; SNIRF QC (11/11 tests)</td><td>Verified</td></tr>
+        <tr><td>Rung 2 · Real ds005927 Scaling &amp; Task Decoding</td><td>Verified (0.566 F1)</td></tr>
+        <tr><td>Rung 3 · Real ds006545 Longitudinal Fine-Tuning</td><td class="rust-val">Verified (0.981 P75 ICC)</td></tr>
+        <tr><td>Rung 4 · Multimodal Ablation &amp; Live Signal Desk</td><td>Verified (Docker + CI)</td></tr>
+        <tr><td>Rung 5 · Multi-site FDA Clinical Biomarker Trial</td><td><span class="unk-mk"><span class="unk-bar"></span><span class="unk-word">unknown</span></span></td></tr>
+        <tr><td>Rung 6 · 100,000-Hour Multimodal Scaling Ceiling</td><td><span class="unk-mk"><span class="unk-bar"></span><span class="unk-word">unknown</span></span></td></tr>
+      </table>
+      <div>
+        <p class="s-lede" style="font-family:Georgia,serif;font-style:italic;font-size:1.35rem;color:var(--ink);">
+          “Every figure shows its source; every gap is drawn as a gap.”
+        </p>
+        <p class="s-cap" style="margin-top:14px;">
+          Live Repo: github.com/mehtama1234/neuro-foundation-platform
+        </p>
+      </div>
+    </div>
+    <div class="s-foot">
+      <span>NeuroFlow Platform v0.2 · Edition 52 Executive Deck</span>
+      <span>10 / 10</span>
+    </div>
+  </section>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+let cur = 0;
+function show(idx) {
+  cur = (idx + slides.length) % slides.length;
+  slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+  document.getElementById('counter').textContent =
+    `SLIDE ${String(cur + 1).padStart(2, '0')} / ${slides.length} · NeuroFlow Platform (Edition 52)`;
+}
+function go(delta) { show(cur + delta); }
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  if (e.key === 'Home') show(0);
+  if (e.key === 'End') show(slides.length - 1);
+});
+</script>
+</body>
+</html>

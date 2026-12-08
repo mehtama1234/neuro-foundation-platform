@@ -1,0 +1,45 @@
+"""Assemble unified static public site (`site/`) for GitHub Pages / Vercel deployment.
+
+Combines:
+- `/`        -> Full React + Three.js NeuroFlow Signal Desk (`apps/neuroflow-desk/dist`)
+- `/deck/`   -> Edition 52 10-Slide Executive Deck (`decks/neuroflow_deck.html`)
+- `/booklet/` -> Print-Calibrated Whitepaper Booklet + SVG Figures (`docs/neuroflow_booklet.html`)
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+import shutil
+
+
+def main() -> None:
+    root = Path(__file__).resolve().parents[1]
+    dist_dir = root / "apps" / "neuroflow-desk" / "dist"
+    site_dir = root / "site"
+
+    if not dist_dir.exists():
+        raise FileNotFoundError(f"Run `npm run build` in apps/neuroflow-desk first ({dist_dir} missing).")
+
+    if site_dir.exists():
+        shutil.rmtree(site_dir)
+
+    shutil.copytree(dist_dir, site_dir)
+
+    # /deck/index.html
+    deck_dir = site_dir / "deck"
+    deck_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(root / "decks" / "neuroflow_deck.html", deck_dir / "index.html")
+
+    # /booklet/index.html + /booklet/figures/*
+    booklet_dir = site_dir / "booklet"
+    booklet_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(root / "docs" / "neuroflow_booklet.html", booklet_dir / "index.html")
+    shutil.copytree(root / "docs" / "figures", booklet_dir / "figures")
+
+    # Add .nojekyll so GitHub Pages serves everything cleanly
+    (site_dir / ".nojekyll").write_text("", encoding="utf-8")
+    print(f"Assembled unified public site -> {site_dir}")
+
+
+if __name__ == "__main__":
+    main()

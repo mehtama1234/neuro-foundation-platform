@@ -1,0 +1,88 @@
+"""End-to-end HTTP & WebSocket integration tests for NeuroFlow FastAPI backend."""
+
+from __future__ import annotations
+
+from pathlib import Path
+import h5py
+import numpy as np
+import pytest
+
+fastapi = pytest.importorskip("fastapi")
+from fastapi.testclient import TestClient  # noqa: E402
+from neuroflow.api.server import create_app  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def client() -> TestClient:
+    return TestClient(create_app())
+
+
+def test_api_health_and_telemetry(client: TestClient) -> None:
+    r = client.get("/api/health")
+    assert r.status_code == 200
+    assert r.json()["status"] == "ok"
+
+    t = client.get("/api/telemetry")
+    assert t.status_code == 200
+    body = t.json()
+    assert body["telemetry"] is not None
+    assert body["real_bench"] is not None
+
+
+def test_api_physics_dtof_and_chromophores(client: TestClient) -> None:
+    r10 = client.post("/api/physics/dtof", json={"rho_mm": 10.0, "mu_a": 0.012, "mu_s_prime": 1.0})
+    r30 = client.post("/api/physics/dtof", json={"rho_mm": 30.0, "mu_a": 0.012, "mu_s_prime": 1.0})
+    assert r10.status_code == 200 and r30.status_code == 200
+    assert r30.json()["m1_ps"] > r10.json()["m1_ps"]
+
+    rc = client.post("/api/physics/chromophores", json={"delta_mu_a_690": -0.0005, "delta_mu_a_850": 0.0012})
+    assert rc.status_code == 200
+    assert rc.json()["delta_hbo_uM"] > 0.0
+    assert rc.json()["delta_hbr_uM"] < 0.0
+
+
+def test_api_clinical_trial_power(client: TestClient) -> None:
+    r = client.post(
+        "/api/clinical/trial-power",
+        json={"true_effect_size_d": 0.45, "baseline_icc": 0.40, "biomarker_icc": 0.88, "biomarker_auc": 0.86, "cost_per_patient_kusd": 65.0},
+    )
+    assert r.status_code == 200
+    d = r.json()
+    assert d["enriched_n_total"] < d["unstratified_n_total"]
+    assert d["net_savings_musd"] > 0.0
+
+
+def test_api_snirf_multipart_upload(client: TestClient, tmp_path: Path) -> None:
+    snirf_path = tmp_path / "upload_test.snirf"
+    T, C = 80, 6
+    t = np.arange(T) / 5.0
+    data = np.sin(2 * np.pi * 1.1 * t)[:, None] * np.ones((1, C), dtype=np.float32)
+    with h5py.File(snirf_path, "w") as f:
+        nirs = f.create_group("nirs")
+        d1 = nirs.create_group("data1")
+        d1.create_dataset("time", data=t)
+        d1.create_dataset("dataTimeSeries", data=data)
+        for i in range(C):
+            ml = d1.create_group(f"measurementList{i+1}")
+            ml.create_dataset("sourceIndex", data=1)
+            ml.create_dataset("detectorIndex", data=(i // 2) + 1)
+            ml.create_dataset("dataTypeLabel", data=b"HbO" if i % 2 == 0 else b"HbR")
+        probe = nirs.create_group("probe")
+        probe.create_dataset("sourcePos3D", data=np.array([[0.0, 50.0, 20.0]], dtype=np.float32))
+        probe.create_dataset("detectorPos3D", data=np.array([[10.0, 50.0, 20.0], [-10.0, 50.0, 20.0], [0.0, 60.0, 20.0]], dtype=np.float32))
+
+    with open(snirf_path, "rb") as fh:
+        r = client.post("/api/infer/snirf", files={"file": ("upload_test.snirf", fh, "application/octet-stream")})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["filename"] == "upload_test.snirf"
+    assert body["n_channels_raw"] == C
+
+
+def test_api_websocket_live_stream(client: TestClient) -> None:
+    with client.websocket_connect("/ws/stream?speed=8.0") as ws:
+        frame0 = ws.receive_json()
+        frame1 = ws.receive_json()
+    assert frame0["frame"] == 0
+    assert frame1["frame"] == 1
+    assert len(frame0["hbo"]) == 24

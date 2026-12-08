@@ -1,0 +1,37 @@
+{
+  "datasets_checked": [
+    {
+      "dataset_id": "ds004514",
+      "total_keys_listed": 201,
+      "eeg_sample": [
+        "ds004514/sub-01/eeg/sub-01_task-eeg_channels.tsv",
+        "ds004514/sub-02/eeg/sub-02_task-eeg_channels.tsv",
+        "ds004514/sub-03/eeg/sub-03_task-eeg_channels.tsv",
+        "ds004514/sub-04/eeg/sub-04_task-eeg_channels.tsv"
+      ],
+      "nirs_sample": [
+        "ds004514/sub-01/nirs/sub-01_task-nirs_channels.tsv",
+        "ds004514/sub-01/nirs/sub-01_task-nirs_nirs.snirf",
+        "ds004514/sub-02/nirs/sub-02_task-nirs_channels.tsv",
+        "ds004514/sub-02/nirs/sub-02_task-nirs_nirs.snirf"
+      ],
+      "downloaded_metadata": [
+        "sub-01_task-eeg_channels.tsv",
+        "sub-02_task-eeg_channels.tsv",
+        "sub-01_task-nirs_channels.tsv"
+      ]
+    },
+    {
+      "dataset_id": "ds004022",
+      "total_keys_listed": 157,
+      "eeg_sample": [
+        "ds004022/sub-01/eeg/sub-01_task-motorimagery_run-1_eeg.set",
+        "ds004022/sub-01/eeg/sub-01_task-motorimagery_run-2_eeg.set",
+        "ds004022/sub-01/eeg/sub-01_task-motorimagery_run-3_eeg.set",
+        "ds004022/sub-02/eeg/sub-02_task-motorimagery_run-1_eeg.set"
+      ],
+      "nirs_sample": [],
+      "downloaded_metadata": []
+    }
+  ]
+}
