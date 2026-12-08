@@ -19,6 +19,7 @@ import {
   FalsifierGauge,
   LineChart,
 } from '@mehtama1234/signal-desk-ui/charts';
+import { ArchitectureDocsView } from './components/ArchitectureDocsView';
 import { ClinicalTrialTab } from './components/ClinicalTrialTab';
 import { CorticalAtlas3D } from './components/CorticalAtlas3D';
 import { InferenceAndScalingTab } from './components/InferenceAndScalingTab';
@@ -44,7 +45,7 @@ interface RecordingRow {
 }
 
 export function App() {
-  const [viewMode, setViewMode] = useState<'landing' | 'workbench'>('landing');
+  const [viewMode, setViewMode] = useState<'landing' | 'workbench' | 'architecture'>('landing');
   const [activeTab, setActiveTab] = useState('atlas');
   const [rhoMm, setRhoMm] = useState(30);
   const [muA, setMuA] = useState(0.012);
@@ -147,12 +148,21 @@ export function App() {
           >
             Live Signal Desk Workbench (7 Views)
           </button>
+          <button
+            type="button"
+            className={`nf-mode-btn ${viewMode === 'architecture' ? 'active' : ''}`}
+            onClick={() => setViewMode('architecture')}
+          >
+            Architecture &amp; Technical Docs
+          </button>
         </div>
       </div>
 
       <main className="nf-main" id="top">
         {viewMode === 'landing' ? (
           <LandingPage onEnterWorkbench={openWorkbenchTab} />
+        ) : viewMode === 'architecture' ? (
+          <ArchitectureDocsView />
         ) : (
           <>
         <OpeningBand
