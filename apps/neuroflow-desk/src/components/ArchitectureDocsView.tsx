@@ -120,23 +120,83 @@ export function ArchitectureDocsView() {
           </div>
         </Card>
 
-        <Card kicker="Documentation Artifacts in Repo" title="Publication, Architecture & Outreach Package">
+        <Card kicker="Documentation Artifacts in Repo" title="Publication, Slide Deck, Booklet & Outreach Package">
           <div className="nf-sensor-meta" style={{ marginTop: 8 }}>
+            <div className="nf-meta-row">
+              <span>Edition 52 10-Slide Executive Deck (16:9 Print/PDF)</span>
+              <strong>decks/neuroflow_deck.html</strong>
+            </div>
+            <div className="nf-meta-row">
+              <span>Print-Calibrated Whitepaper Booklet (66ch + Daggers)</span>
+              <strong>docs/neuroflow_booklet.html</strong>
+            </div>
             <div className="nf-meta-row">
               <span>System Architecture &amp; 4 Mermaid Diagrams</span>
               <strong>docs/ARCHITECTURE.md</strong>
             </div>
             <div className="nf-meta-row">
-              <span>Full Technical Research Report</span>
-              <strong>docs/NEUROFLOW_TECHNICAL_REPORT.md</strong>
-            </div>
-            <div className="nf-meta-row">
-              <span>arXiv-Style LaTeX Preprint + 3 SVG Figures</span>
+              <span>arXiv LaTeX Preprint + 3 SVG Figures</span>
               <strong>docs/neuroflow_preprint.tex</strong>
             </div>
             <div className="nf-meta-row">
               <span>Kernel AI Research Memo &amp; Interview Kit</span>
-              <strong>docs/KERNEL_RESEARCH_MEMO.md</strong>
+              <strong>docs/KERNEL_APPLICATION_KIT.md</strong>
+            </div>
+          </div>
+        </Card>
+      </div>
+
+      <div className="nf-grid-2">
+        <Card kicker="6-Rung Hairline Evidence Ladder" title="What Has Run vs. What Remains Unknown">
+          <div className="nf-sensor-meta" style={{ marginTop: 8 }}>
+            <div className="nf-meta-row">
+              <span>Rung 1 · Optical DTOF Physics &amp; SNIRF QC (11/11 tests)</span>
+              <strong>VERIFIED</strong>
+            </div>
+            <div className="nf-meta-row">
+              <span>Rung 2 · Real ds005927 Scaling &amp; Task Decoding (0.566 F1)</span>
+              <strong>VERIFIED</strong>
+            </div>
+            <div className="nf-meta-row">
+              <span>Rung 3 · Real ds006545 Longitudinal Fine-Tuning (0.981 P75)</span>
+              <strong style={{ color: 'var(--s2s-rust)' }}>VERIFIED</strong>
+            </div>
+            <div className="nf-meta-row">
+              <span>Rung 4 · 3-Way Multimodal Ablation &amp; Docker Stack</span>
+              <strong>VERIFIED</strong>
+            </div>
+            <div className="nf-meta-row">
+              <span>Rung 5 · Multi-Site FDA Clinical Biomarker Validation</span>
+              <span className="s2s-unk-mk"><span className="s2s-unk-bar" /><span className="s2s-unk-word">unknown</span></span>
+            </div>
+            <div className="nf-meta-row">
+              <span>Rung 6 · 100,000-Hour Multimodal Scaling Ceiling</span>
+              <span className="s2s-unk-mk"><span className="s2s-unk-bar" /><span className="s2s-unk-word">unknown</span></span>
+            </div>
+          </div>
+        </Card>
+
+        <Card kicker="Toolchain & Hardware Evolution OS" title="From CW-fNIRS to 100k-Hour Multimodal Brain Models">
+          <div className="nf-sensor-meta" style={{ marginTop: 8 }}>
+            <div className="nf-meta-row">
+              <span>Gen 0 · Continuous-Wave fNIRS (Lab N=30)</span>
+              <span>Superficial scalp noise · Hand-tuned GLM</span>
+            </div>
+            <div className="nf-meta-row">
+              <span>Gen 1 · Kernel Flow 1 (Ban et al. 2022)</span>
+              <span>52 modules · &lt;150 ps DTOF moments</span>
+            </div>
+            <div className="nf-meta-row">
+              <span>Gen 2 · Kernel Flow 2 (ds005927 / ds006545)</span>
+              <span>3,240–8,340 ch · 0.981 longitudinal ICC</span>
+            </div>
+            <div className="nf-meta-row">
+              <span>Gen 3 · Kernel Flow 2e + NeuroFlow-FM v0.2</span>
+              <strong style={{ color: 'var(--s2s-rust)' }}>TD-fNIRS + 30-ch dry EEG · Criss-Cross MoE</strong>
+            </div>
+            <div className="nf-meta-row">
+              <span>Northstar · 100,000-Hour Foundation Model OS</span>
+              <span className="s2s-unk-mk"><span className="s2s-unk-bar" /><span className="s2s-unk-word">unknown</span></span>
             </div>
           </div>
         </Card>

@@ -21,6 +21,7 @@ import {
 } from '@mehtama1234/signal-desk-ui/charts';
 import { ArchitectureDocsView } from './components/ArchitectureDocsView';
 import { ClinicalTrialTab } from './components/ClinicalTrialTab';
+import { CommandBar, type CommandItem } from './components/CommandBar';
 import { CorticalAtlas3D } from './components/CorticalAtlas3D';
 import { InferenceAndScalingTab } from './components/InferenceAndScalingTab';
 import { LandingPage } from './components/LandingPage';
@@ -47,11 +48,23 @@ interface RecordingRow {
 export function App() {
   const [viewMode, setViewMode] = useState<'landing' | 'workbench' | 'architecture'>('landing');
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [cmdOpen, setCmdOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('atlas');
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) {
+        e.preventDefault();
+        setCmdOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const [rhoMm, setRhoMm] = useState(30);
   const [muA, setMuA] = useState(0.012);
   const [muSPrime, setMuSPrime] = useState(1.0);
@@ -123,6 +136,22 @@ export function App() {
 
   const shallowRef = useMemo(() => simulateDTOFLocal(10, muA, muSPrime), [muA, muSPrime]);
 
+  const commandItems = useMemo<CommandItem[]>(
+    () => [
+      { id: 'landing', kind: 'VIEW', title: 'Executive Landing Page (FIG. 1 + Answer Sheet)', sub: 'Edition 52', action: () => setViewMode('landing') },
+      { id: 'arch', kind: 'DOCS', title: 'Architecture, Evidence Ladder & Toolchain Evolution OS', sub: '5-layer spec', action: () => setViewMode('architecture') },
+      { id: 't1', kind: 'TAB 1', title: '3D MNI Cortical Atlas & Findings', sub: 'WebGL Scene3D', action: () => openWorkbenchTab('atlas') },
+      { id: 't2', kind: 'TAB 2', title: 'Trait/State ICC (0.997) & Pretraining', sub: 'Dumbbell + FalsifierGauge', action: () => openWorkbenchTab('icc') },
+      { id: 't3', kind: 'TAB 3', title: 'Interactive Optical DTOF Physics Lab', sub: '10–45 mm sliders', action: () => openWorkbenchTab('physics') },
+      { id: 't4', kind: 'TAB 4', title: 'Real Human Kernel Flow 2 Data (2.23 GB)', sub: 'ds005927 & ds006545', action: () => openWorkbenchTab('real-data') },
+      { id: 't5', kind: 'TAB 5', title: 'Live .snirf Inference & Empirical Scaling Laws', sub: 'Dropzone + JSON report', action: () => openWorkbenchTab('inference') },
+      { id: 't6', kind: 'TAB 6', title: 'Live Operator Console & 3-Way Multimodal Ablation', sub: 'WebSocket /ws/stream', action: () => openWorkbenchTab('operator') },
+      { id: 't7', kind: 'TAB 7', title: 'Clinical Trial Enrichment & Precision Psychiatry Lab', sub: 'Phase II/III ROI', action: () => openWorkbenchTab('clinical') },
+      { id: 'theme', kind: 'THEME', title: theme === 'light' ? 'Switch to Dark Instrument Panel (24px grid)' : 'Switch to Warm Paper Light Mode', sub: 'Edition 52', action: () => setTheme((t) => (t === 'light' ? 'dark' : 'light')) },
+    ],
+    [theme],
+  );
+
   return (
     <div className="nf-shell">
       <Header
@@ -162,15 +191,22 @@ export function App() {
               Architecture &amp; Technical Docs
             </button>
           </div>
-          <button
-            type="button"
-            className="nf-theme-toggle"
-            onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-          >
-            {theme === 'light' ? 'Instrument Dark (24px grid)' : 'Warm Paper Light'}
-          </button>
+          <div className="nf-mode-group">
+            <button type="button" className="nf-theme-toggle" onClick={() => setCmdOpen(true)}>
+              [ / Search ]
+            </button>
+            <button
+              type="button"
+              className="nf-theme-toggle"
+              onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+            >
+              {theme === 'light' ? 'Instrument Dark (24px grid)' : 'Warm Paper Light'}
+            </button>
+          </div>
         </div>
       </div>
+
+      <CommandBar open={cmdOpen} onClose={() => setCmdOpen(false)} items={commandItems} />
 
       <main className="nf-main" id="top">
         {viewMode === 'landing' ? (

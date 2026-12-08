@@ -375,6 +375,82 @@ body {
   display: none;
 }
 
+/* Native <dialog> Sense-to-Silicon Command Bar */
+.s2s-cmd-dialog {
+  padding: 0;
+  border: 1px solid var(--s2s-ink);
+  border-radius: var(--s2s-r);
+  background: var(--s2s-paper);
+  color: var(--s2s-ink);
+  width: min(640px, 92vw);
+  margin: 12vh auto auto;
+  box-shadow: none;
+}
+
+.s2s-cmd-dialog::backdrop {
+  background: rgba(15, 11, 9, 0.55);
+}
+
+.s2s-cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--s2s-hair2);
+}
+
+.s2s-cmd-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--s2s-ink);
+  font-size: 1.05rem;
+  font-family: Georgia, serif;
+}
+
+.s2s-cmd-list {
+  list-style: none;
+  max-height: 54vh;
+  overflow-y: auto;
+}
+
+.s2s-cmd-row {
+  display: grid;
+  grid-template-columns: 68px 1fr auto;
+  gap: 12px;
+  align-items: baseline;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--s2s-hair);
+  cursor: pointer;
+}
+
+.s2s-cmd-row.active {
+  background: var(--s2s-sand);
+  border-left: 3px solid var(--s2s-ink);
+}
+
+.s2s-cmd-kind {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  color: var(--s2s-mute);
+}
+
+.s2s-cmd-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.s2s-cmd-sub {
+  font-size: 0.8rem;
+  color: var(--s2s-mute);
+}
+
+.s2s-cmd-empty {
+  padding: 20px 16px;
+  color: var(--s2s-mute);
+}
+
 @media (max-width: 900px) {
   .nf-atlas-grid,
   .s2s-answer-grid {
