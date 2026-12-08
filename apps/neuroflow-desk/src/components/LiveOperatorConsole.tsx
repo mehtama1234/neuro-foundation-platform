@@ -119,9 +119,9 @@ export function LiveOperatorConsole() {
                 </text>
                 {LIVE_TRACE.coords_mm.map((c, i) => {
                   const val = currentHbo[i] ?? 0;
-                  // Positive z-score HbO -> warm rust/orange; negative -> cool teal/blue
+                  // Sense-to-Silicon restraint: positive ΔHbO = rust, negative = ink hollow ring
                   const norm = Math.max(-1, Math.min(1, val / 2.2));
-                  const color = norm >= 0 ? '#c2410c' : '#0f766e';
+                  const isPos = norm >= 0;
                   const r = 4.5 + Math.abs(norm) * 5.5;
                   return (
                     <circle
@@ -129,8 +129,10 @@ export function LiveOperatorConsole() {
                       cx={c[0]}
                       cy={-c[1]}
                       r={r}
-                      fill={color}
+                      fill={isPos ? 'var(--s2s-rust)' : 'none'}
                       fillOpacity={0.35 + Math.abs(norm) * 0.65}
+                      stroke={isPos ? 'var(--s2s-rust)' : 'currentColor'}
+                      strokeWidth={isPos ? 1 : 1.4}
                     />
                   );
                 })}
@@ -140,7 +142,7 @@ export function LiveOperatorConsole() {
             <div className="nf-sensor-meta">
               <div className="nf-meta-row">
                 <span>Global Mean Cortical ΔHbO (z-score)</span>
-                <strong style={{ color: meanHbo >= 0 ? '#c2410c' : '#0f766e' }}>
+                <strong style={{ color: meanHbo >= 0 ? 'var(--s2s-rust)' : 'var(--s2s-ink)' }}>
                   {meanHbo >= 0 ? '+' : ''}
                   {meanHbo.toFixed(3)} σ
                 </strong>

@@ -46,7 +46,12 @@ interface RecordingRow {
 
 export function App() {
   const [viewMode, setViewMode] = useState<'landing' | 'workbench' | 'architecture'>('landing');
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [activeTab, setActiveTab] = useState('atlas');
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
   const [rhoMm, setRhoMm] = useState(30);
   const [muA, setMuA] = useState(0.012);
   const [muSPrime, setMuSPrime] = useState(1.0);
@@ -134,26 +139,35 @@ export function App() {
 
       <div className="nf-mode-bar">
         <div className="nf-mode-inner">
+          <div className="nf-mode-group">
+            <button
+              type="button"
+              className={`nf-mode-btn ${viewMode === 'landing' ? 'active' : ''}`}
+              onClick={() => setViewMode('landing')}
+            >
+              Executive Landing Page
+            </button>
+            <button
+              type="button"
+              className={`nf-mode-btn ${viewMode === 'workbench' ? 'active' : ''}`}
+              onClick={() => setViewMode('workbench')}
+            >
+              Live Signal Desk Workbench (7 Views)
+            </button>
+            <button
+              type="button"
+              className={`nf-mode-btn ${viewMode === 'architecture' ? 'active' : ''}`}
+              onClick={() => setViewMode('architecture')}
+            >
+              Architecture &amp; Technical Docs
+            </button>
+          </div>
           <button
             type="button"
-            className={`nf-mode-btn ${viewMode === 'landing' ? 'active' : ''}`}
-            onClick={() => setViewMode('landing')}
+            className="nf-theme-toggle"
+            onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
           >
-            Executive Landing Page
-          </button>
-          <button
-            type="button"
-            className={`nf-mode-btn ${viewMode === 'workbench' ? 'active' : ''}`}
-            onClick={() => setViewMode('workbench')}
-          >
-            Live Signal Desk Workbench (7 Views)
-          </button>
-          <button
-            type="button"
-            className={`nf-mode-btn ${viewMode === 'architecture' ? 'active' : ''}`}
-            onClick={() => setViewMode('architecture')}
-          >
-            Architecture &amp; Technical Docs
+            {theme === 'light' ? 'Instrument Dark (24px grid)' : 'Warm Paper Light'}
           </button>
         </div>
       </div>

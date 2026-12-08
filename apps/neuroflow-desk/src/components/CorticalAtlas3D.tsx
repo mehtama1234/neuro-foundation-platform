@@ -80,18 +80,18 @@ export function CorticalAtlas3D() {
         <text x="0" y="103" textAnchor="middle" fontSize="8" fill="currentColor" opacity="0.6">Posterior</text>
         {sensors.map((s) => {
           const isPicked = pickedSensor?.id === s.id;
-          const color =
-            s.modality === 'TD-fNIRS' ? '#c2410c' : s.modality === 'EEG' ? '#1d4ed8' : '#0f766e';
+          // Sense-to-Silicon restraint: ink for EEG/Flow2, single rust accent for TD-fNIRS focus
+          const isRust = s.modality === 'TD-fNIRS';
           return (
             <circle
               key={s.id}
               cx={s.coords[0]}
               cy={-s.coords[1]}
               r={isPicked ? 6 : 4}
-              fill={color}
-              fillOpacity={isPicked ? 1 : 0.78}
-              stroke={isPicked ? '#111' : 'none'}
-              strokeWidth={1.5}
+              fill={isRust ? 'var(--s2s-rust)' : s.modality === 'EEG' ? 'none' : 'currentColor'}
+              fillOpacity={isPicked ? 1 : 0.8}
+              stroke={isRust ? 'var(--s2s-rust)' : 'currentColor'}
+              strokeWidth={isPicked ? 2 : 1.35}
               style={{ cursor: 'pointer' }}
               onClick={() => setPickedId(s.id)}
             />
@@ -152,7 +152,7 @@ export function CorticalAtlas3D() {
                 const normSize = 0.065 + 0.055 * (Math.abs(s.metric) / maxMetric);
                 const geo = new THREE.SphereGeometry(normSize, 16, 16);
                 const colorHex =
-                  s.modality === 'TD-fNIRS' ? 0xc2410c : s.modality === 'EEG' ? 0x1d4ed8 : 0x0f766e;
+                  s.modality === 'TD-fNIRS' ? 0x9b4019 : s.modality === 'EEG' ? 0x54493f : 0x211a16;
                 const mat = new THREE.MeshStandardMaterial({
                   color: colorHex,
                   roughness: 0.3,

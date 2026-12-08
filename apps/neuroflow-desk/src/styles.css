@@ -1,77 +1,253 @@
+/* Sense-to-Silicon Edition 52 ("Shown working") Design Layer for NeuroFlow Signal Desk */
+:root {
+  --s2s-page: #f4ede1;
+  --s2s-paper: #fbf8f2;
+  --s2s-sand: #ece3d3;
+  --s2s-ink: #211a16;
+  --s2s-mute: #54493f;
+  --s2s-rust: #9b4019;
+  --s2s-hair: rgba(33, 26, 22, 0.14);
+  --s2s-hair-2: rgba(33, 26, 22, 0.28);
+  --s2s-r: 6px;
+  --s2s-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --s2s-sh-sheet: 0 14px 36px rgba(33, 26, 22, 0.08);
+}
+
+[data-theme='dark'] {
+  --s2s-page: #0f0b09;
+  --s2s-paper: #1a1411;
+  --s2s-sand: #241c17;
+  --s2s-ink: #f1e6d6;
+  --s2s-mute: #cdbfad;
+  --s2s-rust: #ef8a57;
+  --s2s-hair: rgba(241, 230, 214, 0.14);
+  --s2s-hair-2: rgba(241, 230, 214, 0.28);
+  --s2s-sh-sheet: 0 18px 44px rgba(0, 0, 0, 0.48);
+}
+
+body {
+  background-color: var(--s2s-page);
+  color: var(--s2s-ink);
+  transition: background-color 320ms var(--s2s-ease), color 320ms var(--s2s-ease);
+}
+
+/* Dark mode: 24px precision instrument grid */
+[data-theme='dark'] body {
+  background-image:
+    linear-gradient(to right, rgba(241, 230, 214, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 230, 214, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
 .nf-shell {
   min-height: 100vh;
 }
 
+/* Top Sense-to-Silicon Navigation & Instrument Theme Toggle */
 .nf-mode-bar {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(0, 0, 0, 0.02);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--s2s-hair);
+  background: var(--s2s-paper);
+  backdrop-filter: blur(8px);
 }
 
 .nf-mode-inner {
-  max-width: 1240px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 10px 20px;
+  padding: 10px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nf-mode-group {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  align-items: center;
 }
 
 .nf-mode-btn {
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 0, 0, 0.16);
+  border: 1px solid var(--s2s-hair-2);
   background: transparent;
+  color: var(--s2s-ink);
   cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: all 160ms var(--s2s-ease);
+}
+
+.nf-mode-btn:hover {
+  border-color: var(--s2s-ink);
 }
 
 .nf-mode-btn.active {
-  background: #1c1917;
-  color: #fafaf9;
-  border-color: #1c1917;
+  background: var(--s2s-ink);
+  color: var(--s2s-paper);
+  border-color: var(--s2s-ink);
 }
 
-.nf-cta-strip {
-  margin-top: 20px;
-}
-
-.nf-dropzone {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  border: 2px dashed rgba(194, 65, 12, 0.45);
-  border-radius: 10px;
-  background: rgba(194, 65, 12, 0.04);
+.nf-theme-toggle {
+  padding: 5px 12px;
+  border-radius: var(--s2s-r);
+  border: 1px solid var(--s2s-hair-2);
+  background: transparent;
+  color: var(--s2s-mute);
   cursor: pointer;
-  font-weight: 600;
-  font-size: 0.9rem;
-  text-align: center;
+  font-size: 0.84rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.nf-dropzone input {
-  display: none;
+.nf-theme-toggle:hover {
+  color: var(--s2s-ink);
+  border-color: var(--s2s-ink);
 }
 
 .nf-main {
-  max-width: 1240px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 24px 20px 64px;
+  padding: 40px 24px 96px;
 }
 
+/* Sense-to-Silicon editorial breathing room (64–88px desktop) */
 .nf-section {
-  margin-top: 28px;
+  margin-top: 64px;
 }
 
 .nf-tab-body {
-  padding-top: 20px;
+  padding-top: 28px;
 }
 
 .nf-stack {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 28px;
+}
+
+/* Ruled Answer Sheet (the single surface with shadow) */
+.s2s-answer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin-top: 32px;
+}
+
+.s2s-sheet {
+  background: var(--s2s-paper);
+  border: 1px solid var(--s2s-hair-2);
+  border-top: 4px solid var(--s2s-ink);
+  border-radius: var(--s2s-r);
+  padding: 24px;
+  box-shadow: var(--s2s-sh-sheet);
+}
+
+.s2s-sheet-eyebrow {
+  font-size: 0.82rem;
+  color: var(--s2s-mute);
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+
+.s2s-sheet-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+
+.s2s-spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--s2s-hair);
+  font-size: 0.92rem;
+}
+
+.s2s-spec-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+/* Hatched unknown marker (.s2s-unk-mk) */
+.s2s-unk-mk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.s2s-unk-bar {
+  display: inline-block;
+  width: 24px;
+  height: 10px;
+  border: 1px dashed var(--s2s-mute);
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 3px,
+    rgba(84, 73, 63, 0.28) 3px,
+    rgba(84, 73, 63, 0.28) 4px
+  );
+}
+
+.s2s-unk-word {
+  font-style: italic;
+  color: var(--s2s-mute);
+  font-size: 0.95rem;
+}
+
+/* FIG. 1 Isometric Plate */
+.s2s-figure {
+  background: var(--s2s-paper);
+  border: 1px solid var(--s2s-hair);
+  border-radius: var(--s2s-r);
+  padding: 16px 18px 14px;
+  margin: 0;
+}
+
+.s2s-iso-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  color: var(--s2s-ink);
+}
+
+.s2s-iso-label {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--s2s-ink);
+}
+
+.s2s-iso-sub {
+  font-size: 11px;
+  fill: var(--s2s-mute);
+}
+
+.s2s-fig-plate {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--s2s-hair);
+  font-size: 0.84rem;
+  color: var(--s2s-mute);
+}
+
+.s2s-fig-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  color: var(--s2s-ink);
 }
 
 .nf-toolbar {
@@ -85,22 +261,22 @@
 .nf-atlas-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
-  gap: 20px;
+  gap: 24px;
   align-items: start;
 }
 
 .nf-grid-2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-  gap: 20px;
+  gap: 24px;
   align-items: start;
 }
 
 .nf-findings-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 20px;
-  margin-top: 24px;
+  gap: 24px;
+  margin-top: 28px;
 }
 
 .nf-flat-atlas {
@@ -129,14 +305,15 @@
   align-items: center;
   gap: 10px;
   padding-bottom: 8px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid var(--s2s-hair);
   font-size: 0.9rem;
 }
 
 .nf-hint {
-  font-size: 0.85rem;
-  opacity: 0.78;
-  line-height: 1.45;
+  font-size: 0.88rem;
+  color: var(--s2s-mute);
+  line-height: 1.5;
+  max-width: 65ch;
 }
 
 .nf-physics-bar {
@@ -148,13 +325,13 @@
 
 .nf-muted {
   font-size: 0.9rem;
-  opacity: 0.75;
+  color: var(--s2s-mute);
 }
 
 .nf-sliders {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   margin: 12px 0 18px;
 }
 
@@ -167,7 +344,7 @@
 
 .nf-slider-row input[type='range'] {
   width: 100%;
-  accent-color: #c2410c;
+  accent-color: var(--s2s-rust);
 }
 
 .nf-kpi-inline {
@@ -176,8 +353,34 @@
   gap: 14px;
 }
 
+.nf-cta-strip {
+  margin-top: 28px;
+}
+
+.nf-dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 1.5px dashed var(--s2s-hair-2);
+  border-radius: var(--s2s-r);
+  background: var(--s2s-sand);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.nf-dropzone input {
+  display: none;
+}
+
 @media (max-width: 900px) {
-  .nf-atlas-grid {
+  .nf-atlas-grid,
+  .s2s-answer-grid {
     grid-template-columns: 1fr;
+  }
+  .nf-section {
+    margin-top: 36px;
   }
 }
