@@ -23,17 +23,17 @@ export function StoryRoom({ onNavigate }: StoryRoomProps) {
 
   return (
     <div className="nf-story">
-      {/* Editorial Hero Header — zero tab chrome, plain English */}
+      {/* Editorial Hero Header — instant human WHY in the first 5 seconds */}
       <header className="s2s-hero-header">
         <div className="s2s-sheet-eyebrow">NeuroFlow Platform · Shown working · Edition 52</div>
         <h1 className="s2s-hero-h1">
-          Reading human brain activity <em>without a $3M hospital scanner</em>
+          An ECG for the human brain — <em>without a $3M hospital scanner</em>
         </h1>
         <p className="s2s-hero-lede">
-          Most brain studies test only a few dozen people inside giant MRI rooms. We built an open AI platform for
-          lightweight headsets that combine <strong>harmless pulses of light</strong> (tracking oxygen flow) with{' '}
-          <strong>electrical brain-wave sensors</strong> — and tested it on{' '}
-          <strong>2.23 GB of real human brain recordings</strong> from Kernel Flow 2.
+          Doctors measure your heart with an ECG and your blood with a lab test, yet depression and memory
+          disorders are still treated by 8-week trial and error on paper checklists. We built an open AI platform
+          for lightweight headsets that combine <strong>harmless pulses of light</strong> with{' '}
+          <strong>brain-wave sensors</strong> — verified on <strong>2.23 GB of real human scans</strong> (Kernel Flow 2).
         </p>
       </header>
 
@@ -81,6 +81,44 @@ export function StoryRoom({ onNavigate }: StoryRoomProps) {
             </ButtonRow>
           </div>
         </aside>
+      </section>
+
+      {/* THE WHY — Plain-English Human & Scientific Stakes */}
+      <section className="nf-section">
+        <div className="s2s-sec-head">
+          <span className="s2s-sec-num">00</span>
+          <div>
+            <div className="s2s-sheet-eyebrow">Why This Matters · Medicine’s Last Unmeasured Organ</div>
+            <h2 className="s2s-sec-title">Psychiatry and neurology are the only fields that rarely measure the organ they treat</h2>
+          </div>
+        </div>
+
+        <div className="nf-findings-grid">
+          <Card
+            number={1}
+            kicker="The Blindfold in Brain Care"
+            title="Doctors still prescribe depression &amp; memory therapies by trial and error"
+          >
+            Cardiologists have ECGs; oncologists have biopsies. Brain doctors mostly rely on paper questionnaires —
+            waiting 8 weeks to learn whether a depression treatment worked, while over 90% of new brain-drug trials fail.
+          </Card>
+          <Card
+            number={2}
+            kicker="Why $3M MRI Scanners Can’t Scale"
+            title="Neuroscience has been trapped in tiny 30-person hospital studies"
+          >
+            Giant MRI tubes cost millions and cannot run in everyday clinics. Wearable headsets that shine harmless
+            pulses of light and read brain waves bring cortical measurement into a normal chair in minutes.
+          </Card>
+          <Card
+            number={3}
+            kicker="Why Foundation AI Changes Everything"
+            title="Moving from hand-crafted lab rules to 100,000-hour brain scaling laws"
+          >
+            All 67 public academic light-brain datasets combined total just 1,955 hours. Scaling standardized wearable
+            recordings toward 100,000+ hours unlocks objective brain-age, memory, and treatment-response biomarkers.
+          </Card>
+        </div>
       </section>
 
       {/* Tactile RevealPair Curtain Wipe */}
