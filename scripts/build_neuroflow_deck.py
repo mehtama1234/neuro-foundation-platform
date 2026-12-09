@@ -91,94 +91,86 @@ def spine(active_key: str) -> str:
 # ─────────────────────────────────────────────────────────────────────────────
 def stage_slide_1() -> str:
     h: list[str] = []
-    h.append(t(0, 18, "THE SHIFT · FROM $3M HOSPITAL VAULT TO EVERYDAY CHAIR", 15, RUST, 600, ls=2))
+    h.append(t(0, 18, "THE SHIFT · FROM $3M HOSPITAL VAULT TO EVERYDAY CHAIR", 15, MUTE, 600, ls=2))
     h.append(f'<rect x="0" y="34" width="560" height="426" rx="16" fill="{SAND}"/>')
 
     # Stylized human head profile wearing lightweight optical+EEG headband
     h.append('<g transform="translate(46,62)">')
     h.append(f'<ellipse cx="105" cy="336" rx="88" ry="8" fill="{ESP}" opacity=".12"/>')
-    # Neck & head silhouette
     h.append(
         f'<path d="M72 320 v-44 c-26 -10 -44 -38 -44 -76 c0 -66 44 -116 106 -116 '
         f'c58 0 100 44 100 104 c0 36 -12 64 -34 86 c-6 14 -6 28 -4 46 z" '
         f'fill="{PAPER}" stroke="{ESP}" stroke-width="2.6"/>'
     )
-    # Subtle stylized brain dome inside head
     h.append(
         f'<path d="M58 172 c-4 -42 26 -74 72 -74 c44 0 74 28 74 68 c0 28 -16 48 -42 52 '
         f'c-14 2 -28 -2 -38 -10 c-16 8 -46 6 -66 -36 z" '
         f'fill="{PSOFT}" stroke="{MID}" stroke-width="1.8" stroke-dasharray="4 3"/>'
     )
-    # Minimalist wearable headband across forehead
     h.append(
         f'<path d="M24 148 q88 -26 196 -4 l-4 34 q-94 -20 -196 4 z" '
         f'fill="{ESP}" stroke="{INK}" stroke-width="2"/>'
     )
-    # Rust optical module on forehead
-    h.append(f'<rect x="44" y="138" width="44" height="24" rx="6" fill="{RUST}"/>')
+    h.append(f'<rect x="44" y="138" width="44" height="24" rx="6" fill="{MID}" stroke="{PAPER}" stroke-width="1.5"/>')
     h.append(f'<circle cx="56" cy="150" r="4" fill="{PEACH}"/><circle cx="76" cy="150" r="4" fill="{PEACH}"/>')
     h.append("</g>")
 
-    # Zoom ring on forehead sensor + magnifying lens
-    h.append(f'<circle cx="112" cy="212" r="28" fill="none" stroke="{RUST}" stroke-width="3"/>')
+    # Zoom ring on forehead sensor + magnifying lens (THE ONE RUST FOCAL MARK: deep cortical photon arc)
+    h.append(f'<circle cx="112" cy="212" r="28" fill="none" stroke="{ESP}" stroke-width="2.4"/>')
     cx, cy, R = 428, 194, 102
-    h.append(f'<path d="M140 206 L{cx-R+6} {cy+16}" stroke="{RUST}" stroke-width="2.4" stroke-dasharray="5 4"/>')
+    h.append(f'<path d="M140 206 L{cx-R+6} {cy+16}" stroke="{ESP}" stroke-width="2" stroke-dasharray="5 4"/>')
     h.append(f'<clipPath id="zoom1"><circle cx="{cx}" cy="{cy}" r="{R}"/></clipPath>')
     h.append(f'<g clip-path="url(#zoom1)">')
     h.append(f'<rect x="{cx-R}" y="{cy-R}" width="{2*R}" height="{2*R}" fill="{PAPER}"/>')
-    # Layers inside zoom: scalp, skull, cortex
-    h.append(f'<rect x="{cx-R}" y="{cy-62}" width="{2*R}" height="32" fill="{PEACH}" opacity=".55"/>')
-    h.append(f'<rect x="{cx-R}" y="{cy-30}" width="{2*R}" height="28" fill="{SAND}"/>')
-    h.append(f'<rect x="{cx-R}" y="{cy-2}" width="{2*R}" height="106" fill="{PSOFT}"/>')
-    # Scalp/skull/cortex labels
+    h.append(f'<rect x="{cx-R}" y="{cy-62}" width="{2*R}" height="32" fill="{SAND}"/>')
+    h.append(f'<rect x="{cx-R}" y="{cy-30}" width="{2*R}" height="28" fill="{LINE}" opacity=".55"/>')
+    h.append(f'<rect x="{cx-R}" y="{cy-2}" width="{2*R}" height="106" fill="{PAPER}"/>')
     h.append(t(cx - 86, cy - 41, "SCALP", 11, MUTE, 600, ls=1))
     h.append(t(cx - 86, cy - 12, "SKULL", 11, MUTE, 600, ls=1))
-    h.append(t(cx - 86, cy + 20, "CORTEX", 11, RUST, 600, ls=1))
-    # Laser source & detector
+    h.append(t(cx - 86, cy + 20, "CORTEX", 11, INK, 600, ls=1))
     h.append(f'<rect x="{cx-58}" y="{cy-78}" width="26" height="18" rx="4" fill="{ESP}"/>')
-    h.append(f'<rect x="{cx+32}" y="{cy-78}" width="26" height="18" rx="4" fill="{RUST}"/>')
-    # Shallow dashed scalp arc vs deep rust cortical banana arc
+    h.append(f'<rect x="{cx+32}" y="{cy-78}" width="26" height="18" rx="4" fill="{ESP}"/>')
     h.append(
         f'<path d="M{cx-45} {cy-60} Q{cx} {cy-28} {cx+45} {cy-60}" '
-        f'fill="none" stroke="{ESP}" stroke-width="2.4" stroke-dasharray="5 4"/>'
+        f'fill="none" stroke="{MID}" stroke-width="2.2" stroke-dasharray="5 4"/>'
     )
+    # SINGLE RUST FOCAL MARK on Slide 1:
     h.append(
         f'<path d="M{cx-45} {cy-60} C{cx-32} {cy+66}, {cx+32} {cy+66}, {cx+45} {cy-60}" '
-        f'fill="none" stroke="{RUST}" stroke-width="5.5" stroke-linecap="round"/>'
+        f'fill="none" stroke="{RUST}" stroke-width="6" stroke-linecap="round"/>'
     )
     h.append("</g>")
-    h.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{RUST}" stroke-width="3"/>')
+    h.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{ESP}" stroke-width="2.6"/>')
     h.append(t(cx, cy + R + 28, "inside the headband: light + EEG", 16, INK, 600, "middle"))
     h.append(t(cx, cy + R + 50, "times photons down to deep cortex", 16, MUTE, anchor="middle"))
     h.append(t(28, 442, "Measures cortical blood flow + brain waves in a normal clinic chair.", 16, INK))
 
-    # Curved rust arrows to Today's Hospital MRI vs NeuroFlow Wearable
-    h.append(f'<path d="M570 194 C616 194, 616 122, 672 122" fill="none" stroke="{RUST}" stroke-width="2.4" marker-end="url(#arr)"/>')
-    h.append(f'<path d="M570 296 C616 296, 616 356, 672 356" fill="none" stroke="{RUST}" stroke-width="2.4" marker-end="url(#arr)"/>')
+    # Calm charcoal arrows
+    h.append(f'<path d="M570 194 C616 194, 616 122, 672 122" fill="none" stroke="{ESP}" stroke-width="2.2" marker-end="url(#arr)"/>')
+    h.append(f'<path d="M570 296 C616 296, 616 356, 672 356" fill="none" stroke="{ESP}" stroke-width="2.2" marker-end="url(#arr)"/>')
 
     # Top card: Today's Hospital MRI icon
     h.append('<g transform="translate(692,62)">')
-    h.append(f'<rect width="112" height="112" rx="12" fill="{ESP}"/>')
-    h.append(f'<circle cx="56" cy="54" r="34" fill="{MID}" stroke="{PAPER}" stroke-width="2.5"/>')
+    h.append(f'<rect width="112" height="112" rx="12" fill="{SAND}" stroke="{LINE}" stroke-width="1.8"/>')
+    h.append(f'<circle cx="56" cy="54" r="34" fill="{PAPER}" stroke="{ESP}" stroke-width="2.4"/>')
     h.append(f'<circle cx="56" cy="54" r="18" fill="{ESP}"/>')
-    h.append(f'<rect x="34" y="68" width="44" height="14" rx="3" fill="{PEACH}"/>')
+    h.append(f'<rect x="34" y="68" width="44" height="14" rx="3" fill="{MID}"/>')
     h.append("</g>")
     h.append(t(832, 96, "Today’s hospital MRI", 22, INK, 600))
     h.append(t(832, 124, "$3M magnet in a shielded room", 17, MUTE))
     h.append(t(832, 148, "traps research in 30-person studies", 17, MUTE))
 
-    # Bottom card: NeuroFlow Wearable + AI icon
+    # Bottom card: NeuroFlow Wearable + AI icon (espresso, not rust)
     h.append('<g transform="translate(692,294)">')
-    h.append(f'<rect x="-18" y="-18" width="148" height="148" rx="18" fill="none" stroke="{RUST}" stroke-width="2" stroke-dasharray="7 5"/>')
-    h.append(f'<rect width="112" height="112" rx="12" fill="{RUST}"/>')
-    h.append(f'<path d="M18 42 q10 -12 20 0 t20 0 t20 0 t18 0" stroke="{PSOFT}" stroke-width="2.8" fill="none"/>')
-    h.append(f'<path d="M18 70 l10 -16 l8 28 l10 -24 l10 18 l12 -14 l12 10 l14 -2" stroke="{PEACH}" stroke-width="2.5" fill="none"/>')
+    h.append(f'<rect width="112" height="112" rx="12" fill="{ESP}"/>')
+    h.append(f'<path d="M18 42 q10 -12 20 0 t20 0 t20 0 t18 0" stroke="{PEACH}" stroke-width="2.8" fill="none"/>')
+    h.append(f'<path d="M18 70 l10 -16 l8 28 l10 -24 l10 18 l12 -14 l12 10 l14 -2" stroke="{PAPER}" stroke-width="2.4" fill="none"/>')
     h.append("</g>")
     h.append(t(832, 328, "NeuroFlow wearable + AI", 22, INK, 600))
     h.append(t(832, 356, "light + brain waves in any chair", 17, MUTE))
-    h.append(t(832, 380, "verified on 2.23 GB real human scans", 17, RUST, 600))
+    h.append(t(832, 380, "verified on 2.23 GB real human scans", 17, INK, 600))
 
-    # Right dark espresso summary card: SAME BRAIN, SAME TEST
+    # Right dark espresso summary card
     h.append(f'<g transform="translate(1156,36)"><rect width="300" height="424" rx="14" fill="{ESP}"/>')
     h.append(t(24, 42, "SAME BRAIN, SAME TEST", 14, PEACH, 600, ls=2))
     rows = [
@@ -190,7 +182,7 @@ def stage_slide_1() -> str:
     for i, (lab, val, glyph) in enumerate(rows):
         yy = 74 + i * 78
         h.append(f'<g transform="translate(24,{yy})">')
-        h.append(f'<rect width="46" height="46" rx="9" fill="{PEACH}"/>')
+        h.append(f'<rect width="46" height="46" rx="9" fill="{SAND}"/>')
         h.append(t(23, 31, glyph, 22, ESP, 600, "middle"))
         h.append("</g>")
         h.append(t(86, yy + 20, lab, 17, PEACH))
@@ -206,7 +198,7 @@ def stage_slide_1() -> str:
 # ─────────────────────────────────────────────────────────────────────────────
 def stage_slide_2() -> str:
     h: list[str] = []
-    h.append(t(0, 18, "LATE PHOTONS · 960 PICOSECONDS (30 MM PATH)", 15, RUST, 600, ls=2))
+    h.append(t(0, 18, "LATE PHOTONS · 960 PICOSECONDS (30 MM PATH)", 15, INK, 600, ls=2))
     h.append(t(820, 18, "EARLY PHOTONS · 276 PICOSECONDS (10 MM PATH)", 15, MUTE, 600, ls=2))
 
     # Left top box: smooth deep cortical HbO curve (width 636 -> clean 184px center channel)
@@ -287,12 +279,12 @@ def stage_slide_2() -> str:
 def stage_slide_3() -> str:
     h: list[str] = []
     # Step 1: 3D Brain Sensor Grid
-    h.append(t(0, 22, "1 · ANY HEADSET ON ONE 3D MAP", 15, RUST, 600, ls=2))
+    h.append(t(0, 22, "1 · ANY HEADSET ON ONE 3D MAP", 15, MUTE, 600, ls=2))
     h.append('<g transform="translate(0,44)">')
     for r in range(6):
         for c in range(6):
             v = math.exp(-((c - 2.6) ** 2 + (r - 2.2) ** 2) / 3.2)
-            col = ESP if v > 0.78 else RUST if v > 0.45 else PEACH if v > 0.22 else PSOFT
+            col = ESP if v > 0.78 else MID if v > 0.45 else LINE if v > 0.22 else SAND
             h.append(f'<rect x="{c*36}" y="{r*36}" width="32" height="32" rx="4" fill="{col}"/>')
     h.append(f'<rect x="70" y="34" width="108" height="108" rx="6" fill="none" stroke="{INK}" stroke-width="3"/>')
     h.append("</g>")
@@ -300,10 +292,10 @@ def stage_slide_3() -> str:
     h.append(t(0, 314, "(x, y, z) so different caps speak one language", 16, MUTE))
 
     # Arrow 1 -> 2
-    h.append(f'<path d="M180 132 C240 132, 260 170, 316 170" fill="none" stroke="{RUST}" stroke-width="2.6" marker-end="url(#arr)"/>')
+    h.append(f'<path d="M180 132 C240 132, 260 170, 316 170" fill="none" stroke="{ESP}" stroke-width="2.4" marker-end="url(#arr)"/>')
 
-    # Step 2: Fuse & Route (Visual Math Blocks)
-    h.append(t(330, 22, "2 · ALIGN FAST ELECTRIC + SLOW LIGHT", 15, RUST, 600, ls=2))
+    # Step 2: Fuse & Route (Visual Math Blocks — calm sand/espresso, NO rust)
+    h.append(t(330, 22, "2 · ALIGN FAST ELECTRIC + SLOW LIGHT", 15, MUTE, 600, ls=2))
     blocks = [
         ("EEG", "fast", "4s lag", "256 Hz"),
         ("Light", "deep", "HbO/R", "960 ps"),
@@ -311,36 +303,37 @@ def stage_slide_3() -> str:
     ]
     for i, (a, sub_a, b, sub_b) in enumerate(blocks):
         yy = 52 + i * 90
-        h.append(f'<rect x="330" y="{yy}" width="92" height="68" rx="8" fill="{PEACH if i==0 else PSOFT if i==1 else RUST}"/>')
+        h.append(f'<rect x="330" y="{yy}" width="92" height="68" rx="8" fill="{SAND if i<2 else MID}"/>')
         h.append(t(376, yy + 32, a, 20, PAPER if i == 2 else INK, 600, "middle"))
-        h.append(t(376, yy + 54, sub_a, 14, PSOFT if i == 2 else MUTE, anchor="middle"))
+        h.append(t(376, yy + 54, sub_a, 14, SAND if i == 2 else MUTE, anchor="middle"))
         h.append(t(446, yy + 42, "+", 24, MUTE, 600, "middle"))
         h.append(f'<rect x="470" y="{yy}" width="92" height="68" rx="8" fill="{ESP}"/>')
         h.append(t(516, yy + 32, b, 19, PAPER, 600, "middle"))
-        h.append(t(516, yy + 54, sub_b, 14, PEACH, anchor="middle"))
+        h.append(t(516, yy + 54, sub_b, 14, LINE, anchor="middle"))
 
-    # Bracket into Sparse MoE block
-    h.append(f'<path d="M578 86 h24 v180 h-24 M602 176 h44" fill="none" stroke="{RUST}" stroke-width="2.4" marker-end="url(#arr)"/>')
-    h.append(f'<rect x="656" y="122" width="194" height="108" rx="12" fill="{RUST}"/>')
-    h.append(t(753, 164, "Criss-Cross + MoE", 20, PAPER, 600, "middle"))
-    h.append(t(753, 192, "405,020 params", 17, PSOFT, anchor="middle"))
-    h.append(t(753, 214, "Top-2 routed experts", 14, PEACH, anchor="middle"))
+    # Bracket into Sparse MoE block (calm paper with espresso frame)
+    h.append(f'<path d="M578 86 h24 v180 h-24 M602 176 h44" fill="none" stroke="{ESP}" stroke-width="2.2" marker-end="url(#arr)"/>')
+    h.append(f'<rect x="656" y="122" width="194" height="108" rx="12" fill="{PAPER}" stroke="{ESP}" stroke-width="2.2"/>')
+    h.append(t(753, 164, "Criss-Cross + MoE", 20, INK, 600, "middle"))
+    h.append(t(753, 192, "405,020 params", 17, MUTE, anchor="middle"))
+    h.append(t(753, 214, "Top-2 routed experts", 14, MUTE, anchor="middle"))
 
     # Legend under Step 2
-    h.append(f'<rect x="330" y="346" width="18" height="18" rx="3" fill="{PEACH}"/>')
+    h.append(f'<rect x="330" y="346" width="18" height="18" rx="3" fill="{SAND}" stroke="{LINE}"/>')
     h.append(t(358, 361, "raw sensor stream entering the model", 15, MUTE))
     h.append(f'<rect x="330" y="374" width="18" height="18" rx="3" fill="{ESP}"/>')
     h.append(t(358, 389, "physics-informed alignment rule (4–6 s HRF lag)", 15, MUTE))
 
     # Arrow 2 -> 3
-    h.append(f'<path d="M858 176 h62" fill="none" stroke="{RUST}" stroke-width="2.6" marker-end="url(#arr)"/>')
+    h.append(f'<path d="M858 176 h62" fill="none" stroke="{ESP}" stroke-width="2.4" marker-end="url(#arr)"/>')
 
-    # Step 3: Two Clean Outputs (Trait vs State)
-    h.append(t(940, 22, "3 · SPLIT INTO TWO CLEAN SCORES", 15, RUST, 600, ls=2))
+    # Step 3: Two Clean Outputs (SINGLE RUST MARK: 0.997 numeral!)
+    h.append(t(940, 22, "3 · SPLIT INTO TWO CLEAN SCORES", 15, MUTE, 600, ls=2))
     h.append(f'<rect x="940" y="52" width="516" height="134" rx="14" fill="{ESP}"/>')
-    h.append(t(972, 108, "Trait Score · 0.997", 36, PAPER, 400, font=FD))
-    h.append(t(972, 140, "who you are — stable biological fingerprint across visits", 17, PEACH))
-    h.append(t(972, 166, "used for brain-age, memory decline, &amp; drug-trial screening", 15, PSOFT))
+    h.append(t(972, 108, 'Trait Score · <tspan fill="#e3b98f">0.997</tspan>', 36, PAPER, 400, font=FD))
+    h.append(f'<rect x="940" y="52" width="8" height="134" rx="2" fill="{RUST}"/>')
+    h.append(t(972, 140, "who you are — stable biological fingerprint across visits", 17, LINE))
+    h.append(t(972, 166, "used for brain-age, memory decline, &amp; drug-trial screening", 15, SAND))
 
     h.append(t(1198, 224, "separated orthogonally from", 16, MUTE, anchor="middle", style="italic"))
 
@@ -419,20 +412,18 @@ def stage_slide_4() -> str:
 # ─────────────────────────────────────────────────────────────────────────────
 def stage_slide_5() -> str:
     h: list[str] = []
-    h.append(t(0, 18, "REAL HUMAN KERNEL FLOW 2 RECORDINGS · 60 CORTICAL CHANNELS (2.23 GB)", 15, RUST, 600, ls=2))
+    h.append(t(0, 18, "REAL HUMAN KERNEL FLOW 2 RECORDINGS · 60 CORTICAL CHANNELS (2.23 GB)", 15, MUTE, 600, ls=2))
 
-    # Left: 10 x 6 sensor grid (all 60 channels verified passing heartbeat QC)
+    # Left: 10 x 6 sensor grid (calm espresso + sand; ONLY the focal verified cluster uses subtle warm highlight)
     h.append('<g transform="translate(0,38)">')
     for r in range(6):
         for c in range(10):
-            # Highlight top-left 3x5 prefrontal + motor focus cluster in deep rust, rest verified peach
             in_focus = r < 3 and c < 5
-            col = RUST if in_focus else PEACH
-            h.append(f'<rect x="{c*62}" y="{r*54}" width="54" height="46" rx="5" fill="{col}"/>')
-            h.append(t(c * 62 + 27, r * 54 + 28, f"C{r*10+c+1:02d}", 13, PAPER if in_focus else ESP, 600, "middle"))
-    # Crisp leader box (Slide 4 signature!)
-    h.append(f'<rect x="-4" y="-4" width="310" height="162" rx="6" fill="none" stroke="{INK}" stroke-width="2.6"/>')
-    h.append(f'<line x1="306" y1="76" x2="344" y2="76" stroke="{INK}" stroke-width="2.4"/>')
+            col = ESP if in_focus else SAND
+            h.append(f'<rect x="{c*62}" y="{r*54}" width="54" height="46" rx="5" fill="{col}" stroke="{LINE if not in_focus else ESP}" stroke-width="1"/>')
+            h.append(t(c * 62 + 27, r * 54 + 28, f"C{r*10+c+1:02d}", 13, PAPER if in_focus else MUTE, 600, "middle"))
+    h.append(f'<rect x="-4" y="-4" width="310" height="162" rx="6" fill="none" stroke="{INK}" stroke-width="2.4"/>')
+    h.append(f'<line x1="306" y1="76" x2="344" y2="76" stroke="{INK}" stroke-width="2.2"/>')
     h.append(f'<rect x="344" y="48" width="276" height="56" rx="8" fill="{PAPER}" stroke="{INK}" stroke-width="1.8"/>')
     h.append(t(362, 72, "60 / 60 sensors pass cardiac QC", 16, INK, 600))
     h.append(t(362, 92, "Welch 0.8–1.8 Hz heartbeat check", 14, MUTE))
@@ -511,9 +502,9 @@ def stage_slide_6() -> str:
 # ─────────────────────────────────────────────────────────────────────────────
 def stage_slide_7() -> str:
     h: list[str] = []
-    h.append(t(0, 18, "PHASE II/III CNS DRUG TRIAL · SAME 80% STATISTICAL POWER", 15, RUST, 600, ls=2))
+    h.append(t(0, 18, "PHASE II/III CNS DRUG TRIAL · SAME 80% STATISTICAL POWER", 15, MUTE, 600, ls=2))
 
-    # Left: 390 patients (26 x 15 dots), first 110 highlighted in rust, 280 quiet sand
+    # Left: 390 patients (first 110 in dark espresso, 280 quiet sand — NO rust yet)
     h.append(f'<rect x="0" y="34" width="540" height="360" rx="14" fill="{PAPER}" stroke="{LINE}" stroke-width="1.5"/>')
     h.append(t(24, 68, "Standard questionnaire trial · 390 patients", 20, INK, 600))
     h.append(t(24, 92, "low reliability (ICC 0.40) forces massive enrollment · $25.4M", 16, MUTE))
@@ -521,21 +512,21 @@ def stage_slide_7() -> str:
         r, c = divmod(i, 26)
         cx = 28 + c * 19.2
         cy = 116 + r * 17.5
-        col = RUST if i < 110 else LINE
+        col = ESP if i < 110 else LINE
         h.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5.5" fill="{col}"/>')
 
-    # Center arrow & screening gate
-    h.append(f'<path d="M554 214 h56" fill="none" stroke="{RUST}" stroke-width="3" marker-end="url(#arr)"/>')
-    h.append(f'<rect x="622" y="138" width="168" height="152" rx="12" fill="{PSOFT}" stroke="{RUST}" stroke-width="2.4"/>')
-    h.append(t(706, 176, "NEUROFLOW", 14, RUST, 600, "middle", ls=2))
+    # Center arrow & screening gate (calm ink/paper)
+    h.append(f'<path d="M554 214 h56" fill="none" stroke="{ESP}" stroke-width="2.6" marker-end="url(#arr)"/>')
+    h.append(f'<rect x="622" y="138" width="168" height="152" rx="12" fill="{SAND}" stroke="{ESP}" stroke-width="2"/>')
+    h.append(t(706, 176, "NEUROFLOW", 14, MUTE, 600, "middle", ls=2))
     h.append(t(706, 206, "Brain Screen", 22, INK, 600, "middle"))
-    h.append(t(706, 234, "ICC 0.88", 17, RUST, 600, "middle"))
-    h.append(t(706, 258, "AUC 0.86", 17, INK, 500, "middle"))
-    h.append(f'<path d="M798 214 h56" fill="none" stroke="{RUST}" stroke-width="3" marker-end="url(#arr)"/>')
+    h.append(t(706, 234, "ICC 0.88", 17, INK, 600, "middle"))
+    h.append(t(706, 258, "AUC 0.86", 17, MUTE, 500, "middle"))
+    h.append(f'<path d="M798 214 h56" fill="none" stroke="{ESP}" stroke-width="2.6" marker-end="url(#arr)"/>')
 
-    # Right top: 110-dot rust block
-    h.append(f'<rect x="866" y="34" width="590" height="206" rx="14" fill="{PAPER}" stroke="{RUST}" stroke-width="2.2"/>')
-    h.append(t(890, 68, "NeuroFlow-enriched trial · 110 patients", 20, RUST, 600))
+    # Right top: 110-dot block (THE ONE RUST FOCAL MARK on Slide 7!)
+    h.append(f'<rect x="866" y="34" width="590" height="206" rx="14" fill="{PAPER}" stroke="{LINE}" stroke-width="1.8"/>')
+    h.append(t(890, 68, "NeuroFlow-enriched trial · 110 patients", 20, INK, 600))
     h.append(t(890, 92, "same 80% statistical power · $7.4M including $1.2k/scan", 16, MUTE))
     for i in range(110):
         r, c = divmod(i, 22)
@@ -546,9 +537,9 @@ def stage_slide_7() -> str:
     # Right bottom: Dark espresso net savings card
     h.append(f'<rect x="866" y="258" width="590" height="136" rx="14" fill="{ESP}"/>')
     h.append(t(894, 326, "$18.0M saved", 46, PAPER, 400, font=FD))
-    h.append(t(894, 362, "71.8% fewer patients enrolled · ~12 months faster readout", 18, PEACH))
+    h.append(t(894, 362, "71.8% fewer patients enrolled · ~12 months faster readout", 18, LINE))
     h.append(t(1426, 322, "-280", 40, PEACH, 400, "end", font=FD))
-    h.append(t(1426, 352, "patients", 16, PSOFT, anchor="end"))
+    h.append(t(1426, 352, "patients", 16, SAND, anchor="end"))
 
     h.append(t(0, 424, "Modeled via d_eff = d_true × √ICC × enrichment(AUC). Break-even sits near AUC 0.62 — positive ROI holds even at 2.5× scan cost.", 16, MUTE))
     return f'<svg width="1456" height="444" viewBox="0 0 1456 444"><g {F}>' + "".join(h) + "</g></svg>"
@@ -559,7 +550,7 @@ def stage_slide_7() -> str:
 # ─────────────────────────────────────────────────────────────────────────────
 def stage_slide_8() -> str:
     h: list[str] = []
-    h.append(t(0, 18, "EVIDENCE LADDER · EVERY GAP DRAWN AS A GAP", 15, RUST, 600, ls=2))
+    h.append(t(0, 18, "EVIDENCE LADDER · EVERY GAP DRAWN AS A GAP", 15, MUTE, 600, ls=2))
 
     rungs = [
         ("01", "Photon Physics &amp; QC", "16/16 pytest", True),
@@ -572,17 +563,17 @@ def stage_slide_8() -> str:
     for i, (num, title, stat, done) in enumerate(rungs):
         xx = i * 244
         if done:
-            h.append(f'<rect x="{xx}" y="38" width="232" height="148" rx="10" fill="{PAPER}" stroke="{RUST if i==2 else ESP}" stroke-width="{2.4 if i==2 else 1.8}"/>')
-            h.append(f'<circle cx="{xx+28}" cy="68" r="13" fill="{RUST if i==2 else ESP}"/>')
+            h.append(f'<rect x="{xx}" y="38" width="232" height="148" rx="10" fill="{PAPER}" stroke="{ESP}" stroke-width="1.8"/>')
+            h.append(f'<circle cx="{xx+28}" cy="68" r="13" fill="{ESP}"/>')
             h.append(f'<path d="M{xx+22} 68 l4 4 l8 -9" fill="none" stroke="{PAPER}" stroke-width="2.5"/>')
         else:
             h.append(f'<rect x="{xx}" y="38" width="232" height="148" rx="10" fill="url(#hatch)" stroke="{MISS}" stroke-width="1.8" stroke-dasharray="6 4"/>')
             h.append(f'<circle cx="{xx+28}" cy="68" r="13" fill="{PAPER}" stroke="{MISS}" stroke-width="2" stroke-dasharray="4 3"/>')
         h.append(t(xx + 52, 74, f"RUNG {num}", 13, MUTE, 600, ls=1.5))
         h.append(t(xx + 18, 114, title, 19, INK if done else MUTE, 600))
-        h.append(t(xx + 18, 152, stat, 17, RUST if i == 2 else (INK if done else MISS), 600 if done else 400))
+        h.append(t(xx + 18, 152, stat, 17, INK if done else MISS, 600 if done else 400))
 
-    # Multi-SME Human Sign-Off Gate (Playbook Law 2: 0 of 4 specialists signed!)
+    # SINGLE RUST FOCAL MARK on Slide 8: the open human specialist gate!
     h.append(t(0, 232, "HUMAN SPECIALIST SIGN-OFF REQUIRED BEFORE CLINICAL USE · 0 OF 4 SIGNED", 15, RUST, 600, ls=2))
     roles = [
         ("Board-Certified Neurologist", "Verifies clinical biomarker", "validity on real patients"),
@@ -774,20 +765,20 @@ body.scroll-all .slide-wrap{display:block;margin-bottom:28px}
 .spine .brand{font:600 14px 'IBM Plex Sans Condensed',sans-serif;letter-spacing:.16em;margin-right:auto}
 .step{display:flex;align-items:center;gap:7px;font:500 14px 'IBM Plex Sans Condensed',sans-serif;color:var(--miss);padding:0 11px;position:relative}
 .step svg{width:20px;height:20px}
-.step.on{color:var(--rust);font-weight:600}
-.step.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-12px;height:3px;background:var(--rust)}
+.step.on{color:var(--ink);font-weight:600}
+.step.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-12px;height:3px;background:var(--ink)}
 .step.done{color:var(--mute)}
 .sep{width:12px;height:1.5px;background:var(--line)}
 
 .q{font:400 40px/1.12 Fraunces,Georgia,serif;letter-spacing:-.01em;margin-top:24px}
-.a{font:italic 400 25px/1.24 Fraunces,Georgia,serif;color:var(--rust);margin-top:9px;max-width:1440px}
+.a{font:italic 400 25px/1.24 Fraunces,Georgia,serif;color:var(--mute);margin-top:9px;max-width:1440px}
 .why{margin-top:11px;font-size:19px;line-height:1.34;display:flex;gap:12px;align-items:flex-start;max-width:1440px}
-.why b{flex:none;font:600 12px 'IBM Plex Sans Condensed',sans-serif;letter-spacing:.12em;background:var(--psoft);color:var(--rust);padding:4px 8px;border-radius:3px;margin-top:2px}
+.why b{flex:none;font:600 12px 'IBM Plex Sans Condensed',sans-serif;letter-spacing:.12em;background:var(--sand);color:var(--ink);padding:4px 8px;border-radius:3px;margin-top:2px}
 .stage{margin-top:14px}
 
 .badge{position:absolute;right:72px;top:106px;width:116px;text-align:center}
 .badge svg{width:92px;height:92px}
-.badge div{font:600 11px 'IBM Plex Sans Condensed',sans-serif;letter-spacing:.12em;color:var(--rust);margin-top:4px}
+.badge div{font:600 11px 'IBM Plex Sans Condensed',sans-serif;letter-spacing:.12em;color:var(--mute);margin-top:4px}
 section.has-badge .q, section.has-badge .a, section.has-badge .why{max-width:1290px}
 
 .duo{
@@ -798,7 +789,7 @@ section.has-badge .q, section.has-badge .a, section.has-badge .why{max-width:129
 .duo div{font-size:18.5px;line-height:1.3;display:flex;gap:12px;align-items:flex-start}
 .duo b.k{flex:none;font:600 12px 'IBM Plex Sans Condensed',sans-serif;letter-spacing:.12em;padding:4px 8px;border-radius:3px;margin-top:2px}
 .duo .w b.k{background:var(--esp);color:var(--paper)}
-.duo .p b.k{background:var(--rust);color:var(--paper)}
+.duo .p b.k{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)}
 
 .src{
   position:absolute;left:72px;right:72px;bottom:14px;
@@ -820,7 +811,7 @@ section.has-badge .q, section.has-badge .a, section.has-badge .why{max-width:129
 <svg width="0" height="0" style="position:absolute">
  <defs>
   <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fbf7f0"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b9a78f" stroke-width="2.4"/></pattern>
-  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9a4a22" stroke-width="1.9"/></marker>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#3a2e26" stroke-width="1.9"/></marker>
 
   <!-- Journey micro-icons (24x24) -->
   <symbol id="i-head" viewBox="0 0 24 24"><circle cx="12" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 10h14" stroke="currentColor" stroke-width="2.2"/><path d="M9 18v3M15 18v3" stroke="currentColor" stroke-width="1.8"/></symbol>
