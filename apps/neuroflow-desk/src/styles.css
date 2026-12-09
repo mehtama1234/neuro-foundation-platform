@@ -451,6 +451,154 @@ body {
   color: var(--s2s-mute);
 }
 
+/* Spatial 4-Room Brand, Editorial Headers, Playable Photon Toy & Tactile Channel Sieve */
+.s2s-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: var(--s2s-ink);
+  font-family: Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.s2s-brand-sq {
+  width: 9px;
+  height: 9px;
+  background: var(--s2s-rust);
+  display: inline-block;
+}
+
+.s2s-hero-header {
+  max-width: 780px;
+  margin-bottom: 24px;
+}
+
+.s2s-hero-h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 8px 0 16px;
+  text-wrap: balance;
+}
+
+.s2s-hero-h1 em {
+  font-style: italic;
+  color: var(--s2s-rust);
+}
+
+.s2s-hero-lede {
+  font-size: 1.06rem;
+  line-height: 1.6;
+  color: var(--s2s-mute);
+  max-width: 64ch;
+}
+
+.s2s-sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  border-top: 1px solid var(--s2s-hair2);
+  padding-top: 20px;
+  margin-bottom: 24px;
+}
+
+.s2s-sec-num {
+  font-family: Georgia, serif;
+  font-size: 3.1rem;
+  font-weight: 300;
+  line-height: 0.9;
+  color: var(--s2s-mute);
+}
+
+.s2s-sec-title {
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Playable Photon Hero Toy */
+.s2s-toy-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.s2s-toy-regime {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.s2s-toy-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.s2s-toy-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--s2s-hair);
+}
+
+/* Tactile Kernel Flow 2 Channel QC Sieve (Wafer Map spirit) */
+.s2s-wafer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.s2s-die {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  border: 1px solid var(--s2s-ink);
+  background: var(--s2s-paper);
+  color: var(--s2s-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: transform 160ms var(--s2s-ease), opacity 160ms var(--s2s-ease);
+}
+
+.s2s-die.rust {
+  background: var(--s2s-rust);
+  border-color: var(--s2s-rust);
+  color: var(--s2s-paper);
+}
+
+.s2s-die.lit:hover,
+.s2s-die.lit:focus-visible {
+  transform: translateY(-3px);
+  outline: 2px solid var(--s2s-ink);
+  outline-offset: 2px;
+}
+
+.s2s-die.dim {
+  opacity: 0.18;
+  border-style: dashed;
+}
+
+@media (max-width: 760px) {
+  .s2s-toy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 900px) {
   .nf-atlas-grid,
   .s2s-answer-grid {
