@@ -1,6 +1,12 @@
 import { Button, ButtonRow, Card, Table } from '@mehtama1234/signal-desk-ui';
 import { ArchitectureDocsView } from './ArchitectureDocsView';
 import { ClinicalTrialTab } from './ClinicalTrialTab';
+import { SpecialistSignOffGate } from './SpecialistSignOffGate';
+
+export interface DecisionRoomProps {
+  mode: 'plain' | 'technical';
+  onOpenProvenance: (id: string) => void;
+}
 
 interface SensitivityRow {
   assumption: string;
@@ -41,7 +47,7 @@ const SENSITIVITY_ROWS: SensitivityRow[] = [
  * Combines the Clinical Trial Enrichment Instrument, Sense-to-Silicon's "Does it turn the answer?"
  * ruled sensitivity table, the 6-Rung Evidence Ladder, and 1-click Executive Deck & Booklet launch.
  */
-export function DecisionRoom() {
+export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
   return (
     <div className="nf-stack">
       <header className="s2s-hero-header">
@@ -62,6 +68,9 @@ export function DecisionRoom() {
             <Button variant="secondary" size="lg" href="./booklet/">
               Open Print Whitepaper Booklet →
             </Button>
+            <Button variant="secondary" size="lg" onClick={() => onOpenProvenance('trial_savings')}>
+              How We Checked the $18M Math
+            </Button>
           </ButtonRow>
         </div>
       </header>
@@ -81,6 +90,8 @@ export function DecisionRoom() {
       </figure>
 
       <ClinicalTrialTab />
+
+      <SpecialistSignOffGate mode={mode} />
 
       <Card kicker="Sensitivity Audit · Sense-to-Silicon Pattern" title="Does It Turn the Answer? (Ruled Assumption Check)">
         <Table<SensitivityRow>

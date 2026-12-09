@@ -1,0 +1,26 @@
+{
+  "dataset_id": "ds004514",
+  "subject": "sub-01",
+  "snirf_file": "sub-01_task-nirs_nirs.snirf",
+  "snirf_size_mb": 7.77,
+  "checkpoint_loaded": true,
+  "n_fnirs_channels_raw": 28,
+  "n_fnirs_timepoints": 34506,
+  "fnirs_fs_hz": 7.812,
+  "n_eeg_1020_channels_mapped": 19,
+  "eeg_1020_sample": [
+    "Fp1",
+    "Fp2",
+    "F7",
+    "F3",
+    "Fz",
+    "F4",
+    "F8",
+    "T7"
+  ],
+  "median_eeg_to_fnirs_mni_mm": 124.5,
+  "optical_qc_pass_rate_pct": 100.0,
+  "median_cardiac_snr_db": 16.66,
+  "n_windows_encoded": 8,
+  "zero_shot_within_subject_trait_cosine": 0.9772
+}

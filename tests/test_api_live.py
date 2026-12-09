@@ -86,3 +86,14 @@ def test_api_websocket_live_stream(client: TestClient) -> None:
     assert frame0["frame"] == 0
     assert frame1["frame"] == 1
     assert len(frame0["hbo"]) == 24
+
+
+def test_live_api_provenance_registry():
+    app = create_app()
+    client = TestClient(app)
+    r = client.get("/api/provenance")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["schema_version"] == "1.0.0"
+    assert len(body["entries"]) >= 6
+    assert len(body["specialists"]) == 4

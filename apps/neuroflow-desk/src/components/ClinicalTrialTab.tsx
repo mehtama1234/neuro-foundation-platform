@@ -42,8 +42,41 @@ export function ClinicalTrialTab() {
     };
   }, [trueD, baselineIcc, biomarkerIcc, biomarkerAuc, costPerPatientK]);
 
+  const testFailure = () => {
+    setBiomarkerAuc(0.50);
+    setBiomarkerIcc(0.32);
+  };
+  const resetBaseline = () => {
+    setBiomarkerAuc(0.86);
+    setBiomarkerIcc(0.88);
+    setBaselineIcc(0.40);
+    setTrueD(0.45);
+    setCostPerPatientK(65);
+  };
+  const isConflict = econ.netSavingsM <= 0;
+
   return (
     <div className="nf-tab-body nf-stack">
+      <div className="s2s-fail-bar">
+        <span className="nf-muted">
+          Prove honesty — break the assumptions to see where wearable screening stops paying off:
+        </span>
+        <div className="nf-mode-group">
+          <button type="button" className="nf-theme-toggle" onClick={testFailure}>
+            Test a failure (noisy scan)
+          </button>
+          <button type="button" className="nf-theme-toggle" onClick={resetBaseline}>
+            Reset Flow 2 baseline
+          </button>
+        </div>
+      </div>
+
+      {isConflict && (
+        <div className="s2s-conflict-banner" role="alert">
+          <strong>CONFLICT · SCREENING DOES NOT PAY AT THESE INPUTS:</strong> With noisy stability ({biomarkerIcc.toFixed(2)}) and near-chance responder accuracy ({biomarkerAuc.toFixed(2)}), screening adds cost without shrinking the trial ({econ.netSavingsM.toFixed(1)}M net). Do not deploy.
+        </div>
+      )}
+
       <StatStrip
         label="CNS Clinical Trial Enrichment ROI"
         items={[
@@ -76,7 +109,7 @@ export function ClinicalTrialTab() {
             <label className="nf-slider-row">
               <span>NeuroFlow Responder Accuracy (ROC-AUC): <strong>{biomarkerAuc.toFixed(2)}</strong></span>
               <div className="s2s-slider-wrap">
-                <input type="range" className="s2s-range" min={0.55} max={0.96} step={0.01} value={biomarkerAuc} onChange={(e) => setBiomarkerAuc(Number(e.target.value))} />
+                <input type="range" className="s2s-range" min={0.50} max={0.96} step={0.01} value={biomarkerAuc} onChange={(e) => setBiomarkerAuc(Number(e.target.value))} />
                 <div className="s2s-detents">
                   <span>0.55 · coin flip</span>
                   <span style={{ color: 'var(--s2s-rust)' }}>◆ 0.62 break-even</span>
@@ -87,7 +120,7 @@ export function ClinicalTrialTab() {
             <label className="nf-slider-row">
               <span>NeuroFlow Repeat-Visit Stability (ICC): <strong>{biomarkerIcc.toFixed(2)}</strong></span>
               <div className="s2s-slider-wrap">
-                <input type="range" className="s2s-range" min={0.40} max={0.99} step={0.01} value={biomarkerIcc} onChange={(e) => setBiomarkerIcc(Number(e.target.value))} />
+                <input type="range" className="s2s-range" min={0.30} max={0.99} step={0.01} value={biomarkerIcc} onChange={(e) => setBiomarkerIcc(Number(e.target.value))} />
                 <div className="s2s-detents">
                   <span>0.40 · checklist</span>
                   <span style={{ color: 'var(--s2s-rust)' }}>◆ 0.52 break-even</span>
@@ -121,7 +154,7 @@ export function ClinicalTrialTab() {
             beforeLabel="Subjective Endpoint"
             afterLabel="NeuroFlow-Enriched"
             min={0}
-            max={Math.max(econ.nUnstrat + 40, 200)}
+            max={Math.max(econ.nUnstrat, econ.nEnriched, 200) + 40}
             rows={[
               { label: 'Total Enrolled Patients (N)', before: econ.nUnstrat, after: econ.nEnriched, status: 'reading' },
             ]}
@@ -134,7 +167,7 @@ export function ClinicalTrialTab() {
               beforeLabel="Subjective Endpoint"
               afterLabel="NeuroFlow-Enriched"
               min={0}
-              max={Math.max(Math.ceil(econ.costUnstratM * 1.15), 10)}
+              max={Math.max(Math.ceil(Math.max(econ.costUnstratM, econ.costEnrichedM) * 1.15), 10)}
               rows={[
                 { label: 'Total Trial Cost ($M)', before: econ.costUnstratM, after: econ.costEnrichedM, status: 'reading' },
               ]}

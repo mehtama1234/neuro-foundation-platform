@@ -1,5 +1,6 @@
 import { Button, ButtonRow, Card, StatStrip, StatusTag } from '@mehtama1234/signal-desk-ui';
 import { RevealPair } from '@mehtama1234/signal-desk-ui/story';
+import { PROVENANCE_REGISTRY } from '../data/provenance';
 import { DS6545, REAL_BENCH, TELEMETRY } from '../data/telemetry';
 import { PhotonPulseHero } from './PhotonPulseHero';
 
@@ -7,6 +8,8 @@ export type RoomId = 'story' | 'mechanism' | 'control' | 'decision';
 
 export interface StoryRoomProps {
   onNavigate: (room: RoomId) => void;
+  mode: 'plain' | 'technical';
+  onOpenProvenance: (id: string) => void;
 }
 
 function UnknownMark({ sr }: { sr: string }) {
@@ -18,8 +21,14 @@ function UnknownMark({ sr }: { sr: string }) {
   );
 }
 
-export function StoryRoom({ onNavigate }: StoryRoomProps) {
+export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps) {
   const ev = TELEMETRY.evaluation;
+  const provById = (id: string) => PROVENANCE_REGISTRY.entries.find((e) => e.id === id);
+  const labelFor = (id: string, fallback: string) => {
+    const e = provById(id);
+    if (!e) return fallback;
+    return mode === 'plain' ? e.plain_label : e.technical_code;
+  };
 
   return (
     <div className="nf-story">
@@ -39,31 +48,33 @@ export function StoryRoom({ onNavigate }: StoryRoomProps) {
         </header>
 
         <aside className="s2s-sheet s2s-rise" aria-label="Ruled Answer Sheet">
-          <div className="s2s-sheet-eyebrow">Answer sheet · The plain numbers</div>
+          <div className="s2s-sheet-eyebrow">
+            {mode === 'plain' ? 'Answer sheet · Click any number to inspect proof' : 'Provenance ledger · Click any row for source & formula'}
+          </div>
           <h2 className="s2s-sheet-title">Does the AI give stable, useful brain readings?</h2>
 
+          <button type="button" className="s2s-spec-row s2s-spec-btn" data-src-open="trait_icc" onClick={() => onOpenProvenance('trait_icc')}>
+            <span>{labelFor('trait_icc', 'Repeat-visit stability (model score, 0–1)')}</span>
+            <span className="s2s-spec-val">{ev.trait_subspace.icc_2_1.toFixed(3)} ↗</span>
+          </button>
+          <button type="button" className="s2s-spec-row s2s-spec-btn" data-src-open="real_flow2_icc" onClick={() => onOpenProvenance('real_flow2_icc')}>
+            <span>{labelFor('real_flow2_icc', 'Real human repeat-visit stability (Flow 2)')}</span>
+            <span className="s2s-spec-val s2s-rust-focal">0.981 ↗</span>
+          </button>
+          <button type="button" className="s2s-spec-row s2s-spec-btn" data-src-open="real_task_f1" onClick={() => onOpenProvenance('real_task_f1')}>
+            <span>{labelFor('real_task_f1', 'Decoding 3 real tasks (chance = 0.333)')}</span>
+            <span className="s2s-spec-val">{REAL_BENCH.macro_f1} ↗</span>
+          </button>
+          <button type="button" className="s2s-spec-row s2s-spec-btn" data-src-open="ds004514_real_mm" onClick={() => onOpenProvenance('ds004514_real_mm')}>
+            <span>{labelFor('ds004514_real_mm', 'Real paired EEG + fNIRS zero-shot alignment')}</span>
+            <span className="s2s-spec-val">{provById('ds004514_real_mm')?.value ?? '—'} ↗</span>
+          </button>
           <div className="s2s-spec-row">
-            <span>Repeat-visit stability (model score, 0–1)</span>
-            <span className="s2s-spec-val">{ev.trait_subspace.icc_2_1.toFixed(3)}</span>
-          </div>
-          <div className="s2s-spec-row">
-            <span>Real human repeat-visit stability (Flow 2)</span>
-            <span className="s2s-spec-val">0.981</span>
-          </div>
-          <div className="s2s-spec-row">
-            <span>Decoding 3 real tasks (chance = 0.333)</span>
-            <span className="s2s-spec-val">{REAL_BENCH.macro_f1}</span>
-          </div>
-          <div className="s2s-spec-row">
-            <span>Memory-decline accuracy (light + electric vs. 1)</span>
-            <span className="s2s-spec-val">1.000 vs 0.925</span>
-          </div>
-          <div className="s2s-spec-row">
-            <span>Hospital / FDA diagnostic approval</span>
+            <span>{mode === 'plain' ? 'Hospital / FDA diagnostic approval' : 'FDA 510(k) / De Novo SaMD clearance'}</span>
             <UnknownMark sr="Not measured yet: FDA clinical diagnostic accuracy" />
           </div>
           <div className="s2s-spec-row">
-            <span>Performance at 100,000 hours of data</span>
+            <span>{mode === 'plain' ? 'Performance at 100,000 hours of data' : 'Empirical scaling law ceiling at 10⁵ hrs'}</span>
             <UnknownMark sr="Not measured yet: 100,000 hour scaling ceiling" />
           </div>
 

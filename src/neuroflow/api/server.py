@@ -173,6 +173,11 @@ def create_app():
     def telemetry():
         return load_unified_telemetry()
 
+    @app.get("/api/provenance")
+    def provenance():
+        reg = _load_json("provenance_registry.json")
+        return reg or {"schema_version": "1.0.0", "entries": [], "specialists": []}
+
     @app.post("/api/physics/dtof")
     def physics_dtof(req: DTOFRequest):
         return compute_live_dtof(req.rho_mm, req.mu_a, req.mu_s_prime, req.irf_fwhm_ps)
