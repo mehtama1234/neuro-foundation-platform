@@ -23,25 +23,22 @@ export function StoryRoom({ onNavigate }: StoryRoomProps) {
 
   return (
     <div className="nf-story">
-      {/* Editorial Hero Header — instant human WHY in the first 5 seconds */}
-      <header className="s2s-hero-header">
-        <div className="s2s-sheet-eyebrow">NeuroFlow Platform · Shown working · Edition 52</div>
-        <h1 className="s2s-hero-h1">
-          An ECG for the human brain — <em>without a $3M hospital scanner</em>
-        </h1>
-        <p className="s2s-hero-lede">
-          Doctors measure your heart with an ECG and your blood with a lab test, yet depression and memory
-          disorders are still treated by 8-week trial and error on paper checklists. We built an open AI platform
-          for lightweight headsets that combine <strong>harmless pulses of light</strong> with{' '}
-          <strong>brain-wave sensors</strong> — verified on <strong>2.23 GB of real human scans</strong> (Kernel Flow 2).
-        </p>
-      </header>
+      {/* Asymmetric Editorial Split Hero: Headline + WHY on left, Ruled Answer Sheet floating right at y=0 */}
+      <section className="s2s-hero-split" aria-label="Headline and ruled answer sheet">
+        <header className="s2s-hero-header" style={{ marginBottom: 0 }}>
+          <div className="s2s-sheet-eyebrow">NeuroFlow Platform · Shown working · Edition 52</div>
+          <h1 className="s2s-hero-h1">
+            An ECG for the human brain — <em>without a $3M hospital scanner</em>
+          </h1>
+          <p className="s2s-hero-lede">
+            Doctors measure your heart with an ECG and your blood with a lab test, yet depression and memory
+            disorders are still treated by 8-week trial and error on paper checklists. We built an open AI platform
+            for lightweight headsets that combine <strong>harmless pulses of light</strong> with{' '}
+            <strong>brain-wave sensors</strong> — verified on <strong>2.23 GB of real human scans</strong> (Kernel Flow 2).
+          </p>
+        </header>
 
-      {/* Signature Interactive Hero Toy + Ruled Answer Sheet */}
-      <section className="s2s-answer-grid" aria-label="Playable photon physics and ruled answer sheet">
-        <PhotonPulseHero />
-
-        <aside className="s2s-sheet" aria-label="Ruled Answer Sheet">
+        <aside className="s2s-sheet s2s-rise" aria-label="Ruled Answer Sheet">
           <div className="s2s-sheet-eyebrow">Answer sheet · The plain numbers</div>
           <h2 className="s2s-sheet-title">Does the AI give stable, useful brain readings?</h2>
 
@@ -81,6 +78,11 @@ export function StoryRoom({ onNavigate }: StoryRoomProps) {
             </ButtonRow>
           </div>
         </aside>
+      </section>
+
+      {/* Full-Width 12-Column Cinema Playable Photon Physics Instrument */}
+      <section className="nf-section" style={{ marginTop: 40 }} aria-label="Playable photon physics">
+        <PhotonPulseHero />
       </section>
 
       {/* THE WHY — Plain-English Human & Scientific Stakes */}

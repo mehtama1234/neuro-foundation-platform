@@ -600,8 +600,122 @@ body {
   border-style: dashed;
 }
 
+/* Iteration 4: Asymmetric Hero Split, Engraved Instrument Sliders, Pen-Plotter Rise & 4-Ch Oscilloscope */
+.s2s-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(340px, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.s2s-cinema-toy {
+  padding: 22px 26px 18px;
+}
+
+.s2s-cinema-grid {
+  grid-template-columns: 1.35fr 1fr;
+  gap: 24px;
+}
+
+.s2s-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.s2s-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--s2s-hair-2);
+  outline: none;
+  margin: 8px 0 4px;
+  cursor: pointer;
+}
+
+.s2s-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--s2s-rust);
+  border: 2px solid var(--s2s-paper);
+  box-shadow: 0 0 0 1.5px var(--s2s-rust);
+  transition: transform 160ms var(--s2s-ease);
+}
+
+.s2s-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+.s2s-detents {
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: var(--s2s-mute);
+}
+
+.s2s-osc-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.s2s-osc-row {
+  display: grid;
+  grid-template-columns: 155px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--s2s-hair);
+}
+
+.s2s-osc-lbl {
+  font-size: 0.82rem;
+  color: var(--s2s-mute);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.s2s-osc-svg {
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+@keyframes s2s-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.s2s-rise {
+  animation: s2s-rise 480ms var(--s2s-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s2s-rise {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .s2s-hero-split {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 760px) {
-  .s2s-toy-grid {
+  .s2s-toy-grid,
+  .s2s-cinema-grid {
     grid-template-columns: 1fr;
   }
 }

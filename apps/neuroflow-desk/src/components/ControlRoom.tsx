@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Badge, Card, ChipGroup, StatusTag } from '@mehtama1234/signal-desk-ui';
-import { OPENNEURO } from '../data/telemetry';
+import { LIVE_TRACE, OPENNEURO } from '../data/telemetry';
 import { CorticalAtlas3D } from './CorticalAtlas3D';
 import { InferenceAndScalingTab } from './InferenceAndScalingTab';
 import { LiveOperatorConsole } from './LiveOperatorConsole';
@@ -8,17 +8,22 @@ import { LiveOperatorConsole } from './LiveOperatorConsole';
 type QcBand = 'all' | 'strong' | 'clean' | 'marginal';
 
 /**
- * Room 3 — The Control Room:
- * Combines a Sense-to-Silicon Wafer-Map-inspired Tactile Kernel Flow 2 Channel Sieve,
- * WebGL 3D MNI Cortical Atlas, Live WebSocket /ws/stream Operator Console, and .snirf Dropzone.
+ * Room 3 — The Control Room (Iteration 4):
+ * Side-by-side 60-Sensor Heartbeat Signal Check + Live 4-Channel Cortical Oscilloscope,
+ * followed by the WebGL 3D MNI Cortical Atlas, Live Stream Console, and .snirf Dropzone.
  */
 export function ControlRoom() {
   const [qcBand, setQcBand] = useState<QcBand>('all');
   const [hoveredCh, setHoveredCh] = useState<number | null>(null);
+  const [oscTick, setOscTick] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setOscTick((t) => (t + 1) % LIVE_TRACE.n_frames), 180);
+    return () => window.clearInterval(id);
+  }, []);
 
   const channels = useMemo(() => {
     const snrs: number[] = OPENNEURO.cardiac_snr_sample_db ?? [];
-    // Calibrated to empirical quartiles of real OpenNeuro ds005927 cardiac SNR
     return snrs.map((snr, i) => {
       const band: Exclude<QcBand, 'all'> =
         snr >= 0.9 ? 'strong' : snr >= 0.4 ? 'clean' : 'marginal';
@@ -35,6 +40,27 @@ export function ControlRoom() {
     [channels],
   );
 
+  const oscTraces = useMemo(() => {
+    const regions = [
+      { name: 'Prefrontal (Focus)', ch: 0, rust: true },
+      { name: 'Left Motor (Move)', ch: 6, rust: false },
+      { name: 'Right Motor (Move)', ch: 12, rust: false },
+      { name: 'Parietal (Sensory)', ch: 18, rust: false },
+    ];
+    const win = 42;
+    return regions.map((reg) => {
+      const pts: string[] = [];
+      for (let i = 0; i < win; i++) {
+        const f = (oscTick + i) % LIVE_TRACE.n_frames;
+        const v = LIVE_TRACE.hbo_frames[f]?.[reg.ch] ?? 0;
+        const x = (i / (win - 1)) * 320;
+        const y = 20 - Math.max(-2.5, Math.min(2.5, v)) * 6.5;
+        pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+      }
+      return { ...reg, path: pts.join(' ') };
+    });
+  }, [oscTick]);
+
   const activeCh = hoveredCh !== null ? channels[hoveredCh] : channels[0];
 
   return (
@@ -46,68 +72,87 @@ export function ControlRoom() {
         </h1>
         <p className="s2s-hero-lede">
           Every tile below is a real optical sensor on a human head (Kernel Flow 2). If a sensor can clearly hear
-          the person’s heartbeat through the scalp, we know it has clean optical contact — hover any sensor, orbit
-          the 3D brain, watch live oxygen waves, or upload a <code>.snirf</code> recording.
+          the person’s heartbeat through the scalp, we know it has clean optical contact — hover any sensor, watch
+          live oxygen waves across 4 brain regions, orbit the 3D brain, or upload a <code>.snirf</code> recording.
         </p>
       </header>
 
-      {/* Tactile Kernel Flow 2 Channel Sieve (Sense-to-Silicon Wafer Map spirit) */}
-      <Card kicker="Real Human Sensor Health · OpenNeuro ds005927" title="60-Sensor Heartbeat Signal Check (Hover or Filter to Lift)">
-        <div className="nf-toolbar" style={{ marginTop: 10 }}>
-          <ChipGroup
-            label="Filter Sensor Signal Quality"
-            value={qcBand}
-            onChange={(v) => setQcBand(v as QcBand)}
-            options={[
-              { value: 'all', label: `All Sensors (${channels.length})` },
-              { value: 'strong', label: `Strong Heartbeat ≥0.9 dB (${counts.strong})` },
-              { value: 'clean', label: `Good Contact 0.4–0.9 dB (${counts.clean})` },
-              { value: 'marginal', label: `Weak Contact <0.4 dB (${counts.marginal})` },
-            ]}
-          />
-          {activeCh && (
-            <div className="nf-physics-bar">
-              <StatusTag kind="public">Sensor #{activeCh.id}</StatusTag>
-              <Badge kind="current">{activeCh.snr} dB heartbeat clarity</Badge>
-            </div>
-          )}
-        </div>
+      <div className="nf-grid-2">
+        <Card kicker="Real Human Sensor Health · OpenNeuro ds005927" title="60-Sensor Heartbeat Signal Check">
+          <div className="nf-toolbar" style={{ marginTop: 10 }}>
+            <ChipGroup
+              label="Filter Sensor Signal Quality"
+              value={qcBand}
+              onChange={(v) => setQcBand(v as QcBand)}
+              options={[
+                { value: 'all', label: `All (${channels.length})` },
+                { value: 'strong', label: `Strong ≥0.9 dB (${counts.strong})` },
+                { value: 'clean', label: `Good (${counts.clean})` },
+                { value: 'marginal', label: `Weak (${counts.marginal})` },
+              ]}
+            />
+            {activeCh && (
+              <div className="nf-physics-bar">
+                <StatusTag kind="public">Sensor #{activeCh.id}</StatusTag>
+                <Badge kind="current">{activeCh.snr} dB</Badge>
+              </div>
+            )}
+          </div>
 
-        <div className="s2s-wafer-grid" role="grid" aria-label="Kernel Flow 2 channel cardiac SNR sieve">
-          {channels.map((ch, idx) => {
-            const lit = qcBand === 'all' || ch.band === qcBand;
-            const isRust = ch.band === 'strong';
-            return (
-              <button
-                key={ch.id}
-                type="button"
-                className={`s2s-die ${lit ? 'lit' : 'dim'} ${isRust ? 'rust' : ''}`}
-                onMouseEnter={() => setHoveredCh(idx)}
-                onFocus={() => setHoveredCh(idx)}
-                title={`Channel #${ch.id}: ${ch.snr} dB (${ch.band})`}
-              >
-                <span>{ch.id}</span>
-              </button>
-            );
-          })}
-        </div>
-        <p className="nf-hint" style={{ marginTop: 10 }}>
-          Each tile represents a real optical channel from <code>{OPENNEURO.filename}</code>. Solid rust tiles mark
-          strong cardiac pulsation lock (≥2 dB at 0.8–1.8 Hz); ink tiles mark clean lock; dashed tiles mark marginal coupling.
-        </p>
-      </Card>
+          <div className="s2s-wafer-grid" role="grid" aria-label="Kernel Flow 2 channel cardiac SNR sieve">
+            {channels.map((ch, idx) => {
+              const lit = qcBand === 'all' || ch.band === qcBand;
+              const isRust = ch.band === 'strong';
+              return (
+                <button
+                  key={ch.id}
+                  type="button"
+                  className={`s2s-die ${lit ? 'lit' : 'dim'} ${isRust ? 'rust' : ''}`}
+                  onMouseEnter={() => setHoveredCh(idx)}
+                  onFocus={() => setHoveredCh(idx)}
+                  title={`Sensor #${ch.id}: ${ch.snr} dB (${ch.band})`}
+                >
+                  <span>{ch.id}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="nf-hint" style={{ marginTop: 10 }}>
+            Rust tiles = strong heartbeat clarity (≥0.9 dB); ink = good contact; dashed = weak contact.
+          </p>
+        </Card>
 
-      {/* WebGL 3D MNI Cortical Atlas */}
+        <Card kicker="Live Multi-Region Oscilloscope · Real ds005927" title="4-Channel Cortical Oxygenation Waves (ΔHbO)">
+          <div className="s2s-osc-stack">
+            {oscTraces.map((tr) => (
+              <div key={tr.name} className="s2s-osc-row">
+                <span className="s2s-osc-lbl">{tr.name}</span>
+                <svg viewBox="0 0 320 40" className="s2s-osc-svg" role="img" aria-label={tr.name}>
+                  <line x1="0" y1="20" x2="320" y2="20" stroke="currentColor" strokeOpacity="0.14" strokeDasharray="3 3" />
+                  <path
+                    d={tr.path}
+                    fill="none"
+                    stroke={tr.rust ? 'var(--s2s-rust)' : 'currentColor'}
+                    strokeWidth={tr.rust ? 2.2 : 1.5}
+                  />
+                </svg>
+              </div>
+            ))}
+          </div>
+          <p className="nf-hint" style={{ marginTop: 12 }}>
+            Real human Kernel Flow 2 blood-oxygen waveforms streaming from four cortical regions at 3.76 Hz.
+          </p>
+        </Card>
+      </div>
+
       <section className="nf-section" style={{ marginTop: 20 }}>
         <CorticalAtlas3D />
       </section>
 
-      {/* Live WebSocket /ws/stream Operator Console */}
       <section className="nf-section" style={{ marginTop: 20 }}>
         <LiveOperatorConsole />
       </section>
 
-      {/* Live .snirf Upload Dropzone & Biomarker Report */}
       <section className="nf-section" style={{ marginTop: 20 }}>
         <InferenceAndScalingTab />
       </section>

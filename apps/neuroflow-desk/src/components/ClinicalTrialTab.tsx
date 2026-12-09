@@ -71,31 +71,45 @@ export function ClinicalTrialTab() {
       />
 
       <div className="nf-grid-2">
-        <Card kicker="Biostatistical Parameters" title="Phase II/III CNS Trial Enrichment Controls">
+        <Card kicker="Biostatistical Parameters · Engraved Instrument" title="Phase II/III CNS Trial Enrichment Controls">
           <div className="nf-sliders">
             <label className="nf-slider-row">
-              <span>NeuroFlow Biomarker ROC-AUC: <strong>{biomarkerAuc.toFixed(2)}</strong></span>
-              <input type="range" min={0.55} max={0.96} step={0.01} value={biomarkerAuc} onChange={(e) => setBiomarkerAuc(Number(e.target.value))} />
+              <span>NeuroFlow Responder Accuracy (ROC-AUC): <strong>{biomarkerAuc.toFixed(2)}</strong></span>
+              <div className="s2s-slider-wrap">
+                <input type="range" className="s2s-range" min={0.55} max={0.96} step={0.01} value={biomarkerAuc} onChange={(e) => setBiomarkerAuc(Number(e.target.value))} />
+                <div className="s2s-detents">
+                  <span>0.55 · coin flip</span>
+                  <span style={{ color: 'var(--s2s-rust)' }}>◆ 0.62 break-even</span>
+                  <span>0.96 · ceiling</span>
+                </div>
+              </div>
             </label>
             <label className="nf-slider-row">
-              <span>NeuroFlow Longitudinal ICC(2,1): <strong>{biomarkerIcc.toFixed(2)}</strong></span>
-              <input type="range" min={0.40} max={0.99} step={0.01} value={biomarkerIcc} onChange={(e) => setBiomarkerIcc(Number(e.target.value))} />
+              <span>NeuroFlow Repeat-Visit Stability (ICC): <strong>{biomarkerIcc.toFixed(2)}</strong></span>
+              <div className="s2s-slider-wrap">
+                <input type="range" className="s2s-range" min={0.40} max={0.99} step={0.01} value={biomarkerIcc} onChange={(e) => setBiomarkerIcc(Number(e.target.value))} />
+                <div className="s2s-detents">
+                  <span>0.40 · checklist</span>
+                  <span style={{ color: 'var(--s2s-rust)' }}>◆ 0.52 break-even</span>
+                  <span>0.98 · Flow 2</span>
+                </div>
+              </div>
             </label>
             <label className="nf-slider-row">
-              <span>Subjective Questionnaire Baseline ICC: <strong>{baselineIcc.toFixed(2)}</strong></span>
-              <input type="range" min={0.20} max={0.70} step={0.02} value={baselineIcc} onChange={(e) => setBaselineIcc(Number(e.target.value))} />
+              <span>Paper Questionnaire Baseline Stability (ICC): <strong>{baselineIcc.toFixed(2)}</strong></span>
+              <input type="range" className="s2s-range" min={0.20} max={0.70} step={0.02} value={baselineIcc} onChange={(e) => setBaselineIcc(Number(e.target.value))} />
             </label>
             <label className="nf-slider-row">
-              <span>True Drug/TMS Effect Size (Cohen’s d): <strong>{trueD.toFixed(2)}</strong></span>
-              <input type="range" min={0.25} max={0.75} step={0.05} value={trueD} onChange={(e) => setTrueD(Number(e.target.value))} />
+              <span>True Drug / Therapy Strength (Cohen’s d): <strong>{trueD.toFixed(2)}</strong></span>
+              <input type="range" className="s2s-range" min={0.25} max={0.75} step={0.05} value={trueD} onChange={(e) => setTrueD(Number(e.target.value))} />
             </label>
             <label className="nf-slider-row">
               <span>Trial Cost per Enrolled Patient: <strong>${costPerPatientK}k</strong></span>
-              <input type="range" min={25} max={120} step={5} value={costPerPatientK} onChange={(e) => setCostPerPatientK(Number(e.target.value))} />
+              <input type="range" className="s2s-range" min={25} max={120} step={5} value={costPerPatientK} onChange={(e) => setCostPerPatientK(Number(e.target.value))} />
             </label>
           </div>
           <KeyFigure size="sm" value={`$${econ.netSavingsM.toFixed(2)}M`} tag={<StatusTag kind="reading">Modeled Trial ROI</StatusTag>}>
-            Net Phase II/III cost reduction combining higher endpoint ICC(2,1) and responder stratification (includes $1.2k/scan screening cost).
+            Net Phase II/III cost reduction combining higher endpoint stability and responder screening (includes $1.2k/scan screening cost).
           </KeyFigure>
         </Card>
 
