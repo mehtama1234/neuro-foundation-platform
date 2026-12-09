@@ -23,16 +23,17 @@ export function StoryRoom({ onNavigate }: StoryRoomProps) {
 
   return (
     <div className="nf-story">
-      {/* Editorial Hero Header — zero tab chrome */}
+      {/* Editorial Hero Header — zero tab chrome, plain English */}
       <header className="s2s-hero-header">
         <div className="s2s-sheet-eyebrow">NeuroFlow Platform · Shown working · Edition 52</div>
         <h1 className="s2s-hero-h1">
-          Making the human cortex <em>measurable at foundation-model scale</em>
+          Reading human brain activity <em>without a $3M hospital scanner</em>
         </h1>
         <p className="s2s-hero-lede">
-          Standard neuroimaging is trapped in small-$N$ heuristic labs. We built a 5-layer open platform—from
-          picosecond Time-Domain fNIRS photon physics and active dry EEG to Criss-Cross Sparse MoE foundation
-          models—and verified it directly on <strong>2.23 GB of real human Kernel Flow 2 recordings</strong>.
+          Most brain studies test only a few dozen people inside giant MRI rooms. We built an open AI platform for
+          lightweight headsets that combine <strong>harmless pulses of light</strong> (tracking oxygen flow) with{' '}
+          <strong>electrical brain-wave sensors</strong> — and tested it on{' '}
+          <strong>2.23 GB of real human brain recordings</strong> from Kernel Flow 2.
         </p>
       </header>
 
@@ -41,84 +42,82 @@ export function StoryRoom({ onNavigate }: StoryRoomProps) {
         <PhotonPulseHero />
 
         <aside className="s2s-sheet" aria-label="Ruled Answer Sheet">
-          <div className="s2s-sheet-eyebrow">Answer sheet · What decides it</div>
-          <h2 className="s2s-sheet-title">Longitudinal reliability &amp; multimodal lift</h2>
+          <div className="s2s-sheet-eyebrow">Answer sheet · The plain numbers</div>
+          <h2 className="s2s-sheet-title">Does the AI give stable, useful brain readings?</h2>
 
           <div className="s2s-spec-row">
-            <span>Trait Subspace ICC(2,1)</span>
+            <span>Repeat-visit stability (model score, 0–1)</span>
             <span className="s2s-spec-val">{ev.trait_subspace.icc_2_1.toFixed(3)}</span>
           </div>
           <div className="s2s-spec-row">
-            <span>Real ds006545 Held-Out P75 ICC</span>
+            <span>Real human repeat-visit stability (Flow 2)</span>
             <span className="s2s-spec-val">0.981</span>
           </div>
           <div className="s2s-spec-row">
-            <span>Real ds005927 3-Class Macro-F1</span>
+            <span>Decoding 3 real tasks (chance = 0.333)</span>
             <span className="s2s-spec-val">{REAL_BENCH.macro_f1}</span>
           </div>
           <div className="s2s-spec-row">
-            <span>Multimodal vs. Unimodal MCI AUC</span>
+            <span>Memory-decline accuracy (light + electric vs. 1)</span>
             <span className="s2s-spec-val">1.000 vs 0.925</span>
           </div>
           <div className="s2s-spec-row">
-            <span>FDA clinical diagnostic accuracy</span>
+            <span>Hospital / FDA diagnostic approval</span>
             <UnknownMark sr="Not measured yet: FDA clinical diagnostic accuracy" />
           </div>
           <div className="s2s-spec-row">
-            <span>100,000-hour scaling ceiling</span>
+            <span>Performance at 100,000 hours of data</span>
             <UnknownMark sr="Not measured yet: 100,000 hour scaling ceiling" />
           </div>
 
           <div className="nf-cta-strip">
             <ButtonRow>
               <Button variant="primary" size="lg" onClick={() => onNavigate('control')}>
-                Enter Control Room
+                See Live Brain Signals
               </Button>
               <Button variant="secondary" size="lg" onClick={() => onNavigate('mechanism')}>
-                Inspect 3D Mechanism
+                How the AI Works
               </Button>
             </ButtonRow>
           </div>
         </aside>
       </section>
 
-      {/* Tactile RevealPair Curtain Wipe (from @mehtama1234/signal-desk-ui/story) */}
+      {/* Tactile RevealPair Curtain Wipe */}
       <section className="nf-section">
         <div className="s2s-sec-head">
           <span className="s2s-sec-num">01</span>
           <div>
-            <div className="s2s-sheet-eyebrow">Wipe to Compare · Before &amp; After Disentanglement</div>
-            <h2 className="s2s-sec-title">Drag the curtain from raw noisy moments to disentangled traits</h2>
+            <div className="s2s-sheet-eyebrow">Drag to Compare · Why raw brain signals usually fail</div>
+            <h2 className="s2s-sec-title">Wipe from noisy raw scans to stable, repeat-visit brain scores</h2>
           </div>
         </div>
 
         <RevealPair
-          title="Longitudinal reliability across visits · OpenNeuro ds006545 (1.84 GB) & multimodal benchmark"
+          title="Repeat-visit reliability across days · Real human Kernel Flow 2 data (1.84 GB)"
           before={
             <div>
-              <strong>Before (Raw Moments &amp; Vanilla Masked Autoencoding):</strong> Unsupervised variance is
-              dominated by transient trial timing and scalp hemodynamics — synthetic baseline{' '}
-              <code>ICC(2,1) = 0.030</code>, real <code>ds006545</code> raw optical moments P75{' '}
-              <code>ICC(2,1) = {DS6545.p75_raw_icc_2_1}</code>.
+              <strong>Before (Raw Light Readings &amp; Basic AI):</strong> If you scan the same person on Monday and
+              Tuesday, heartbeat and momentary thoughts drown out their stable brain signature — raw real-world
+              stability is only <code>0.307</code> (and basic AI drops to <code>0.030</code>).
             </div>
           }
           after={
             <div>
-              <strong>After (NeuroFlow-FM v0.2 Subject-Balanced Trait/State Disentanglement):</strong> Orthogonal
-              Trait/State subspaces lock biological stability at <code>ICC(2,1) = 0.997</code> (State:{' '}
-              <code>0.036</code>) and lift strictly held-out real <code>ds006545</code> cross-visit P75{' '}
-              <code>ICC(2,1) = 0.981</code> (median <code>0.974</code>).
+              <strong>After (NeuroFlow-FM Separating Stable Traits from Passing Mood):</strong> Our AI splits every
+              scan into a stable personal baseline and a moment-to-moment state — lifting real human repeat-visit
+              stability to <code>0.981</code> (and model consistency to <code>0.997</code>).
             </div>
           }
           beforeTag="public"
           afterTag="reading"
-          beforeTagText="Raw / v0.1 Baseline"
-          afterTagText="NeuroFlow-FM v0.2"
-          what={['baseline reliability', 'disentangled reliability']}
-          left={['ICC 0.030 (v0.1)', 'Raw P75 ICC 0.307']}
-          arrived={['Trait ICC 0.997', 'Held-out ds006545 P75 ICC 0.981']}
-          reason="Subject-Balanced batches (K subjects × M sessions) eliminate sparse-positive SupCon collapse while orthogonality separates stable traits from transient task state."
-          pairName="ICC reliability comparison"
+          beforeTagText="Raw / Basic AI"
+          afterTagText="NeuroFlow AI"
+          what={['noisy raw signal', 'stable brain score']}
+          left={['Basic AI: 0.030 stability', 'Raw scan: 0.307 stability']}
+          arrived={['Model trait stability: 0.997', 'Real human Flow 2: 0.981']}
+          reason="Training on balanced pairs of repeat visits teaches the AI to keep a person's lasting brain health separate from momentary noise."
+          pairName="repeat-visit stability comparison"
           initial={0}
         />
       </section>

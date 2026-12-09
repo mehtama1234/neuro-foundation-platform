@@ -40,16 +40,16 @@ export function PhotonPulseHero() {
   );
   const regime =
     timePs < 450
-      ? 'Early gate (m₀) · Scalp & skull dominated'
+      ? 'Early light (0–450 ps) · Bounced off skin & skull (noise)'
       : timePs < 820
-        ? 'Transition gate · Mixed skull & superficial cortex'
-        : 'Late gate (m₁, m₂) · Deep cortical hemodynamics';
+        ? 'Middle light (450–820 ps) · Crossing skull into outer brain'
+        : 'Late light (820+ ps) · Reached deep brain tissue (signal)';
 
-  // Interpolate photon pulse dot along shallow quadratic & deep cubic cortical arc
+  // Interpolate photon pulse dot along shallow quadratic & dead-center of deep cortical banana arc
   const sx = 120 + (300 - 120) * shallowProgress;
-  const sy = 96 + Math.sin(shallowProgress * Math.PI) * 28;
+  const sy = 96 + Math.sin(shallowProgress * Math.PI) * 26;
   const dx = 120 + (300 - 120) * deepProgress;
-  const dy = 96 + Math.sin(deepProgress * Math.PI) * 96;
+  const dy = 96 + Math.sin(deepProgress * Math.PI) * 78;
 
   // Build DTOF SVG paths
   const maxVal = Math.max(...shallow.dtof, ...deep.dtof, 1e-6);
@@ -70,7 +70,7 @@ export function PhotonPulseHero() {
     <figure className="s2s-figure s2s-toy" data-rust-focus="true">
       <div className="s2s-toy-head">
         <div>
-          <div className="s2s-sheet-eyebrow">Interactive Physics · One 150 ps Pulse, Two Depths</div>
+          <div className="s2s-sheet-eyebrow">Interactive Physics · How timing light lets us see inside the brain</div>
           <div className="s2s-toy-regime">{regime}</div>
         </div>
         <button
@@ -78,7 +78,7 @@ export function PhotonPulseHero() {
           className="nf-theme-toggle"
           onClick={() => setPlaying((p) => !p)}
         >
-          {playing ? '[ Pause ]' : '[ ▶ Fire 150 ps Pulse ]'}
+          {playing ? '[ Pause ]' : '[ ▶ Fire Light Pulse ]'}
         </button>
       </div>
 
@@ -148,7 +148,7 @@ export function PhotonPulseHero() {
       <div className="s2s-toy-controls">
         <label className="nf-slider-row" style={{ flex: 1 }}>
           <span>
-            Scrub photon time-of-flight gate: <strong>{timePs} ps</strong> · Cortical sensitivity:{' '}
+            Scrub light arrival time: <strong>{timePs} ps</strong> (trillionths of a second) · Share from deep brain:{' '}
             <strong style={{ color: 'var(--s2s-rust)' }}>{corticalSharePct}%</strong>
           </span>
           <input
@@ -168,7 +168,7 @@ export function PhotonPulseHero() {
       <figcaption className="s2s-fig-plate">
         <span className="s2s-fig-num">FIG. 1</span>
         <span>
-          10 mm m₁ = {shallow.m1_ps} ps (shallow) · 30 mm m₁ = {deep.m1_ps} ps (cortical) · Drag slider or fire pulse
+          Short path avg = {shallow.m1_ps} ps (skin/skull) · Long path avg = {deep.m1_ps} ps (brain tissue) · Drag slider or fire pulse
         </span>
       </figcaption>
     </figure>

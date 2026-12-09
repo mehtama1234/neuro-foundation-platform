@@ -45,13 +45,14 @@ export function DecisionRoom() {
   return (
     <div className="nf-stack">
       <header className="s2s-hero-header">
-        <div className="s2s-sheet-eyebrow">Room 4 · The Decision Desk</div>
+        <div className="s2s-sheet-eyebrow">Room 4 · Real-World Impact &amp; Executive Artifacts</div>
         <h1 className="s2s-hero-h1">
-          Clinical trial economics, <em>turning points</em> &amp; executive artifacts
+          Why better brain scans cut <em>drug trial costs by $18M+</em>
         </h1>
         <p className="s2s-hero-lede">
-          Translate NeuroFlow-FM’s longitudinal ICC(2,1) and responder ROC-AUC directly into Phase II/III CNS
-          trial sample-size reduction, test which assumptions turn the verdict, and launch the Edition 52 Deck or Booklet.
+          Nine out of ten brain-drug trials fail partly because questionnaires are noisy. When a headset gives
+          repeatable brain measurements and spots likely responders early, pharma teams need far fewer patients
+          to prove whether a new depression or memory therapy actually works.
         </p>
         <div className="nf-cta-strip">
           <ButtonRow>

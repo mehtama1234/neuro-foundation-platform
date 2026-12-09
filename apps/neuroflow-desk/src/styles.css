@@ -31,12 +31,19 @@ body {
   transition: background-color 320ms var(--s2s-ease), color 320ms var(--s2s-ease);
 }
 
-/* Dark mode: 24px precision instrument grid */
+/* Dark mode: 24px precision instrument grid + dark secondary buttons */
 [data-theme='dark'] body {
   background-image:
     linear-gradient(to right, rgba(241, 230, 214, 0.045) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(241, 230, 214, 0.045) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+[data-theme='dark'] .s2s-sheet button:not([data-variant='primary']),
+[data-theme='dark'] .s2s-sheet a:not([data-variant='primary']) {
+  background: var(--s2s-sand);
+  color: var(--s2s-ink);
+  border-color: var(--s2s-hair-2);
 }
 
 .nf-shell {

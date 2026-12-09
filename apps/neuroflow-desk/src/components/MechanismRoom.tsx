@@ -12,57 +12,58 @@ export function MechanismRoom() {
   return (
     <div className="nf-stack">
       <header className="s2s-hero-header">
-        <div className="s2s-sheet-eyebrow">Room 2 · The Mechanism Studio</div>
+        <div className="s2s-sheet-eyebrow">Room 2 · How the System Works</div>
         <h1 className="s2s-hero-h1">
-          Touch the <em>5-layer architecture</em>, tensor flow &amp; ablations
+          Pull apart the <em>5-step brain AI pipeline</em> &amp; check the proof
         </h1>
         <p className="s2s-hero-lede">
-          Pull the hardware-to-biomarker chain apart in 3D, trace a real Kernel Flow 2 recording tensor
-          step-by-step through Criss-Cross Attention and Sparse MoE, and inspect every falsifier and ablation.
+          Every stage below turns raw headset light and electricity into a clean, repeatable brain score.
+          Drag the slider to pull the 5 stages apart in 3D, see what has been measured vs. what hasn’t, and
+          trace a real human recording step by step.
         </p>
       </header>
 
       {/* 1. Interactive 3D Exploded Chain (@mehtama1234/signal-desk-ui/three) */}
       <section className="nf-section" style={{ marginTop: 24 }}>
         <ExplodedChain3D
-          title="Exploded 5-Layer NeuroFlow Chain — pull apart to inspect where measurement holds vs. stops"
+          title="Exploded 5-Stage Pipeline — drag apart to see where real measurements hold vs. stop"
           loadThree={() => import('three')}
           initial={65}
-          gapLabel="interface contract verified"
+          gapLabel="verified"
           stages={[
             {
               id: 'l1',
-              name: '1. TD-fNIRS DTOF Physics',
+              name: 'Light & Pulse Quality Check',
               measured: 1.0,
-              status: 'verified 100% QC',
-              note: '690/850 nm <150 ps DTOF moments (m0, m1, m2) + Welch cardiac SNR gate.',
+              status: '100% sensors checked',
+              note: 'Measures how long laser pulses travel inside the head and filters out poor skin contact.',
             },
             {
               id: 'l2',
-              name: '2. 3D MNI-152 Canonicalizer',
+              name: '3D Brain Map Alignment',
               measured: 0.98,
-              status: 'measured 2.23 GB',
-              note: 'Projects Flow 2 optodes, 10–20 EEG & 67-dataset corpus into shared 3D coordinates.',
+              status: '2.23 GB real data',
+              note: 'Places every sensor on a standard 3D brain map (MNI-152) so different headsets speak the same language.',
             },
             {
               id: 'l3',
-              name: '3. Criss-Cross + Top-2 MoE',
+              name: 'AI Pattern Reader (Transformer + MoE)',
               measured: 0.92,
-              status: 'recon 0.925',
-              note: 'Factorized spatial-temporal attention + HRF-lagged EEG(t)↔fNIRS(t+4s) InfoNCE.',
+              status: 'loss cut to 0.925',
+              note: 'Learns how fast electrical waves (EEG) predict oxygen changes ~4 seconds later (TD-fNIRS).',
             },
             {
               id: 'l4',
-              name: '4. Trait/State Disentanglement',
+              name: 'Stable Trait vs. Passing Mood Split',
               measured: 0.981,
-              status: 'ds006545 P75 0.981',
-              note: 'Subject-Balanced SupCon isolates Trait (ICC 0.997) from dynamic State (0.036).',
+              status: '0.981 repeat stability',
+              note: 'Separates a person’s lasting brain health from momentary thoughts or movement noise.',
             },
             {
               id: 'l5',
-              name: '5. FDA Clinical Trial',
+              name: 'Hospital / FDA Clinical Trial',
               status: 'not measured yet',
-              note: 'Modeled via Phase II/III enrichment economics; clinical validation pending.',
+              note: 'Modeled in Room 4 (Decision Desk); full multi-hospital clinical validation is still ahead.',
             },
           ]}
         />

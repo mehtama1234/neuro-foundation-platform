@@ -18,9 +18,10 @@ export function ControlRoom() {
 
   const channels = useMemo(() => {
     const snrs: number[] = OPENNEURO.cardiac_snr_sample_db ?? [];
+    // Calibrated to empirical quartiles of real OpenNeuro ds005927 cardiac SNR
     return snrs.map((snr, i) => {
       const band: Exclude<QcBand, 'all'> =
-        snr >= 2.0 ? 'strong' : snr >= 0.0 ? 'clean' : 'marginal';
+        snr >= 0.9 ? 'strong' : snr >= 0.4 ? 'clean' : 'marginal';
       return { id: i + 1, snr: Number(snr.toFixed(2)), band };
     });
   }, []);
@@ -39,34 +40,35 @@ export function ControlRoom() {
   return (
     <div className="nf-stack">
       <header className="s2s-hero-header">
-        <div className="s2s-sheet-eyebrow">Room 3 · The Control Room</div>
+        <div className="s2s-sheet-eyebrow">Room 3 · Live Brain Control Room</div>
         <h1 className="s2s-hero-h1">
-          Live Kernel Flow 2 telemetry, <em>channel QC sieve</em> &amp; `.snirf` inference
+          Watch real human brain signals, <em>check sensor quality</em> &amp; run a scan
         </h1>
         <p className="s2s-hero-lede">
-          Inspect real OpenNeuro <code>ds005927</code> optical channels in a tactile quality sieve, orbit the
-          WebGL 3D MNI cortex, stream live ΔHbO/ΔHbR waves, or drop any `.snirf` file for instant checkpoint inference.
+          Every tile below is a real optical sensor on a human head (Kernel Flow 2). If a sensor can clearly hear
+          the person’s heartbeat through the scalp, we know it has clean optical contact — hover any sensor, orbit
+          the 3D brain, watch live oxygen waves, or upload a <code>.snirf</code> recording.
         </p>
       </header>
 
       {/* Tactile Kernel Flow 2 Channel Sieve (Sense-to-Silicon Wafer Map spirit) */}
-      <Card kicker="Tactile Optical Channel Sieve · OpenNeuro ds005927" title="60-Channel Cardiac-SNR Quality Matrix (Hover or Filter to Lift)">
+      <Card kicker="Real Human Sensor Health · OpenNeuro ds005927" title="60-Sensor Heartbeat Signal Check (Hover or Filter to Lift)">
         <div className="nf-toolbar" style={{ marginTop: 10 }}>
           <ChipGroup
-            label="Filter Cardiac SNR Band"
+            label="Filter Sensor Signal Quality"
             value={qcBand}
             onChange={(v) => setQcBand(v as QcBand)}
             options={[
-              { value: 'all', label: `All Sampled (${channels.length})` },
-              { value: 'strong', label: `Strong Lock ≥2 dB (${counts.strong})` },
-              { value: 'clean', label: `Clean Lock 0–2 dB (${counts.clean})` },
-              { value: 'marginal', label: `Marginal <0 dB (${counts.marginal})` },
+              { value: 'all', label: `All Sensors (${channels.length})` },
+              { value: 'strong', label: `Strong Heartbeat ≥0.9 dB (${counts.strong})` },
+              { value: 'clean', label: `Good Contact 0.4–0.9 dB (${counts.clean})` },
+              { value: 'marginal', label: `Weak Contact <0.4 dB (${counts.marginal})` },
             ]}
           />
           {activeCh && (
             <div className="nf-physics-bar">
-              <StatusTag kind="public">Ch #{activeCh.id}</StatusTag>
-              <Badge kind="current">{activeCh.snr} dB cardiac SNR</Badge>
+              <StatusTag kind="public">Sensor #{activeCh.id}</StatusTag>
+              <Badge kind="current">{activeCh.snr} dB heartbeat clarity</Badge>
             </div>
           )}
         </div>
