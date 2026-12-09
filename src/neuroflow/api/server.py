@@ -20,6 +20,7 @@ from neuroflow.physics.dtof import (
     invert_chromophores,
     simulate_dtof,
 )
+from neuroflow.streaming.lsl_bridge import LSL_AVAILABLE
 
 try:
     from fastapi import FastAPI, File, UploadFile, WebSocket, WebSocketDisconnect
@@ -177,6 +178,14 @@ def create_app():
     def provenance():
         reg = _load_json("provenance_registry.json")
         return reg or {"schema_version": "1.0.0", "entries": [], "specialists": []}
+
+    @app.get("/api/stream/status")
+    def stream_status():
+        return {
+            "lsl_available": LSL_AVAILABLE,
+            "supported_modes": ["lsl_hardware", "snirf_emulator"],
+            "online_qc": "welch_0.8_1.8hz_cardiac_snr",
+        }
 
     @app.post("/api/physics/dtof")
     def physics_dtof(req: DTOFRequest):

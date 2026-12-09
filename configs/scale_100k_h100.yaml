@@ -1,0 +1,44 @@
+# NeuroFlow-FM Large (120M) — 100,000-Hour Multimodal Cluster Specification
+# Launch command (8 nodes x 8 H100 80GB SXM5 = 64 GPUs):
+#   torchrun --nnodes=8 --nproc_per_node=8 --rdzv_backend=c10d \
+#     scripts/train_distributed.py --d-model 768 --n-layers 16 --batch-size 32 --steps 120000
+
+experiment:
+  name: neuroflow_fm_large_100k_h100
+  status: planning_specification  # Not yet executed (requires 100k-hr private corpus)
+  target_corpus_hours: 100000
+  public_baseline_hours: 1955     # arXiv:2610.40277 (67 public academic fNIRS datasets)
+
+cluster:
+  nodes: 8
+  gpus_per_node: 8
+  gpu_sku: NVIDIA H100 80GB SXM5
+  interconnect: InfiniBand NDR 400Gb/s
+  precision: bf16
+  parallelism: PyTorch DDP + FlashAttention-2
+
+model:
+  d_model: 768
+  d_trait: 384
+  d_state: 384
+  n_heads: 12
+  n_layers: 16
+  n_experts: 8
+  top_k_experts: 2
+  estimated_params_m: 120
+
+data:
+  format: WebDataset (.tar shards, 256 MB/shard, MNI-152 canonicalized)
+  sampler: SubjectBalancedDistributedSampler (K=16 subjects x M=2 visits per rank)
+  modalities:
+    - TD-fNIRS (690 nm / 850 nm DTOF moments m0, m1, m2 + HbO/HbR)
+    - Active Dry EEG (10-20 / 64-ch MNI projected, 256 Hz)
+  qc_gate: Welch 0.8-1.8 Hz cardiac-SNR >= 3.0 dB
+
+optimization:
+  optimizer: AdamW (beta1=0.9, beta2=0.95, wd=0.05)
+  peak_lr: 3.0e-4
+  warmup_steps: 2500
+  total_steps: 120000
+  global_batch_size: 2048
+  estimated_wall_clock_hours: 96

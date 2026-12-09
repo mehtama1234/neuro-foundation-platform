@@ -97,3 +97,28 @@ def test_live_api_provenance_registry():
     assert body["schema_version"] == "1.0.0"
     assert len(body["entries"]) >= 6
     assert len(body["specialists"]) == 4
+
+
+def test_api_stream_status_and_lsl_ring_buffer():
+    import numpy as np
+    from neuroflow.streaming.lsl_bridge import OnlineOpticalRingBuffer
+
+    app = create_app()
+    client = TestClient(app)
+    r = client.get("/api/stream/status")
+    assert r.status_code == 200
+    body = r.json()
+    assert "snirf_emulator" in body["supported_modes"]
+    assert "lsl_hardware" in body["supported_modes"]
+
+    # Feed 40 samples (10 s @ 4 Hz) with a 1.1 Hz cardiac pulse into the online ring buffer
+    fs = 4.0
+    ring = OnlineOpticalRingBuffer(n_channels=4, fs_hz=fs, window_sec=8.0)
+    t_arr = np.arange(40) / fs
+    for ti in t_arr:
+        val = 100.0 + 2.5 * np.sin(2.0 * np.pi * 1.1 * ti)
+        ring.push(np.array([val, val * 1.01, val * 0.99, val * 1.02], dtype=np.float32))
+    ready, pass_pct, snr_db = ring.evaluate_qc()
+    assert ready is True
+    assert pass_pct >= 50.0
+    assert np.isfinite(snr_db)

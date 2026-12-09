@@ -39,8 +39,17 @@ export function SpecialistSignOffGate({ mode }: SpecialistSignOffGateProps) {
       </div>
 
       <p className="nf-muted" style={{ marginBottom: 16 }}>
-        All 16 automated software &amp; physics checks pass, but hospital use requires sign-off from four
-        independent disciplines. Click any seal to preview the stamp state (local preview only).
+        All 19 automated software, streaming, &amp; physics checks pass, but hospital use requires sign-off from four
+        independent disciplines. Review the{' '}
+        <a
+          href="https://github.com/mehtama1234/neuro-foundation-platform/blob/master/docs/CLINICAL_PROTOCOL_SAP.md"
+          target="_blank"
+          rel="noreferrer"
+          style={{ color: 'var(--s2s-ink)', fontWeight: 600 }}
+        >
+          Clinical Protocol, SAP &amp; FDA/ANSI Review Kit →
+        </a>{' '}
+        or click any seal to preview the stamp state (local preview only).
       </p>
 
       <div className="s2s-signoff-grid">
