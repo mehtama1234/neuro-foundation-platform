@@ -95,6 +95,20 @@ export function StoryRoom({ onNavigate }: StoryRoomProps) {
           </div>
         </div>
 
+        <figure className="s2s-plate s2s-rise">
+          <div className="s2s-plate-canvas">
+            <img
+              className="s2s-plate-img"
+              src="plates/plate_02_mri_vs_wearable.jpg"
+              alt="Hand-crafted ink diptych contrasting a massive hospital MRI machine with a calm everyday person wearing a lightweight optical brain headband"
+            />
+          </div>
+          <figcaption className="s2s-plate-cap">
+            <strong>PLATE II · THE ACCESS BOTTLENECK</strong>
+            <span>Left: $3M hospital MRI vault (30-person studies) · Right: Lightweight wearable headband (100,000+ hours)</span>
+          </figcaption>
+        </figure>
+
         <div className="nf-findings-grid">
           <Card
             number={1}

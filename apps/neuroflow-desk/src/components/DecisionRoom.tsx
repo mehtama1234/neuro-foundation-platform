@@ -66,6 +66,20 @@ export function DecisionRoom() {
         </div>
       </header>
 
+      <figure className="s2s-plate s2s-rise" style={{ marginTop: 12, marginBottom: 4 }}>
+        <div className="s2s-plate-canvas">
+          <img
+            className="s2s-plate-img"
+            src="plates/plate_04_clinical_sieve.jpg"
+            alt="Hand-crafted architectural illustration of a brass caliper sieve narrowing a wide crowd into a focused terracotta-rust cohort marching toward an apothecary scale"
+          />
+        </div>
+        <figcaption className="s2s-plate-cap">
+          <strong>PLATE IV · OBJECTIVE COHORT ENRICHMENT</strong>
+          <span>Screening out noisy non-responders cuts required Phase II/III enrollment from 390 → 110 patients at equal statistical power</span>
+        </figcaption>
+      </figure>
+
       <ClinicalTrialTab />
 
       <Card kicker="Sensitivity Audit · Sense-to-Silicon Pattern" title="Does It Turn the Answer? (Ruled Assumption Check)">

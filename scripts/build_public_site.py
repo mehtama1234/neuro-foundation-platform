@@ -25,16 +25,20 @@ def main() -> None:
 
     shutil.copytree(dist_dir, site_dir)
 
-    # /deck/index.html
+    # /deck/index.html + /deck/plates/*
     deck_dir = site_dir / "deck"
     deck_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(root / "decks" / "neuroflow_deck.html", deck_dir / "index.html")
+    if (root / "decks" / "plates").exists():
+        shutil.copytree(root / "decks" / "plates", deck_dir / "plates")
 
-    # /booklet/index.html + /booklet/figures/*
+    # /booklet/index.html + /booklet/figures/* + /booklet/plates/*
     booklet_dir = site_dir / "booklet"
     booklet_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(root / "docs" / "neuroflow_booklet.html", booklet_dir / "index.html")
     shutil.copytree(root / "docs" / "figures", booklet_dir / "figures")
+    if (root / "docs" / "plates").exists():
+        shutil.copytree(root / "docs" / "plates", booklet_dir / "plates")
 
     # Add .nojekyll so GitHub Pages serves everything cleanly
     (site_dir / ".nojekyll").write_text("", encoding="utf-8")

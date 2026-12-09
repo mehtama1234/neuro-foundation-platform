@@ -141,7 +141,7 @@
     <h1>NeuroFlow-FM: First-Principles Multimodal TD-fNIRS + EEG Foundation Modeling with <em>Trait/State Disentanglement</em></h1>
 
     <div class="abstract">
-      <strong>Summary.</strong> Non-invasive neuroimaging is moving from small-$N$ heuristic studies toward
+      <strong>Summary.</strong> Non-invasive neuroimaging is moving from small-<em>N</em> heuristic studies toward
       self-supervised brain foundation models. We implement and benchmark <strong>NeuroFlow-FM v0.2</strong> —
       a 5-layer open platform spanning picosecond Time-Domain fNIRS photon physics, montage-invariant 3D MNI-152
       canonicalization, Criss-Cross Spatial-Temporal Attention with vectorized Sparse MoE, and Subject-Balanced
@@ -150,6 +150,13 @@
     </div>
 
     <h2>0. Why Measuring the Human Brain Matters</h2>
+    <figure style="background:#f4ede1; border-color:var(--hair2);">
+      <img src="plates/plate_02_mri_vs_wearable.jpg" alt="Plate II: Hospital MRI vault vs. everyday wearable optical headband" style="mix-blend-mode:multiply;" />
+      <figcaption>
+        <span>PLATE II — The Access Bottleneck: $3M Hospital MRI Vault vs. Wearable Optical Headband</span>
+        <span>INK &amp; WASH · EDITION 52</span>
+      </figcaption>
+    </figure>
     <p>
       Cardiologists measure the heart with ECGs; oncologists biopsy tumors. Yet psychiatry and neurology remain the
       only major branches of medicine that rarely measure the organ they treat. Depression and cognitive therapies
@@ -161,6 +168,13 @@
     </p>
 
     <h2>1. Measurement Physics &amp; Neurovascular Coupling</h2>
+    <figure style="background:#f4ede1; border-color:var(--hair2);">
+      <img src="plates/plate_01_optical_cutaway.jpg" alt="Plate I: Wearable optical headband anatomical cutaway showing shallow scalp vs. deep cortical light paths" style="mix-blend-mode:multiply;" />
+      <figcaption>
+        <span>PLATE I — Optical Cortex Cutaway: Early Scalp Photons (dashed) vs. Deep Cortical Light (rust)</span>
+        <span>INK &amp; WASH · EDITION 52</span>
+      </figcaption>
+    </figure>
     <p>
       Time-Domain fNIRS emits gain-switched &lt;150 ps laser pulses at 690 nm and 850 nm and records single-photon
       arrival histograms (DTOFs).<sup class="dg">†1</sup> Extracting the zeroth (m₀), first (m₁), and second central
@@ -177,6 +191,13 @@
     </figure>
 
     <h2>2. Subject-Balanced Trait/State Disentanglement &amp; Multimodal Ablation</h2>
+    <figure style="background:#f4ede1; border-color:var(--hair2);">
+      <img src="plates/plate_03_signal_prism.jpg" alt="Plate III: 3D MNI Brain Lattice separating tangled EEG and optical signals into Trait and State" style="mix-blend-mode:multiply;" />
+      <figcaption>
+        <span>PLATE III — 3D MNI Signal-Separation Prism: Untangling Steady Trait (rust) from Fleeting State</span>
+        <span>INK &amp; WASH · EDITION 52</span>
+      </figcaption>
+    </figure>
     <p>
       Standard masked autoencoding concentrates latent variance in transient trial timing (baseline longitudinal
       ICC(2,1) = 0.030). Introducing orthogonal Trait and State heads trained with a Subject-Balanced Batch Sampler
@@ -219,6 +240,13 @@
     </figure>
 
     <h2>4. Clinical Trial Economics &amp; Unmeasured Boundaries</h2>
+    <figure style="background:#f4ede1; border-color:var(--hair2);">
+      <img src="plates/plate_04_clinical_sieve.jpg" alt="Plate IV: Architectural caliper sieve enriching clinical trial cohorts" style="mix-blend-mode:multiply;" />
+      <figcaption>
+        <span>PLATE IV — Biomarker Cohort Enrichment: 390 Noisy Subjects → 110 High-Signal Responders</span>
+        <span>INK &amp; WASH · EDITION 52</span>
+      </figcaption>
+    </figure>
     <p>
       In Phase II/III CNS clinical trials, boosting endpoint reliability from subjective ICC ~0.40 to 0.88 and
       enriching responders at AUC 0.86 reduces required enrollment from 390 → 110 patients (−71.8%), saving ~$18.0M

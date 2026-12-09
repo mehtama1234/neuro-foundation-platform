@@ -23,6 +23,21 @@ export function MechanismRoom() {
         </p>
       </header>
 
+      {/* Hand-crafted Plate III: 3D MNI Signal-Separation Prism */}
+      <figure className="s2s-plate s2s-rise" style={{ marginTop: 20, marginBottom: 4 }}>
+        <div className="s2s-plate-canvas">
+          <img
+            className="s2s-plate-img"
+            src="plates/plate_03_signal_prism.jpg"
+            alt="Hand-crafted ink diagram of fast EEG and slow optical waves entering a 3D brain coordinate lattice and emerging cleanly separated into a steady Trait ribbon and dashed State wave"
+          />
+        </div>
+        <figcaption className="s2s-plate-cap">
+          <strong>PLATE III · 3D BRAIN SIGNAL-SEPARATION PRISM</strong>
+          <span>Fast electrical EEG + slow optical blood-flow → 3D MNI Lattice → Steady Trait fingerprint (rust) + fleeting State (dashed)</span>
+        </figcaption>
+      </figure>
+
       {/* 1. Interactive 3D Exploded Chain (@mehtama1234/signal-desk-ui/three) */}
       <section className="nf-section" style={{ marginTop: 24 }}>
         <ExplodedChain3D
