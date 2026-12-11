@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import asyncio
+from collections import defaultdict, deque
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import tempfile
+import threading
+import time
 from typing import Any
 import numpy as np
 import torch
@@ -23,12 +27,14 @@ from neuroflow.physics.dtof import (
 from neuroflow.streaming.lsl_bridge import LSL_AVAILABLE
 
 try:
-    from fastapi import FastAPI, File, UploadFile, WebSocket, WebSocketDisconnect
+    from fastapi import FastAPI, File, HTTPException, Request, UploadFile, WebSocket, WebSocketDisconnect
     from fastapi.middleware.cors import CORSMiddleware
     from pydantic import BaseModel, Field
 except ImportError:  # pragma: no cover - optional server extra
     FastAPI = None  # type: ignore[assignment]
     File = None  # type: ignore[assignment]
+    HTTPException = Exception  # type: ignore[assignment]
+    Request = Any  # type: ignore[assignment]
     UploadFile = Any  # type: ignore[assignment]
     WebSocket = Any  # type: ignore[assignment]
     WebSocketDisconnect = Exception  # type: ignore[assignment]
@@ -40,6 +46,46 @@ except ImportError:  # pragma: no cover - optional server extra
 ROOT_DIR = Path(__file__).resolve().parents[3]
 DASH_DIR = ROOT_DIR / "dashboard"
 CKPT_PATH = ROOT_DIR / "checkpoints" / "neuroflow_v02_flow2.pt"
+MAX_UPLOAD_BYTES = 25 * 1024 * 1024  # 25 MB safety cap for public user testing
+HDF5_MAGIC = b"\x89HDF\r\n\x1a\n"
+
+_MODEL_LOCK = threading.Lock()
+_CACHED_MODEL: tuple[NeuroFlowFM, bool] | None = None
+_RATE_LOCK = threading.Lock()
+_RATE_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
+
+
+def _get_cached_model() -> tuple[NeuroFlowFM, bool]:
+    """Load NeuroFlow-FM checkpoint once per worker process (thread-safe)."""
+    global _CACHED_MODEL
+    if _CACHED_MODEL is not None:
+        return _CACHED_MODEL
+    with _MODEL_LOCK:
+        if _CACHED_MODEL is not None:
+            return _CACHED_MODEL
+        cfg = NeuroFlowConfig(
+            d_model=64, d_trait=32, d_state=32, n_heads=4, n_layers=2, n_experts=4, fnirs_patch_len=15, fnirs_features=2
+        )
+        model = NeuroFlowFM(cfg)
+        ckpt_loaded = False
+        if CKPT_PATH.exists():
+            blob = torch.load(CKPT_PATH, map_location="cpu", weights_only=False)
+            model.load_state_dict(blob["state_dict"], strict=False)
+            ckpt_loaded = True
+        model.eval()
+        _CACHED_MODEL = (model, ckpt_loaded)
+        return _CACHED_MODEL
+
+
+def _check_rate_limit(client_ip: str, limit: int = 60, window_sec: float = 60.0) -> None:
+    now = time.monotonic()
+    with _RATE_LOCK:
+        bucket = _RATE_BUCKETS[client_ip]
+        while bucket and (now - bucket[0]) > window_sec:
+            bucket.popleft()
+        if len(bucket) >= limit:
+            raise HTTPException(status_code=429, detail="Rate limit exceeded. Please retry in a moment.")
+        bucket.append(now)
 
 
 def _load_json(name: str) -> Any:
@@ -93,14 +139,7 @@ def infer_snirf_file(path: Path) -> dict[str, Any]:
     x = paired[:, :, :win_len]
     x = np.clip((x - x.mean(axis=-1, keepdims=True)) / (x.std(axis=-1, keepdims=True) + 1e-5), -5.0, 5.0)
 
-    cfg = NeuroFlowConfig(d_model=64, d_trait=32, d_state=32, n_heads=4, n_layers=2, n_experts=4, fnirs_patch_len=15, fnirs_features=2)
-    model = NeuroFlowFM(cfg)
-    ckpt_loaded = False
-    if CKPT_PATH.exists():
-        blob = torch.load(CKPT_PATH, map_location="cpu", weights_only=False)
-        model.load_state_dict(blob["state_dict"], strict=False)
-        ckpt_loaded = True
-    model.eval()
+    model, ckpt_loaded = _get_cached_model()
 
     with torch.no_grad():
         tok, _ = model.fnirs_tokenizer(torch.from_numpy(x).unsqueeze(0))
@@ -151,6 +190,15 @@ class TrialPowerRequest(BaseModel):
     biomarker_icc: float = 0.85
     biomarker_auc: float = 0.86
     cost_per_patient_kusd: float = 65.0
+
+
+class FeedbackRequest(BaseModel):
+    room: str = Field(default="story", max_length=32)
+    language_mode: str = Field(default="plain", max_length=32)
+    theme: str = Field(default="light", max_length=16)
+    category: str = Field(default="clarity", max_length=32)
+    clarity_rating: int = Field(default=5, ge=1, le=5)
+    note: str = Field(default="", max_length=2000)
 
 
 def create_app():
@@ -209,11 +257,32 @@ def create_app():
             cost_per_patient_kusd=req.cost_per_patient_kusd,
         ).__dict__
 
+    @app.post("/api/feedback")
+    def submit_feedback(req: FeedbackRequest, request: Request):
+        client_ip = request.client.host if request.client else "unknown"
+        _check_rate_limit(f"fb:{client_ip}", limit=30, window_sec=60.0)
+        entry = {
+            "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            **req.model_dump(),
+        }
+        fb_path = DASH_DIR / "user_feedback.jsonl"
+        DASH_DIR.mkdir(parents=True, exist_ok=True)
+        with fb_path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(entry) + "\n")
+        return {"status": "recorded", "timestamp_utc": entry["timestamp_utc"]}
+
     @app.post("/api/infer/snirf")
-    async def infer_snirf_endpoint(file: UploadFile = File(...)):
+    async def infer_snirf_endpoint(request: Request, file: UploadFile = File(...)):
+        client_ip = request.client.host if request.client else "unknown"
+        _check_rate_limit(f"snirf:{client_ip}", limit=30, window_sec=60.0)
+        raw = await file.read()
+        if len(raw) > MAX_UPLOAD_BYTES:
+            raise HTTPException(status_code=413, detail="SNIRF file exceeds 25 MB upload limit.")
+        if not raw.startswith(HDF5_MAGIC):
+            raise HTTPException(status_code=400, detail="Invalid SNIRF file: expected HDF5 header.")
         suffix = Path(file.filename or "upload.snirf").suffix or ".snirf"
         with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
-            tmp.write(await file.read())
+            tmp.write(raw)
             tmp_path = Path(tmp.name)
         try:
             report = infer_snirf_file(tmp_path)

@@ -3,6 +3,7 @@ import { BoundaryNote, ProvenanceLine } from '@mehtama1234/signal-desk-ui';
 import { CommandBar, type CommandItem } from './components/CommandBar';
 import { ControlRoom } from './components/ControlRoom';
 import { DecisionRoom } from './components/DecisionRoom';
+import { FeedbackModal } from './components/FeedbackModal';
 import { MechanismRoom } from './components/MechanismRoom';
 import { ProvenanceDrawer } from './components/ProvenanceDrawer';
 import { StoryRoom, type RoomId } from './components/StoryRoom';
@@ -15,6 +16,7 @@ export function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [mode, setMode] = useState<LanguageMode>('plain');
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [fbOpen, setFbOpen] = useState(false);
   const [activeProv, setActiveProv] = useState<ProvenanceEntry | null>(null);
 
   useEffect(() => {
@@ -98,6 +100,9 @@ export function App() {
             >
               {mode === 'plain' ? 'Plain words' : 'Technical codes'}
             </button>
+            <button type="button" className="nf-theme-toggle nf-hide-phone" onClick={() => setFbOpen(true)}>
+              Feedback
+            </button>
             <button type="button" className="nf-theme-toggle nf-hide-phone" onClick={() => setCmdOpen(true)}>
               / Search
             </button>
@@ -113,6 +118,7 @@ export function App() {
       </nav>
 
       <CommandBar open={cmdOpen} onClose={() => setCmdOpen(false)} items={commandItems} />
+      <FeedbackModal open={fbOpen} room={room} mode={mode} theme={theme} onClose={() => setFbOpen(false)} />
       <ProvenanceDrawer entry={activeProv} mode={mode} onClose={() => setActiveProv(null)} />
 
       <main className="nf-main" id="top">

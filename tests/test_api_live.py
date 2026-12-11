@@ -122,3 +122,34 @@ def test_api_stream_status_and_lsl_ring_buffer():
     assert ready is True
     assert pass_pct >= 50.0
     assert np.isfinite(snr_db)
+
+
+def test_api_upload_guardrails_feedback_and_concurrency():
+    from concurrent.futures import ThreadPoolExecutor
+
+    app = create_app()
+    client = TestClient(app)
+
+    # 1. Invalid non-HDF5 upload must be rejected cleanly with 400
+    bad = client.post("/api/infer/snirf", files={"file": ("bad.snirf", b"not-an-hdf5-file", "application/octet-stream")})
+    assert bad.status_code == 400
+
+    # 2. Structured user-testing feedback endpoint
+    fb = client.post(
+        "/api/feedback",
+        json={"room": "story", "language_mode": "plain", "theme": "light", "category": "clarity", "clarity_rating": 5, "note": "Clear!"},
+    )
+    assert fb.status_code == 200
+    assert fb.json()["status"] == "recorded"
+
+    # 3. 16 concurrent parallel API requests (scalable user-testing smoke load test)
+    def hit(i: int) -> int:
+        if i % 3 == 0:
+            return client.get("/api/health").status_code
+        if i % 3 == 1:
+            return client.get("/api/provenance").status_code
+        return client.post("/api/physics/dtof", json={"rho_mm": 30.0}).status_code
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        codes = list(pool.map(hit, range(16)))
+    assert all(c == 200 for c in codes)
