@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BoundaryNote, ProvenanceLine } from '@mehtama1234/signal-desk-ui';
 import { CommandBar, type CommandItem } from './components/CommandBar';
 import { ControlRoom } from './components/ControlRoom';
@@ -8,145 +8,341 @@ import { MechanismRoom } from './components/MechanismRoom';
 import { ProvenanceDrawer } from './components/ProvenanceDrawer';
 import { StoryRoom, type RoomId } from './components/StoryRoom';
 import { PROVENANCE_REGISTRY, type ProvenanceEntry } from './data/provenance';
+import { BINDERS } from './s2s/bind';
+import * as api from './s2s/api';
+import { VIEWS, VIEW_ORDER, type ViewId } from './s2s/views';
 
 export type LanguageMode = 'plain' | 'technical';
 
+const ROOMS: { id: RoomId; label: string }[] = [
+  { id: 'story', label: 'Story room' },
+  { id: 'mechanism', label: 'Mechanism room' },
+  { id: 'control', label: 'Control room' },
+  { id: 'decision', label: 'Decision desk' },
+];
+const ROOM_IDS = ROOMS.map((r) => r.id) as string[];
+type Route = ViewId | RoomId;
+
+const PRIMARY: [ViewId, string][] = [
+  ['how', 'How it works'],
+  ['evidence', 'Evidence'],
+  ['calculator', 'Calculator'],
+  ['console', 'Console'],
+  ['deck', 'Deck'],
+];
+const MORE: [ViewId, string][] = [
+  ['signals', 'Signals'],
+  ['answer', 'Answer sheet'],
+  ['docs', 'Docs'],
+  ['whitepaper', 'Whitepaper'],
+  ['offer', 'Offer recordings'],
+  ['about', 'About'],
+];
+
+const DESCRIPTION_FALLBACK = 'A brain reading from a wearable light and EEG headset, sized for drug trials.';
+
+function parseHash(): Route {
+  const h = (window.location.hash || '#home').slice(1) || 'home';
+  if ((VIEW_ORDER as string[]).includes(h) || ROOM_IDS.includes(h)) return h as Route;
+  return 'notfound';
+}
+
+/** One S2S screen: static drawing + copy, with behaviour and live data attached by its binder. */
+function View({ id }: { id: ViewId }) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    const bind = BINDERS[id];
+    if (!el || !bind) return;
+    return bind(el);
+  }, [id]);
+  return <section ref={ref} className="view" id={`v-${id}`} dangerouslySetInnerHTML={{ __html: VIEWS[id].html }} />;
+}
+
+function useApiHealth() {
+  const [state, setState] = useState<'checking' | 'online' | 'offline'>('checking');
+  const [version, setVersion] = useState('');
+  useEffect(() => {
+    const ac = new AbortController();
+    api
+      .health(ac.signal)
+      .then((h) => {
+        setVersion(h.version);
+        setState('online');
+      })
+      .catch((e) => {
+        if (!api.isAbort(e)) setState('offline');
+      });
+    return () => ac.abort();
+  }, []);
+  return { state, version };
+}
+
 export function App() {
-  const [room, setRoom] = useState<RoomId>('story');
+  const [route, setRoute] = useState<Route>(parseHash);
+  const [lastRoom, setLastRoom] = useState<RoomId>('story');
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [mode, setMode] = useState<LanguageMode>('plain');
   const [cmdOpen, setCmdOpen] = useState(false);
   const [fbOpen, setFbOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [activeProv, setActiveProv] = useState<ProvenanceEntry | null>(null);
+  const moreBtn = useRef<HTMLButtonElement>(null);
+  const moreList = useRef<HTMLUListElement>(null);
+  const firstRender = useRef(true);
+  const health = useApiHealth();
+
+  const navigate = useCallback((next: Route) => {
+    if (window.location.hash !== `#${next}`) window.location.hash = next;
+    else setRoute(next);
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
   useEffect(() => {
+    const onHash = () => setRoute(parseHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  // Title, description, scroll and focus on every route change.
+  useEffect(() => {
+    const isRoom = ROOM_IDS.includes(route);
+    if (isRoom) setLastRoom(route as RoomId);
+    const room = ROOMS.find((r) => r.id === route);
+    const title = isRoom ? `${room!.label} · NeuroFlow` : VIEWS[route as ViewId].title;
+    const desc = isRoom ? DESCRIPTION_FALLBACK : VIEWS[route as ViewId].desc;
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
+    setMenuOpen(false);
+    setMoreOpen(false);
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => (document.querySelector('#main h1') as HTMLElement | null)?.focus({ preventScroll: true }));
+  }, [route]);
+
+  // Keyboard: "/" opens search, 1–4 open the original rooms, Esc closes the More menu.
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) return;
+      const tag = (e.target as HTMLElement)?.tagName;
+      if (e.key === 'Escape' && moreOpen) {
+        moreBtn.current?.focus();
+        setMoreOpen(false);
+        return;
+      }
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+      if (route === 'deck') return; // the deck owns arrow, F and Esc keys
       if (e.key === '/') {
         e.preventDefault();
         setCmdOpen(true);
-      } else if (e.key === '1') {
-        navigate('story');
-      } else if (e.key === '2') {
-        navigate('mechanism');
-      } else if (e.key === '3') {
-        navigate('control');
-      } else if (e.key === '4') {
-        navigate('decision');
+      } else if (['1', '2', '3', '4'].includes(e.key)) {
+        navigate(ROOMS[+e.key - 1].id);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [moreOpen, route, navigate]);
 
-  const navigate = (next: RoomId) => {
-    setRoom(next);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onDoc = (e: MouseEvent) => {
+      if (!(e.target as HTMLElement).closest('.more')) setMoreOpen(false);
+    };
+    document.addEventListener('click', onDoc);
+    return () => document.removeEventListener('click', onDoc);
+  }, [moreOpen]);
+
+  const onMoreKey = (e: React.KeyboardEvent<HTMLUListElement>) => {
+    const items = Array.from(moreList.current?.querySelectorAll<HTMLElement>('a,button') ?? []);
+    const i = items.indexOf(document.activeElement as HTMLElement);
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      items[(i + 1) % items.length]?.focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      items[(i - 1 + items.length) % items.length]?.focus();
+    }
   };
 
   const openProvenance = (id: string) => {
-    const found = PROVENANCE_REGISTRY.entries.find((e) => e.id === id) ?? null;
-    setActiveProv(found);
+    setActiveProv(PROVENANCE_REGISTRY.entries.find((e) => e.id === id) ?? null);
   };
 
   const commandItems = useMemo<CommandItem[]>(
     () => [
-      { id: 'story', kind: 'ROOM 1', title: 'The Story · Playable Photon Hero & RevealPair Wipe', sub: '60s narrative', action: () => navigate('story') },
-      { id: 'mech', kind: 'ROOM 2', title: 'The Mechanism Studio · ExplodedChain3D & DataFlowTrace', sub: '3D + ablations', action: () => navigate('mechanism') },
-      { id: 'ctrl', kind: 'ROOM 3', title: 'The Control Room · Flow 2 Channel Sieve & Live Stream', sub: 'WebGL + .snirf', action: () => navigate('control') },
-      { id: 'dec', kind: 'ROOM 4', title: 'The Decision Desk · Clinical Trial ROI & 0-of-4 Sign-Off Gate', sub: 'ROI + Seals + Deck', action: () => navigate('decision') },
-      { id: 'lang', kind: 'WORDS', title: mode === 'plain' ? 'Switch labels to Technical Codes (ICC, MNI, HRF)' : 'Switch labels back to Plain Words', sub: 'Playbook Law 1', action: () => setMode((m) => (m === 'plain' ? 'technical' : 'plain')) },
-      { id: 'deck', kind: 'DECK', title: 'Open Hand-Crafted SVG Executive Deck (16:9)', sub: './deck/', action: () => window.open('./deck/', '_blank') },
-      { id: 'book', kind: 'PDF', title: 'Open Print-Calibrated Whitepaper Booklet', sub: './booklet/', action: () => window.open('./booklet/', '_blank') },
-      { id: 'theme', kind: 'THEME', title: theme === 'light' ? 'Switch to Dark Instrument Panel (24px grid)' : 'Switch to Warm Paper Light Mode', sub: 'Edition 52', action: () => setTheme((t) => (t === 'light' ? 'dark' : 'light')) },
+      ...[...PRIMARY, ...MORE].map(([id, label]) => ({ id: `v-${id}`, kind: 'PAGE', title: label, sub: VIEWS[id].desc, action: () => navigate(id) })),
+      ...ROOMS.map((r, i) => ({ id: r.id, kind: `ROOM ${i + 1}`, title: r.label, sub: `key ${i + 1}`, action: () => navigate(r.id) })),
+      { id: 'lang', kind: 'WORDS', title: mode === 'plain' ? 'Switch room labels to technical codes (ICC, MNI, HRF)' : 'Switch room labels back to plain words', sub: 'Rooms only', action: () => setMode((m) => (m === 'plain' ? 'technical' : 'plain')) },
+      { id: 'fb', kind: 'FEEDBACK', title: 'Send feedback', sub: 'POST /api/feedback', action: () => setFbOpen(true) },
+      { id: 'theme', kind: 'THEME', title: theme === 'light' ? 'Switch to dark' : 'Switch to paper light', sub: 'Theme', action: () => setTheme((t) => (t === 'light' ? 'dark' : 'light')) },
     ],
-    [theme, mode],
+    [theme, mode, navigate],
   );
 
-  return (
-    <div className="nf-shell">
-      {/* Slim single-line top bar (<= 50px, zero wrapped links) */}
-      <nav className="nf-mode-bar" aria-label="NeuroFlow Signal Desk Spatial Navigation">
-        <div className="nf-mode-inner">
-          <div className="nf-mode-group">
-            <button type="button" className="s2s-brand" onClick={() => navigate('story')}>
-              <span className="s2s-brand-sq" aria-hidden="true" />
-              NeuroFlow
-            </button>
-            <button type="button" className={`nf-mode-btn ${room === 'story' ? 'active' : ''}`} onClick={() => navigate('story')}>
-              1 · Story
-            </button>
-            <button type="button" className={`nf-mode-btn ${room === 'mechanism' ? 'active' : ''}`} onClick={() => navigate('mechanism')}>
-              2 · Mechanism
-            </button>
-            <button type="button" className={`nf-mode-btn ${room === 'control' ? 'active' : ''}`} onClick={() => navigate('control')}>
-              3 · Control Room
-            </button>
-            <button type="button" className={`nf-mode-btn ${room === 'decision' ? 'active' : ''}`} onClick={() => navigate('decision')}>
-              4 · Decision Desk
-            </button>
-          </div>
+  const isRoom = ROOM_IDS.includes(route);
+  const moreCurrent = isRoom || MORE.some(([id]) => id === route);
 
-          <div className="nf-mode-group">
-            <button
-              type="button"
-              className={`nf-theme-toggle ${mode === 'technical' ? 'active-mode' : ''}`}
-              onClick={() => setMode((m) => (m === 'plain' ? 'technical' : 'plain'))}
-              title="Toggle between plain layman words and technical engineering codes"
-            >
-              {mode === 'plain' ? 'Plain words' : 'Technical codes'}
-            </button>
-            <button type="button" className="nf-theme-toggle nf-hide-phone" onClick={() => setFbOpen(true)}>
-              Feedback
-            </button>
-            <button type="button" className="nf-theme-toggle nf-hide-phone" onClick={() => setCmdOpen(true)}>
-              / Search
-            </button>
-            <button
-              type="button"
-              className="nf-theme-toggle"
-              onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-            >
-              {theme === 'light' ? 'Dark' : 'Paper'}
-            </button>
-          </div>
+  return (
+    <div className="s2v-app">
+      <a
+        className="s2v-skip"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          ((document.querySelector('#main h1') as HTMLElement | null) ?? document.getElementById('main'))?.focus();
+        }}
+      >
+        Skip to content
+      </a>
+      <div className="s2v s2v-contents">
+      <header className="site">
+        <div className="wrap">
+          <a className="brand" href="#home">
+            <i aria-hidden="true" />
+            NeuroFlow
+          </a>
+          <button
+            type="button"
+            className="btn small menu"
+            aria-expanded={menuOpen}
+            aria-controls="navList"
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            Menu
+          </button>
+          <nav aria-label="Main">
+            <ul className={`nav ${menuOpen ? 'open' : ''}`} id="navList">
+              {PRIMARY.map(([id, label]) => (
+                <li key={id}>
+                  <a href={`#${id}`} aria-current={route === id ? 'page' : undefined}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+              <li className="more">
+                <button
+                  ref={moreBtn}
+                  type="button"
+                  className={`morebtn ${moreCurrent ? 'cur' : ''}`}
+                  aria-expanded={moreOpen}
+                  aria-controls="moreList"
+                  onClick={() => {
+                    setMoreOpen((o) => !o);
+                    if (!moreOpen) requestAnimationFrame(() => moreList.current?.querySelector<HTMLElement>('a')?.focus());
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'ArrowDown') {
+                      e.preventDefault();
+                      setMoreOpen(true);
+                      requestAnimationFrame(() => moreList.current?.querySelector<HTMLElement>('a')?.focus());
+                    }
+                  }}
+                >
+                  More
+                </button>
+                <ul className="sub" id="moreList" ref={moreList} hidden={!moreOpen} onKeyDown={onMoreKey}>
+                  {MORE.map(([id, label]) => (
+                    <li key={id}>
+                      <a href={`#${id}`} aria-current={route === id ? 'page' : undefined}>
+                        {label}
+                      </a>
+                    </li>
+                  ))}
+                  <li className="sub-sep mono" aria-hidden="true">
+                    Rooms
+                  </li>
+                  {ROOMS.map((r) => (
+                    <li key={r.id}>
+                      <a href={`#${r.id}`} aria-current={route === r.id ? 'page' : undefined}>
+                        {r.label}
+                      </a>
+                    </li>
+                  ))}
+                  <li className="sub-sep mono" aria-hidden="true">
+                    Tools
+                  </li>
+                  <li>
+                    <button type="button" className="sub-btn" onClick={() => setFbOpen(true)}>
+                      Send feedback
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" className="sub-btn" onClick={() => setCmdOpen(true)}>
+                      Search <span className="mono">(/)</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" className="sub-btn" onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}>
+                      {theme === 'light' ? 'Dark theme' : 'Paper theme'}
+                    </button>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
         </div>
-      </nav>
+      </header>
+      </div>
 
       <CommandBar open={cmdOpen} onClose={() => setCmdOpen(false)} items={commandItems} />
-      <FeedbackModal open={fbOpen} room={room} mode={mode} theme={theme} onClose={() => setFbOpen(false)} />
+      <FeedbackModal open={fbOpen} room={lastRoom} mode={mode} theme={theme} onClose={() => setFbOpen(false)} />
       <ProvenanceDrawer entry={activeProv} mode={mode} onClose={() => setActiveProv(null)} />
 
-      <main className="nf-main" id="top">
-        {room === 'story' && <StoryRoom onNavigate={navigate} mode={mode} onOpenProvenance={openProvenance} />}
-        {room === 'mechanism' && <MechanismRoom />}
-        {room === 'control' && <ControlRoom />}
-        {room === 'decision' && <DecisionRoom mode={mode} onOpenProvenance={openProvenance} />}
-
-        <section className="nf-section" id="boundary">
-          <BoundaryNote>
-            <strong>Every figure shows its source.</strong> Click any metric in the Answer Sheet to inspect its
-            dataset, script, formula, and honest limits. All benchmarks enforce strict subject-disjoint or
-            chronological block-disjoint splits on OpenNeuro <code>ds005927</code>, <code>ds006545</code>, and{' '}
-            <code>ds004514</code>.
-          </BoundaryNote>
-          <ProvenanceLine repo="neuro-foundation-platform" commit="v1.0" date="9 Dec 2026" rule>
-            Sense-to-Silicon Edition 52 · @mehtama1234/signal-desk-ui · Single-Source Provenance Registry
-          </ProvenanceLine>
-        </section>
+      <main id="main" tabIndex={-1} className={isRoom ? 'rooms-main' : 's2v'}>
+        {isRoom ? (
+          <div className="nf-main rooms-wrap">
+            <div className="s2v rooms-bar">
+              <div className="wrap">
+                <h1 tabIndex={-1} className="rooms-title">
+                  {ROOMS.find((r) => r.id === route)!.label}
+                </h1>
+                <button
+                  type="button"
+                  className="tog mono"
+                  aria-pressed={mode === 'technical'}
+                  onClick={() => setMode((m) => (m === 'plain' ? 'technical' : 'plain'))}
+                >
+                  [ Labels: <b>{mode === 'plain' ? 'plain words' : 'technical codes'}</b> ]
+                </button>
+              </div>
+            </div>
+            {route === 'story' && <StoryRoom onNavigate={navigate} mode={mode} onOpenProvenance={openProvenance} />}
+            {route === 'mechanism' && <MechanismRoom />}
+            {route === 'control' && <ControlRoom />}
+            {route === 'decision' && <DecisionRoom mode={mode} onOpenProvenance={openProvenance} />}
+            <section className="nf-section" id="boundary">
+              <BoundaryNote>
+                <strong>Every figure shows its source.</strong> Click any metric in the Answer Sheet to inspect its dataset,
+                script, formula, and honest limits.
+              </BoundaryNote>
+              <ProvenanceLine repo="neuro-foundation-platform" commit="v1.1.0" date="12 Dec 2026" rule>
+                Sense-to-Silicon · Single-Source Provenance Registry
+              </ProvenanceLine>
+            </section>
+          </div>
+        ) : (
+          <View key={route} id={route as ViewId} />
+        )}
       </main>
 
-      {/* 390px Phone Sticky Bottom Step Bar (Playbook Law 6: >= 44px tap targets) */}
-      <nav className="nf-phone-dock" aria-label="Mobile room navigation">
-        <button type="button" className={room === 'story' ? 'active' : ''} onClick={() => navigate('story')}>1 · Story</button>
-        <button type="button" className={room === 'mechanism' ? 'active' : ''} onClick={() => navigate('mechanism')}>2 · Mech</button>
-        <button type="button" className={room === 'control' ? 'active' : ''} onClick={() => navigate('control')}>3 · Live</button>
-        <button type="button" className={room === 'decision' ? 'active' : ''} onClick={() => navigate('decision')}>4 · Decide</button>
-      </nav>
+      <div className="s2v s2v-contents">
+      <footer>
+        <div className="wrap">
+          <span>NeuroFlow · v1.1.0 · public OpenNeuro data only · not shown on patients</span>
+          <span className="mono api-health" role="status">
+            {health.state === 'checking' && 'API · checking…'}
+            {health.state === 'online' && `API online · ${health.version}`}
+            {health.state === 'offline' && 'API offline · live numbers show as —'}
+          </span>
+        </div>
+      </footer>
+      </div>
     </div>
   );
 }
