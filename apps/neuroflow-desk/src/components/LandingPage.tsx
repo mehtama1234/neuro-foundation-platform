@@ -7,6 +7,7 @@ import {
   StatusTag,
   StepChain,
 } from '@mehtama1234/signal-desk-ui';
+import { TUNED } from '../data/derived';
 import { DS6545, REAL_BENCH, TELEMETRY } from '../data/telemetry';
 import { IsoCorticalFigure } from './IsoCorticalFigure';
 
@@ -57,8 +58,8 @@ export function LandingPage({ onEnterWorkbench }: LandingPageProps) {
             <span className="s2s-spec-val">{ev.trait_subspace.icc_2_1.toFixed(3)}</span>
           </div>
           <div className="s2s-spec-row">
-            <span>Real ds006545 Held-Out P75 ICC</span>
-            <span className="s2s-spec-val">0.981</span>
+            <span>ds006545 P75 ICC · {TUNED.caveat}</span>
+            <span className="s2s-spec-val">{TUNED.p75}</span>
           </div>
           <div className="s2s-spec-row">
             <span>Real ds005927 3-Class Macro-F1</span>
@@ -106,9 +107,9 @@ export function LandingPage({ onEnterWorkbench }: LandingPageProps) {
               tag: <StatusTag kind="reading">Up from 0.030</StatusTag>,
             },
             {
-              value: '0.981',
-              label: 'Real ds006545 Held-Out P75 ICC',
-              tag: <StatusTag kind="public">1.84 GB Flow 2</StatusTag>,
+              value: String(TUNED.p75),
+              label: `ds006545 P75 ICC · ${TUNED.caveat}`,
+              tag: <StatusTag kind="public">{`n = ${TUNED.n} people`}</StatusTag>,
             },
             {
               value: `${REAL_BENCH.accuracy_pct}%`,
@@ -187,7 +188,7 @@ export function LandingPage({ onEnterWorkbench }: LandingPageProps) {
             }}
           >
             Fine-tuning on 1.84 GB of raw `ds006545` Time-Domain Moments raised strictly held-out future cross-visit
-            ICC(2,1) from {DS6545.p75_raw_icc_2_1} (raw) → 0.981 (P75).
+            ICC(2,1) from {DS6545.p75_raw_icc_2_1} (raw) → {TUNED.p75} (P75), {TUNED.caveat}: not a population result.
           </Card>
 
           <Card
