@@ -2,12 +2,17 @@ import { Card, Table } from '@mehtama1234/signal-desk-ui';
 import { AdjacencyMatrix, ChartSyncProvider, Dumbbell, FalsifierGauge, LineChart } from '@mehtama1234/signal-desk-ui/charts';
 import { DataFlowTrace } from '@mehtama1234/signal-desk-ui/flow';
 import { ExplodedChain3D } from '@mehtama1234/signal-desk-ui/three';
+import { SCALING_FULL_F1, TUNED } from '../data/derived';
 import { DS6545, MULTIMODAL_ABLATION, OPENNEURO, REAL_BENCH, SCALING_LAWS, TELEMETRY } from '../data/telemetry';
 
 export function MechanismRoom() {
   const ev = TELEMETRY.evaluation;
   const hist = TELEMETRY.model.history;
   const pts = SCALING_LAWS.empirical_points;
+  const M_TRAIT = `Trait ICC ${ev.trait_subspace.icc_2_1.toFixed(3)} (synthetic)`;
+  const M_6545 = `ds006545 ICC ${TUNED.p75} (tuned, n = ${TUNED.n})`;
+  const M_5927 = `ds005927 F1 ${SCALING_FULL_F1 ?? '—'}`;
+  const M_AUC = `Multimodal AUC ${ev.combined.mci_roc_auc.toFixed(3)} (synthetic)`;
 
   return (
     <div className="nf-stack">
@@ -70,8 +75,8 @@ export function MechanismRoom() {
             {
               id: 'l4',
               name: 'Stable Trait vs. Passing Mood Split',
-              measured: 0.981,
-              status: '0.981 repeat stability',
+              measured: TUNED.p75,
+              status: `${TUNED.p75} repeat stability · ${TUNED.caveat}`,
               note: 'Separates a person’s lasting brain health from momentary thoughts or movement noise.',
             },
             {
@@ -124,7 +129,7 @@ export function MechanismRoom() {
               qc: '100% QC pass · 32 paired HbO/HbR MNI channels · 60-step (16 s) window',
               tok: '4 temporal patches (15 pts each) + Fourier 3D MNI positional embedding',
               moe: 'Spatial Attn O(C²) + Temporal Attn O(P²) + Shared/Top-2 Routed MoE',
-              head: 'z_trait (32-d, ICC 0.981–0.997) ⊥ z_state (32-d, ICC 0.036)',
+              head: `z_trait (32-d, ICC ${TUNED.p75} tuned on the same ${TUNED.n} people · ${ev.trait_subspace.icc_2_1.toFixed(3)} synthetic) ⊥ z_state (32-d, ICC ${ev.state_subspace.icc_2_1.toFixed(3)})`,
             };
             return map[step] ?? 'Verified tensor';
           }}
@@ -148,9 +153,9 @@ export function MechanismRoom() {
                 allowSort
                 textToggle
                 rows={[
-                  { label: 'Trait Subspace ICC(2,1)', before: 0.03, after: ev.trait_subspace.icc_2_1, status: 'reading' },
-                  { label: 'Real ds006545 Held-Out P75 ICC', before: DS6545.p75_raw_icc_2_1, after: 0.981, status: 'public' },
-                  { label: 'Real ds006545 Held-Out Median ICC', before: DS6545.median_raw_icc_2_1, after: 0.974, status: 'public' },
+                  { label: 'Trait Subspace ICC(2,1) · synthetic', before: ev.v01_baseline_icc, after: ev.trait_subspace.icc_2_1, status: 'reading' },
+                  { label: `ds006545 P75 ICC · ${TUNED.caveat}`, before: DS6545.p75_raw_icc_2_1, after: TUNED.p75, status: 'public' },
+                  { label: `ds006545 median ICC · ${TUNED.caveat}`, before: DS6545.median_raw_icc_2_1, after: TUNED.median, status: 'public' },
                   { label: 'Unseen-Subject MCI ROC-AUC', before: 0.859, after: ev.combined.mci_roc_auc, status: 'reading' },
                 ]}
               />
@@ -161,14 +166,14 @@ export function MechanismRoom() {
                 rows={[
                   {
                     id: 'ds6545-icc',
-                    label: 'Real ds006545 Held-Out P75 ICC < 0.75 trips',
-                    source: 'OpenNeuro ds006545 (1.84 GB moments)',
+                    label: `ds006545 P75 ICC (${TUNED.caveat}) < 0.75 trips`,
+                    source: `OpenNeuro ds006545 (n = ${TUNED.n} people, ${DS6545.total_data_gb} GB)`,
                     op: '<',
                     threshold: 0.75,
-                    latest: 0.981,
+                    latest: TUNED.p75,
                     prior: DS6545.p75_raw_icc_2_1,
                     scale: 1.0,
-                    status: 'Holding (0.981)',
+                    status: `Holding (${TUNED.p75}, ${TUNED.caveat})`,
                   },
                   {
                     id: 'qc-pass',
@@ -187,10 +192,10 @@ export function MechanismRoom() {
                     source: 'OpenNeuro ds005927 held-out 25% tail',
                     op: '<',
                     threshold: 0.35,
-                    latest: 0.566,
+                    latest: SCALING_FULL_F1 ?? REAL_BENCH.macro_f1,
                     prior: REAL_BENCH.macro_f1,
                     scale: 1.0,
-                    status: 'Holding (0.566)',
+                    status: `Holding (${SCALING_FULL_F1 ?? '—'}, scaling run)`,
                   },
                 ]}
               />
@@ -258,17 +263,17 @@ export function MechanismRoom() {
             <AdjacencyMatrix
               title="Every headline finding mapped to the exact architectural mechanism it relies on"
               verb="rests on"
-              rows={['Trait ICC 0.997', 'ds006545 ICC 0.981', 'ds005927 F1 0.566', 'Multimodal AUC 1.000']}
+              rows={[M_TRAIT, M_6545, M_5927, M_AUC]}
               cols={['3D MNI Fourier', 'Criss-Cross MoE', 'HRF InfoNCE', 'Subject-Balanced']}
               links={[
-                { row: 'Trait ICC 0.997', col: 'Subject-Balanced', status: 'reading' },
-                { row: 'Trait ICC 0.997', col: 'Criss-Cross MoE', status: 'reading' },
-                { row: 'ds006545 ICC 0.981', col: '3D MNI Fourier', status: 'sourced' },
-                { row: 'ds006545 ICC 0.981', col: 'Subject-Balanced', status: 'sourced' },
-                { row: 'ds005927 F1 0.566', col: '3D MNI Fourier', status: 'sourced' },
-                { row: 'ds005927 F1 0.566', col: 'Criss-Cross MoE', status: 'sourced' },
-                { row: 'Multimodal AUC 1.000', col: 'HRF InfoNCE', status: 'reading' },
-                { row: 'Multimodal AUC 1.000', col: 'Criss-Cross MoE', status: 'reading' },
+                { row: M_TRAIT, col: 'Subject-Balanced', status: 'reading' },
+                { row: M_TRAIT, col: 'Criss-Cross MoE', status: 'reading' },
+                { row: M_6545, col: '3D MNI Fourier', status: 'sourced' },
+                { row: M_6545, col: 'Subject-Balanced', status: 'sourced' },
+                { row: M_5927, col: '3D MNI Fourier', status: 'sourced' },
+                { row: M_5927, col: 'Criss-Cross MoE', status: 'sourced' },
+                { row: M_AUC, col: 'HRF InfoNCE', status: 'reading' },
+                { row: M_AUC, col: 'Criss-Cross MoE', status: 'reading' },
               ]}
             />
           </Card>

@@ -7,7 +7,8 @@ export default defineConfig({
   server: {
     port: 5178,
     proxy: {
-      '/api': 'http://127.0.0.1:8008'
+      '/api': 'http://127.0.0.1:8008',
+      '/ws': { target: 'ws://127.0.0.1:8008', ws: true }
     }
   }
 });

@@ -22,3 +22,10 @@ apps/*/dist/
 # OS
 .DS_Store
 Thumbs.db
+
+# Playwright smoke-test output
+apps/*/test-results/
+apps/*/playwright-report/
+
+# Runtime feedback log written by POST /api/feedback (and the API tests)
+dashboard/user_feedback.jsonl
