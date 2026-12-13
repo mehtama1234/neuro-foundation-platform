@@ -9,11 +9,13 @@ const TELEMETRY = {
 const PROVENANCE = {
   entries: [
     { id: 'a', plain_label: 'Fixture claim A', value: '0.1', evidence_basis: 'Simulated benchmark', what_this_does_not_show: 'Fixture' },
-    { id: 'b', plain_label: 'Fixture claim B', value: '0.2', evidence_basis: 'Real data', what_this_does_not_show: 'Fixture' },
+    { id: 'b', plain_label: 'Fixture claim B', value: '0.2', evidence_basis: 'Measured on real humans', what_this_does_not_show: 'Fixture' },
   ],
 };
 
 async function stubApi(page: Page, overrides: Record<string, (route: Route) => Promise<void> | void> = {}) {
+  // The original Control room opens /ws/stream on load; accept it without a backend.
+  await page.routeWebSocket(/\/ws\/stream/, () => {});
   await page.route('**/api/**', async (route) => {
     const path = new URL(route.request().url()).pathname;
     if (overrides[path]) return overrides[path](route);
@@ -94,7 +96,8 @@ test.describe('evidence: the four request states', () => {
     await stubApi(page);
     await page.goto('/#evidence');
     await expect(page.locator('#evBody tr')).toHaveCount(2);
-    await page.locator('#evFilter').selectOption('Real data');
+    await expect(page.locator('#main h1 em')).toHaveText('One is measured on real people.');
+    await page.locator('#evFilter').selectOption('Measured on real humans');
     await expect(page.locator('#evBody tr')).toHaveCount(1);
     await expect(page.locator('#evBody')).toContainText('Fixture claim B');
   });

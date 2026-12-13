@@ -226,6 +226,10 @@ const bindEvidence: Binder = (root) => {
     count.textContent = 'reading GET /api/provenance…';
     try {
       rows = (await api.provenance(ac.signal)).entries ?? [];
+      const measured = rows.filter((r) => r.evidence_basis === 'Measured on real humans').length;
+      const words = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+      const heading = q(root, '[data-bind="ev_measured"]');
+      if (heading) heading.textContent = `${words[measured] ?? measured} ${measured === 1 ? 'is' : 'are'} measured on real people.`;
       const kinds = Array.from(new Set(rows.map((r) => r.evidence_basis)));
       sel.replaceChildren(new Option(`All entries (${rows.length})`, 'all'), ...kinds.map((k) => new Option(k, k)));
       render();
