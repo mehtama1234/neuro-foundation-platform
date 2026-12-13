@@ -1,7 +1,7 @@
 # NeuroFlow Clinical Protocol, Statistical Analysis Plan (SAP) & Regulatory Review Kit
 
 > **Status:** `PRE-REGISTRATION DRAFT · 0 OF 4 SPECIALISTS SIGNED`
-> Automated software and physics tests (`17/17 pytest`) verify mathematical consistency on public research recordings (`ds005927`, `ds006545`, `ds004514`), **not** clinical safety or diagnostic efficacy. Prospective human clinical validation requires formal sign-off from all four independent disciplines below.
+> Automated software and physics tests (`19 pytest` tests) verify mathematical consistency on public research recordings (`ds005927`, `ds006545`, `ds004514`), **not** clinical safety or diagnostic efficacy. Prospective human clinical validation requires formal sign-off from all four independent disciplines below.
 
 ---
 
@@ -18,9 +18,9 @@
 ## 2. Optical Laser Safety Officer — ANSI Z136.1 / IEC 60825-1 Checklist
 - **Optical Source Envelope:** Gain-switched picosecond (<150 ps FWHM) near-infrared pulsed lasers at `690 nm` and `850 nm`.
 - **Mandatory Hardware Safety Verification:**
-  1. Maximum Permissible Exposure (MPE) for skin (`IEC 60825-1 Class 1` accessible emission limit) verified across continuous 60-minute wear.
+  1. Maximum Permissible Exposure (MPE) for skin (`IEC 60825-1 Class 1` accessible emission limit) to be verified across continuous 60-minute wear (not yet measured).
   2. Automatic optical interlock / skin-contact shutoff (`< 50 ms` latency) if headset detaches from scalp to guarantee ocular safety.
-  3. Thermal rise at optode-skin interface verified `< 2.0 °C` (IEC 60601-1).
+  3. Thermal rise at optode-skin interface to be verified `< 2.0 °C` (IEC 60601-1; not yet measured).
 - **Sign-Off Status:** `[ ] NOT YET STAMPED`
 
 ---

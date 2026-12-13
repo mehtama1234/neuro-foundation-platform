@@ -6,15 +6,17 @@
 
 ---
 
-## Verified Benchmark Highlights
+## Benchmark Highlights
+
+The first three rows come from a synthetic, simulated cohort, not real people. The last two rows use public human recordings; the repeat-visit stability row rests on 2 subjects.
 
 | Benchmark / Dataset | Metric | Baseline / Raw | **NeuroFlow-FM v0.2** | Split Policy |
 | :--- | :--- | :---: | :---: | :--- |
-| **Simultaneous EEG + TD-fNIRS** (24 subj × 2 sess) | Trait Subspace $\text{ICC}(2,1)$ | `0.030` (v0.1) | **`0.997`** *(State: `0.036`)* | Strict Subject-Disjoint |
-| **Simultaneous EEG + TD-fNIRS** | Unseen-Subject MCI ROC-AUC | `0.859` (v0.1) | **`1.000`** | Strict Subject-Disjoint |
-| **Simultaneous EEG + TD-fNIRS** | Unseen-Subject Brain-Age MAE | `13.87 yrs` | **`11.05 yrs`** | Strict Subject-Disjoint |
+| **Synthetic EEG + TD-fNIRS** (24 simulated subj × 2 sess) | Trait Subspace $\text{ICC}(2,1)$ | `0.030` (v0.1) | **`0.997`** *(State: `0.036`)* | Strict Subject-Disjoint |
+| **Synthetic EEG + TD-fNIRS** | Unseen-Subject MCI ROC-AUC | `0.859` (v0.1) | **`1.000`** | Strict Subject-Disjoint |
+| **Synthetic EEG + TD-fNIRS** | Unseen-Subject Brain-Age MAE | `13.87 yrs` | **`11.05 yrs`** | Strict Subject-Disjoint |
 | **Real Human Kernel Flow 2 (`ds005927`, 394.7 MB)** | 3-Class Task Decoding (`breathhold`, `fingertapping`, `auditory`) | `33.3%` chance | **`45.8%` Acc / `0.513` Macro-F1** | Chronological 75/25 Tail |
-| **Real Human Kernel Flow 2 (`ds006545`, 1.84 GB)** | Zero-Shot Cross-Visit $\text{ICC}(2,1)$ (75th pct, raw moments) | `0.307` (raw) | **`0.656`** *(median `0.268` vs `0.027`)* | Multi-Visit Cross-Session |
+| **Real Human Kernel Flow 2 (`ds006545`, 1.84 GB, n = 2 subjects)** | Zero-Shot Cross-Visit $\text{ICC}(2,1)$ (75th pct, raw moments) | `0.307` (raw) | **`0.656`** *(median `0.268` vs `0.027`)* | Multi-Visit Cross-Session |
 
 ---
 
@@ -30,7 +32,7 @@
 ### 1. Python Platform, Tests & Real OpenNeuro Benchmarks
 ```powershell
 uv sync
-uv run pytest -v                              # 8/8 unit & integration tests
+uv run pytest -v                              # 19 unit & integration tests
 uv run python scripts/run_end_to_end_demo.py  # Subject-Balanced v0.2 Trait/State benchmark
 uv run python scripts/fetch_all_flow2.py      # Download real Kernel Flow 2 ds005927 (.snirf)
 uv run python scripts/run_real_flow2_benchmark.py
@@ -38,14 +40,14 @@ uv run python scripts/run_real_flow2_benchmark.py
 
 ### 2. NeuroFlow Signal Desk Frontend (React + Three.js + `@mehtama1234/signal-desk-ui`)
 ```powershell
-cd apps/neuroflow-desk
+cd apps/neuroflow-desk                # needs the signal-desk-ui repo checked out beside this repo
 npm install
 npm run dev     # Launches http://localhost:5178
 npm run build   # Strict tsc --noEmit + production Vite bundle
 ```
 
-### 3. (Optional) Live FastAPI Optical Physics Server
+### 3. (Optional) FastAPI Server
 ```powershell
-uv add fastapi uvicorn
+uv sync --extra api
 uv run uvicorn neuroflow.api.server:app --port 8008 --reload
 ```
