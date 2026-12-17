@@ -29,9 +29,9 @@ export function NeurovascularDiagram() {
     for (let i = 0; i <= N; i++) {
       const t = (i / N) * 12.0;
       const x = 56 + (t / 12.0) * 630;
-      const ye = 62 - evalEeg(t) * 34;
-      const yo = 194 - evalHbo(t) * 58;
-      const yr = 194 - evalHbr(t) * 58;
+      const ye = 56 - evalEeg(t) * 28;
+      const yo = 212 - evalHbo(t) * 52;
+      const yr = 212 - evalHbr(t) * 52;
       eegPts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${ye.toFixed(1)}`);
       hboPts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${yo.toFixed(1)}`);
       hbrPts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${yr.toFixed(1)}`);
@@ -63,14 +63,14 @@ export function NeurovascularDiagram() {
       <div className="nf-nvc-wrap">
         <svg viewBox="0 0 720 264" className="nf-nvc-svg" role="img" aria-label="EEG electrical burst followed 4.5 seconds later by cortical HbO wave">
           {/* Horizontal baselines */}
-          <line x1="56" y1="62" x2="686" y2="62" stroke="var(--s2s-hair2)" strokeDasharray="4 4" />
-          <line x1="56" y1="194" x2="686" y2="194" stroke="var(--s2s-hair2)" strokeDasharray="4 4" />
+          <line x1="56" y1="56" x2="686" y2="56" stroke="var(--s2s-hair2)" strokeDasharray="4 4" />
+          <line x1="56" y1="212" x2="686" y2="212" stroke="var(--s2s-hair2)" strokeDasharray="4 4" />
 
           {/* Lag bridge shading between t=1.0s and t=4.6s */}
-          <rect x={56 + (1.0 / 12) * 630} y="24" width={(3.6 / 12) * 630} height="212" fill="var(--s2s-sand)" opacity="0.55" />
+          <rect x={56 + (1.0 / 12) * 630} y="24" width={(3.6 / 12) * 630} height="218" fill="var(--s2s-sand)" opacity="0.55" />
           <text
             x={56 + (2.8 / 12) * 630}
-            y="128"
+            y="102"
             textAnchor="middle"
             fontSize="11.5"
             fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -81,10 +81,10 @@ export function NeurovascularDiagram() {
           </text>
 
           {/* Track labels */}
-          <text x="56" y="20" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-ink)" fontWeight="600">
+          <text x="56" y="18" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-ink)" fontWeight="600">
             FAST ELECTRICAL EEG (256 Hz) · NEURAL FIRING AT t = 1.0 s
           </text>
-          <text x="56" y="150" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-rust)" fontWeight="600">
+          <text x="56" y="128" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-rust)" fontWeight="600">
             SLOW OPTICAL TD-fNIRS (960 ps) · CORTICAL +HbO (RUST) &amp; −HbR (DASHED)
           </text>
 
@@ -95,9 +95,9 @@ export function NeurovascularDiagram() {
           <path d={hboPath} fill="none" stroke="var(--s2s-rust)" strokeWidth="3.2" strokeLinecap="round" />
 
           {/* Live vertical time hairline */}
-          <line x1={scrubX} y1="22" x2={scrubX} y2="238" stroke="var(--s2s-ink)" strokeWidth="1.6" />
-          <circle cx={scrubX} cy={62 - curEeg * 34} r="4.5" fill="var(--s2s-ink)" />
-          <circle cx={scrubX} cy={194 - curHbo * 58} r="5.5" fill="var(--s2s-rust)" />
+          <line x1={scrubX} y1="22" x2={scrubX} y2="242" stroke="var(--s2s-ink)" strokeWidth="1.6" />
+          <circle cx={scrubX} cy={56 - curEeg * 28} r="4.5" fill="var(--s2s-ink)" />
+          <circle cx={scrubX} cy={212 - curHbo * 52} r="5.5" fill="var(--s2s-rust)" />
 
           {/* Time axis ticks */}
           {[0, 2, 4, 6, 8, 10, 12].map((sec) => {
