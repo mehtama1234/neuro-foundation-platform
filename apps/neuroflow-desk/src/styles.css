@@ -1137,3 +1137,15 @@ body {
   align-items: center;
   gap: 6px;
 }
+
+.nf-mode-inner {
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.nf-mode-btn,
+.nf-theme-toggle {
+  white-space: nowrap;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
