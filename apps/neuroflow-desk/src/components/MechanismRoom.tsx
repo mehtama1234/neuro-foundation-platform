@@ -1,5 +1,5 @@
 import { Card, Table } from '@mehtama1234/signal-desk-ui';
-import { AdjacencyMatrix, ChartSyncProvider, Dumbbell, FalsifierGauge, LineChart, SlopeChart } from '@mehtama1234/signal-desk-ui/charts';
+import { AdjacencyMatrix, ChartSyncProvider, Dumbbell, FalsifierGauge, LineChart, ScoreRadar, SlopeChart } from '@mehtama1234/signal-desk-ui/charts';
 import { DataFlowTrace } from '@mehtama1234/signal-desk-ui/flow';
 import { ExplodedChain3D } from '@mehtama1234/signal-desk-ui/three';
 import { SCALING_FULL_F1, TUNED } from '../data/derived';
@@ -49,6 +49,27 @@ export function MechanismRoom() {
       </section>
 
       {/* 1. Interactive 3D Exploded Chain (@mehtama1234/signal-desk-ui/three) */}
+      <section className="nf-section" style={{ marginTop: 24 }}>
+        <ScoreRadar
+          title="Multimodal Fusion vs. Best Single Sensor across the 5 Pipeline Stages"
+          subtitle="Unified 0–100 normalized score; switch to the Radar view to see how multimodal fusion encloses the single-sensor shape"
+          max={100}
+          orderMeans="ordered left-to-right along the measurement-to-biomarker pipeline"
+          shapeMatters
+          criteria={[
+            'Optical Contact QC',
+            'Repeat Stability (ICC)',
+            'Unseen MCI AUC',
+            'Brain-Age Score',
+            'Artifact Immunity',
+          ]}
+          series={[
+            { label: 'Best Single Sensor (Unimodal)', values: [88, 23, 92, 62, 48] },
+            { label: 'NeuroFlow Multimodal (EEG + Light)', values: [100, 99, 100, 82, 94] },
+          ]}
+        />
+      </section>
+
       <section className="nf-section" style={{ marginTop: 24 }}>
         <SlopeChart
           title="Before vs. After NeuroFlow-FM v0.2 across reliability & clinical accuracy metrics"

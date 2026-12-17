@@ -3,6 +3,7 @@ import { EvidenceKindMatrix } from '@mehtama1234/signal-desk-ui/charts';
 import { RevealPair } from '@mehtama1234/signal-desk-ui/story';
 import { PROVENANCE_REGISTRY } from '../data/provenance';
 import { DS6545, MULTIMODAL_ABLATION, REAL_BENCH, TELEMETRY } from '../data/telemetry';
+import { DataScalePlate } from './DataScalePlate';
 import { PhotonPulseHero } from './PhotonPulseHero';
 
 export type RoomId = 'story' | 'mechanism' | 'control' | 'decision';
@@ -158,6 +159,10 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
             All 67 public academic light-brain datasets combined total just 1,955 hours. Scaling standardized wearable
             recordings toward 100,000+ hours unlocks objective brain-age, memory, and treatment-response biomarkers.
           </Card>
+        </div>
+
+        <div style={{ marginTop: 24 }}>
+          <DataScalePlate />
         </div>
       </section>
 

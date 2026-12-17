@@ -1,5 +1,5 @@
 import { Button, ButtonRow, Card, Table } from '@mehtama1234/signal-desk-ui';
-import { Funnel, Waterfall } from '@mehtama1234/signal-desk-ui/charts';
+import { Funnel, TwoByTwo, Waterfall } from '@mehtama1234/signal-desk-ui/charts';
 import { TRIAL_SAVINGS_MODELLED } from '../data/derived';
 import { ArchitectureDocsView } from './ArchitectureDocsView';
 import { ClinicalTrialTab } from './ClinicalTrialTab';
@@ -167,6 +167,57 @@ export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
           ]}
         />
       </div>
+
+      <TwoByTwo
+        title="Neurotechnology Landscape: Where Wearable TD-fNIRS + EEG Sits"
+        subtitle="Drag the split lines or swap the bottom axis to see why $3M MRIs and paper checklists leave a wide clinical gap"
+        example
+        exampleLabel="Illustrative"
+        exampleNote="Positioning reflects published cost, portability, and depth-resolution tradeoffs."
+        movableSplit
+        yAxis={{
+          id: 'signal',
+          name: 'Cortical Depth & Repeatability',
+          low: 'Noisy / surface',
+          high: 'Deep & repeatable',
+          steps: ['Subjective', 'Surface EEG', 'Cortical optical', 'Deep + repeatable'],
+        }}
+        xAxes={[
+          {
+            id: 'access',
+            name: 'Clinic Portability & Cost',
+            low: '$3M shielded room',
+            high: 'Everyday chair',
+            steps: ['Hospital vault', 'Lab cart', 'Clinic headset', 'Everyday wearable'],
+            quadrants: {
+              tl: 'High fidelity, cannot scale',
+              tr: 'Target zone: scalable & objective',
+              bl: 'High friction, low clarity',
+              br: 'Easy to run, too noisy',
+            },
+          },
+          {
+            id: 'speed',
+            name: 'Time to Baseline Reading',
+            low: 'Weeks / hospital booking',
+            high: 'Minutes in chair',
+            steps: ['Weeks wait', 'Hours setup', '15 min cap', '5 min headband'],
+            quadrants: {
+              tl: 'Accurate but slow',
+              tr: 'Fast & clinically useful',
+              bl: 'Slow and noisy',
+              br: 'Fast but low reliability',
+            },
+          },
+        ]}
+        items={[
+          { short: '3T Hospital MRI', title: '3T Hospital MRI ($3M magnet, gold-standard depth, 30-person studies)', x: { access: 0, speed: 0 }, y: 3 },
+          { short: 'Paper Checklists', title: 'Paper psychiatric checklists (free & fast, ~0.40 ICC, >90% trial failure)', x: { access: 3, speed: 3 }, y: 0 },
+          { short: 'Consumer Dry EEG', title: 'Consumer dry EEG headband (portable, millisecond timing, noisy & shallow)', x: { access: 3, speed: 3 }, y: 1 },
+          { short: 'Lab CW-fNIRS', title: 'Continuous-wave lab fNIRS (moderate depth, scalp heartbeat contamination)', x: { access: 1, speed: 1 }, y: 2 },
+          { short: 'NeuroFlow (TD-fNIRS + EEG)', title: 'NeuroFlow wearable platform (timed cortical photons + EEG + 3D MNI AI)', x: { access: 2, speed: 2 }, y: 3 },
+        ]}
+      />
 
       <SpecialistSignOffGate mode={mode} />
 
