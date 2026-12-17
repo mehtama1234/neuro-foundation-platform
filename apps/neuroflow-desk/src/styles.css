@@ -1149,3 +1149,109 @@ body {
   padding: 5px 10px;
   font-size: 0.8rem;
 }
+
+
+/* ──────────────────────────────────────────────────────────────────────────
+ * Interactive Streaming State Strip, 265ms Latency Budget & Neurovascular SVG
+ * ────────────────────────────────────────────────────────────────────────── */
+.nf-sms-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  padding: 8px 0 14px;
+  margin: 0;
+}
+
+.nf-sms-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nf-sms-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--s2s-hair2);
+  background: var(--s2s-page);
+  color: var(--s2s-mute);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+}
+
+.nf-sms-btn.is-visited {
+  border-color: var(--s2s-ink);
+  color: var(--s2s-ink);
+  background: var(--s2s-paper);
+}
+
+.nf-sms-btn.is-active {
+  background: var(--s2s-ink);
+  border-color: var(--s2s-ink);
+  color: var(--s2s-paper);
+  font-weight: 600;
+}
+
+.nf-sms-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.nf-sms-ms {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  opacity: 0.78;
+}
+
+.nf-sms-sep {
+  color: var(--s2s-mute);
+  font-size: 0.8rem;
+}
+
+.nf-lat-wrap {
+  border-top: 1px solid var(--s2s-hair);
+  padding-top: 14px;
+}
+
+.nf-lat-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.88rem;
+  margin-bottom: 10px;
+}
+
+.nf-lat-svg,
+.nf-nvc-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.nf-lat-detail {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 16px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--s2s-page);
+  border: 1px solid var(--s2s-hair);
+  border-radius: var(--s2s-r);
+}
+
+@media (max-width: 720px) {
+  .nf-lat-detail {
+    grid-template-columns: 1fr;
+  }
+}

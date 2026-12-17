@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Badge, Card, ChipGroup, StatusTag } from '@mehtama1234/signal-desk-ui';
+import { Bullet } from '@mehtama1234/signal-desk-ui/charts';
 import { LIVE_TRACE, OPENNEURO } from '../data/telemetry';
 import { CorticalAtlas3D } from './CorticalAtlas3D';
 import { InferenceAndScalingTab } from './InferenceAndScalingTab';
 import { LiveOperatorConsole } from './LiveOperatorConsole';
+import { LivePipelineStrip } from './LivePipelineStrip';
 
 type QcBand = 'all' | 'strong' | 'clean' | 'marginal';
 
@@ -76,6 +78,23 @@ export function ControlRoom() {
           live oxygen waves across 4 brain regions, orbit the 3D brain, or upload a <code>.snirf</code> recording.
         </p>
       </header>
+
+      <LivePipelineStrip />
+
+      <Bullet
+        title="Platform Readiness Against Clinical &amp; Hardware Targets"
+        subtitle="Bars show current verified percentages; shaded bands mark thin, workable, and strong ranges; unrun hospital trial stays blank"
+        unit="%"
+        bands={[50, 85]}
+        bandNames={['Thin (<50%)', 'Workable (50–85%)', 'Strong (≥85%)']}
+        max={100}
+        rows={[
+          { label: 'ds005927 Optical Cardiac-SNR QC Pass', value: 100, target: 90, targetStatus: 'agreed' },
+          { label: 'ds004514 Real EEG+fNIRS Zero-Shot Cosine', value: 97.7, target: 85, targetStatus: 'proposal' },
+          { label: 'ds006545 Tuned Multi-Visit P75 ICC (n=2)', value: 98.1, target: 85, targetStatus: 'proposal' },
+          { label: 'Prospective Multi-Site FDA Trial', value: null, target: 85, targetStatus: 'proposal' },
+        ]}
+      />
 
       <div className="nf-grid-2">
         <Card kicker="Real Human Sensor Health · OpenNeuro ds005927" title="60-Sensor Heartbeat Signal Check">
