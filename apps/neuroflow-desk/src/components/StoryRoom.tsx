@@ -5,6 +5,7 @@ import { PROVENANCE_REGISTRY } from '../data/provenance';
 import { DS6545, MULTIMODAL_ABLATION, REAL_BENCH, TELEMETRY } from '../data/telemetry';
 import { DataScalePlate } from './DataScalePlate';
 import { PhotonPulseHero } from './PhotonPulseHero';
+import { TrialTimelinePlate } from './TrialTimelinePlate';
 
 export type RoomId = 'story' | 'mechanism' | 'control' | 'decision';
 
@@ -163,6 +164,9 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
 
         <div style={{ marginTop: 24 }}>
           <DataScalePlate />
+        </div>
+        <div style={{ marginTop: 24 }}>
+          <TrialTimelinePlate />
         </div>
       </section>
 

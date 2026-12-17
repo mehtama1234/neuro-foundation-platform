@@ -1,5 +1,5 @@
 import { Card, Table } from '@mehtama1234/signal-desk-ui';
-import { AdjacencyMatrix, ChartSyncProvider, Dumbbell, FalsifierGauge, LineChart, ScoreRadar, SlopeChart } from '@mehtama1234/signal-desk-ui/charts';
+import { AdjacencyMatrix, ChartSyncProvider, DotPlot, Dumbbell, FalsifierGauge, LineChart, ScoreRadar, SlopeChart } from '@mehtama1234/signal-desk-ui/charts';
 import { DataFlowTrace } from '@mehtama1234/signal-desk-ui/flow';
 import { ExplodedChain3D } from '@mehtama1234/signal-desk-ui/three';
 import { SCALING_FULL_F1, TUNED } from '../data/derived';
@@ -49,6 +49,27 @@ export function MechanismRoom() {
       </section>
 
       {/* 1. Interactive 3D Exploded Chain (@mehtama1234/signal-desk-ui/three) */}
+      <section className="nf-section" style={{ marginTop: 24 }}>
+        <DotPlot
+          variant="lollipop"
+          title="Real Human &amp; Multimodal Reliability Spread (Baseline vs. NeuroFlow-FM v0.2)"
+          subtitle="Stems start at zero; unrun prospective hospital cohort is drawn honestly as not recorded"
+          unit=""
+          min={0}
+          max={1.05}
+          series={[
+            { key: 'base', label: 'Raw / Unimodal Baseline' },
+            { key: 'nf', label: 'NeuroFlow-FM v0.2' },
+          ]}
+          rows={[
+            { label: 'Real Flow 2 Multi-Visit (ds006545 P75)', values: { base: 0.307, nf: 0.981 } },
+            { label: 'Real Paired EEG+fNIRS (ds004514 Cosine)', values: { base: 0.42, nf: 0.977 } },
+            { label: 'Multimodal Fusion Ablation (ICC)', values: { base: 0.228, nf: 0.995 } },
+            { label: 'Prospective Multi-Site FDA Trial', values: { base: null, nf: null } },
+          ]}
+        />
+      </section>
+
       <section className="nf-section" style={{ marginTop: 24 }}>
         <ScoreRadar
           title="Multimodal Fusion vs. Best Single Sensor across the 5 Pipeline Stages"

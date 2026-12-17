@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Badge, Card, ChipGroup, StatusTag } from '@mehtama1234/signal-desk-ui';
-import { Bullet } from '@mehtama1234/signal-desk-ui/charts';
+import { BarChart, Bullet } from '@mehtama1234/signal-desk-ui/charts';
 import { LIVE_TRACE, OPENNEURO } from '../data/telemetry';
 import { CorticalAtlas3D } from './CorticalAtlas3D';
 import { InferenceAndScalingTab } from './InferenceAndScalingTab';
@@ -93,6 +93,21 @@ export function ControlRoom() {
           { label: 'ds004514 Real EEG+fNIRS Zero-Shot Cosine', value: 97.7, target: 85, targetStatus: 'proposal' },
           { label: 'ds006545 Tuned Multi-Visit P75 ICC (n=2)', value: 98.1, target: 85, targetStatus: 'proposal' },
           { label: 'Prospective Multi-Site FDA Trial', value: null, target: 85, targetStatus: 'proposal' },
+        ]}
+      />
+
+      <BarChart
+        title="Real Human Kernel Flow 2 Empirical Scaling Law (OpenNeuro ds005927)"
+        subtitle="Masked time-frequency reconstruction loss drops monotonically with more real human data (lower is better); 100k-hr target stays unmeasured"
+        unit="loss"
+        max={1.4}
+        axisTitle="Masked reconstruction loss (lower is better)"
+        bars={[
+          { label: '25% real data (5.3 min)', value: 1.245, status: 'public' },
+          { label: '50% real data (10.1 min)', value: 0.98, status: 'public' },
+          { label: '75% real data (14.7 min)', value: 0.963, status: 'public' },
+          { label: '100% real data (20.0 min)', value: 0.925, status: 'reading' },
+          { label: '100,000-hr target scaling ceiling', value: null, status: 'proposal' },
         ]}
       />
 
