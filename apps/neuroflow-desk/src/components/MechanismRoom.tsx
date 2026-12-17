@@ -1,5 +1,5 @@
 import { Card, Table } from '@mehtama1234/signal-desk-ui';
-import { AdjacencyMatrix, ChartSyncProvider, DotPlot, Dumbbell, FalsifierGauge, LineChart, ScoreRadar, SlopeChart } from '@mehtama1234/signal-desk-ui/charts';
+import { AdjacencyMatrix, ChartSyncProvider, DotPlot, Dumbbell, FalsifierGauge, LineChart, SankeyFlow, ScoreRadar, SlopeChart } from '@mehtama1234/signal-desk-ui/charts';
 import { DataFlowTrace } from '@mehtama1234/signal-desk-ui/flow';
 import { ExplodedChain3D } from '@mehtama1234/signal-desk-ui/three';
 import { SCALING_FULL_F1, TUNED } from '../data/derived';
@@ -49,6 +49,43 @@ export function MechanismRoom() {
       </section>
 
       {/* 1. Interactive 3D Exploded Chain (@mehtama1234/signal-desk-ui/three) */}
+      <section className="nf-section" style={{ marginTop: 24 }}>
+        <SankeyFlow
+          title="From Raw Optical Moments to Clean 3D Biomarker Space"
+          subtitle="Traces real Kernel Flow 2 channels down to canonical MNI nodes, Trait embeddings, and the unrun clinical endpoint"
+          twin={{
+            title: 'Four measured stages, one open clinical gate',
+            intro: 'Tap any stage to see how NeuroFlow compresses thousands of raw optical channels into a stable personal signature.',
+            tagText: 'Real Flow 2 counts',
+            tagNote: 'OpenNeuro ds006545 & ds005927',
+          }}
+          scopes={[
+            {
+              id: 'ds6545',
+              label: 'ds006545 Raw Moments (1.84 GB)',
+              status: 'public',
+              stages: [
+                { label: 'Raw Channels', count: 5400, unit: 'channels', unitShort: 'raw ch' },
+                { label: 'Paired MNI', count: 60, unit: 'cortical nodes', unitShort: 'MNI nodes' },
+                { label: 'Trait Vector', count: 32, unit: 'dimensions', unitShort: 'dims' },
+                { label: 'FDA Endpoint', count: null, unit: 'clinical sites', atMost: 32, unitShort: 'unrun' },
+              ],
+            },
+            {
+              id: 'ds5927',
+              label: 'ds005927 Task Scans (395 MB)',
+              status: 'reading',
+              stages: [
+                { label: 'Raw Channels', count: 2330, unit: 'channels', unitShort: 'raw ch' },
+                { label: 'Paired MNI', count: 60, unit: 'cortical nodes', unitShort: 'MNI nodes' },
+                { label: 'Trait Vector', count: 32, unit: 'dimensions', unitShort: 'dims' },
+                { label: 'FDA Endpoint', count: null, unit: 'clinical sites', atMost: 32, unitShort: 'unrun' },
+              ],
+            },
+          ]}
+        />
+      </section>
+
       <section className="nf-section" style={{ marginTop: 24 }}>
         <DotPlot
           variant="lollipop"

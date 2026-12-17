@@ -4,6 +4,7 @@ import { RevealPair } from '@mehtama1234/signal-desk-ui/story';
 import { PROVENANCE_REGISTRY } from '../data/provenance';
 import { DS6545, MULTIMODAL_ABLATION, REAL_BENCH, TELEMETRY } from '../data/telemetry';
 import { DataScalePlate } from './DataScalePlate';
+import { OpticalWindowPlate } from './OpticalWindowPlate';
 import { PhotonPulseHero } from './PhotonPulseHero';
 import { TrialTimelinePlate } from './TrialTimelinePlate';
 
@@ -109,6 +110,9 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
       {/* Full-Width 12-Column Cinema Playable Photon Physics Instrument */}
       <section className="nf-section" style={{ marginTop: 40 }} aria-label="Playable photon physics">
         <PhotonPulseHero />
+        <div style={{ marginTop: 24 }}>
+          <OpticalWindowPlate />
+        </div>
       </section>
 
       {/* THE WHY — Plain-English Human & Scientific Stakes */}
