@@ -2,7 +2,7 @@ import { Button, ButtonRow, Card, StatStrip, StatusTag } from '@mehtama1234/sign
 import { EvidenceKindMatrix } from '@mehtama1234/signal-desk-ui/charts';
 import { RevealPair } from '@mehtama1234/signal-desk-ui/story';
 import { PROVENANCE_REGISTRY } from '../data/provenance';
-import { DS6545, REAL_BENCH, TELEMETRY } from '../data/telemetry';
+import { DS6545, MULTIMODAL_ABLATION, REAL_BENCH, TELEMETRY } from '../data/telemetry';
 import { PhotonPulseHero } from './PhotonPulseHero';
 
 export type RoomId = 'story' | 'mechanism' | 'control' | 'decision';
@@ -25,6 +25,12 @@ function UnknownMark({ sr }: { sr: string }) {
 export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps) {
   const ev = TELEMETRY.evaluation;
   const provById = (id: string) => PROVENANCE_REGISTRY.entries.find((e) => e.id === id);
+  // ds006545 numbers come from dashboard/ds006545_reliability.json (n = 2 people); the tuned
+  // score comes from the provenance registry, which carries its "tuned on the same people" caveat.
+  const n6545 = DS6545.n_subjects;
+  const tunedP75 = provById('real_flow2_icc')?.value ?? '—';
+  const eegOnlyAuc = MULTIMODAL_ABLATION.variants.find((v) => v.mode === 'eeg_only')?.mci_roc_auc;
+  const basisFor = (id: string) => provById(id)?.evidence_basis;
   const labelFor = (id: string, fallback: string) => {
     const e = provById(id);
     if (!e) return fallback;
@@ -44,7 +50,8 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
             Doctors measure your heart with an ECG and your blood with a lab test, yet depression and memory
             disorders are still treated by 8-week trial and error on paper checklists. We built an open AI platform
             for lightweight headsets that combine <strong>harmless pulses of light</strong> with{' '}
-            <strong>brain-wave sensors</strong> — verified on <strong>2.23 GB of real human scans</strong> (Kernel Flow 2).
+            <strong>brain-wave sensors</strong>, tested on public OpenNeuro recordings (<code>ds005927</code>,{' '}
+            <code>ds006545</code>). Repeat-visit stability so far rests on <strong>{n6545} people</strong>.
           </p>
         </header>
 
@@ -55,12 +62,17 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
           <h2 className="s2s-sheet-title">Does the AI give stable, useful brain readings?</h2>
 
           <button type="button" className="s2s-spec-row s2s-spec-btn" data-src-open="trait_icc" onClick={() => onOpenProvenance('trait_icc')}>
-            <span>{labelFor('trait_icc', 'Repeat-visit stability (model score, 0–1)')}</span>
+            <span>
+              {labelFor('trait_icc', 'Repeat-visit stability (model score, 0–1)')}
+              {basisFor('trait_icc') && <small> · {basisFor('trait_icc')}</small>}
+            </span>
             <span className="s2s-spec-val">{ev.trait_subspace.icc_2_1.toFixed(3)} ↗</span>
           </button>
           <button type="button" className="s2s-spec-row s2s-spec-btn" data-src-open="real_flow2_icc" onClick={() => onOpenProvenance('real_flow2_icc')}>
-            <span>{labelFor('real_flow2_icc', 'Real human repeat-visit stability (Flow 2)')}</span>
-            <span className="s2s-spec-val s2s-rust-focal">0.981 ↗</span>
+            <span>
+              {labelFor('real_flow2_icc', 'Repeat-visit stability after tuning on the same people')}
+            </span>
+            <span className="s2s-spec-val s2s-rust-focal">{tunedP75} ↗</span>
           </button>
           <button type="button" className="s2s-spec-row s2s-spec-btn" data-src-open="real_task_f1" onClick={() => onOpenProvenance('real_task_f1')}>
             <span>{labelFor('real_task_f1', 'Decoding 3 real tasks (chance = 0.333)')}</span>
@@ -160,28 +172,31 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
         </div>
 
         <RevealPair
-          title="Repeat-visit reliability across days · Real human Kernel Flow 2 data (1.84 GB)"
+          title={`Repeat-visit reliability across days · ds006545 (n = ${n6545} people, ${DS6545.total_data_gb} GB)`}
           before={
             <div>
-              <strong>Before (Raw Light Readings &amp; Basic AI):</strong> If you scan the same person on Monday and
-              Tuesday, heartbeat and momentary thoughts drown out their stable brain signature — raw real-world
-              stability is only <code>0.307</code> (and basic AI drops to <code>0.030</code>).
+              <strong>Before (raw light readings):</strong> If you scan the same person on two visits, heartbeat and
+              momentary thoughts drown out their stable brain signature — raw stability is only{' '}
+              <code>{DS6545.p75_raw_icc_2_1}</code> in the upper quarter of channels (median{' '}
+              <code>{DS6545.median_raw_icc_2_1}</code>).
             </div>
           }
           after={
             <div>
-              <strong>After (NeuroFlow-FM Separating Stable Traits from Passing Mood):</strong> Our AI splits every
-              scan into a stable personal baseline and a moment-to-moment state — lifting real human repeat-visit
-              stability to <code>0.981</code> (and model consistency to <code>0.997</code>).
+              <strong>After (NeuroFlow-FM separating stable traits from passing mood):</strong> Without tuning, the
+              model reaches <code>{DS6545.p75_fm_icc_2_1}</code> in the upper quarter (median{' '}
+              <code>{DS6545.median_fm_icc_2_1}</code>). Tuned on the same {n6545} people and scored on their held-out
+              windows it reaches <code>{tunedP75}</code> — not a population result. On the synthetic cohort the
+              model scores <code>{ev.trait_subspace.icc_2_1.toFixed(3)}</code>.
             </div>
           }
           beforeTag="public"
           afterTag="reading"
-          beforeTagText="Raw / Basic AI"
+          beforeTagText="Raw signal"
           afterTagText="NeuroFlow AI"
           what={['noisy raw signal', 'stable brain score']}
-          left={['Basic AI: 0.030 stability', 'Raw scan: 0.307 stability']}
-          arrived={['Model trait stability: 0.997', 'Real human Flow 2: 0.981']}
+          left={[`Raw scan, upper quarter: ${DS6545.p75_raw_icc_2_1}`, `Raw scan, median: ${DS6545.median_raw_icc_2_1}`]}
+          arrived={[`Untuned model, upper quarter: ${DS6545.p75_fm_icc_2_1}`, `Tuned on the same ${n6545} people: ${tunedP75}`]}
           reason="Training on balanced pairs of repeat visits teaches the AI to keep a person's lasting brain health separate from momentary noise."
           pairName="repeat-visit stability comparison"
           initial={0}
@@ -191,12 +206,12 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
       {/* Verified Proof Strip */}
       <section className="nf-section">
         <StatStrip
-          label="Verified Platform Scorecard"
+          label="Platform Scorecard"
           items={[
-            { value: '2.23 GB', label: 'Real Human Kernel Flow 2 Data', tag: <StatusTag kind="public">ds005927 + ds006545</StatusTag> },
-            { value: '0.981', label: 'Real ds006545 Held-Out P75 ICC', tag: <StatusTag kind="public">1.84 GB moments</StatusTag> },
-            { value: '1.000', label: 'Multimodal Unseen MCI AUC', tag: <StatusTag kind="reading">vs 0.925 EEG-only</StatusTag> },
-            { value: '16 / 16', label: 'Automated Physics & Live API Tests', tag: <StatusTag kind="reading">Pytest + WebSocket</StatusTag> },
+            { value: `${DS6545.total_data_gb} GB`, label: 'ds006545 repeat-visit recordings', tag: <StatusTag kind="public">{`n = ${n6545} people`}</StatusTag> },
+            { value: tunedP75, label: `ds006545 P75 ICC, tuned on the same ${n6545} people`, tag: <StatusTag kind="public">held-out windows</StatusTag> },
+            { value: ev.combined.mci_roc_auc.toFixed(3), label: 'MCI AUC · synthetic cohort', tag: <StatusTag kind="reading">{`vs ${eegOnlyAuc ?? '—'} EEG-only (synthetic)`}</StatusTag> },
+            { value: '—', label: 'Automated tests · count not recorded in the data', tag: <StatusTag kind="reading">not wired</StatusTag> },
           ]}
         />
       </section>

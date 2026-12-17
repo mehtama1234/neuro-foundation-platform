@@ -22,12 +22,42 @@ def _load(name: str) -> dict[str, Any]:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
+def _trial_numbers(measured_icc: float) -> dict[str, Any]:
+    """Savings from src/neuroflow/clinical/trial_simulator.py at its defaults and at the measured median."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "src"))
+    from neuroflow.clinical.trial_simulator import simulate_cns_trial_enrichment as sim
+
+    d = sim()
+    m = sim(biomarker_icc=measured_icc)
+    lo, hi = 0.05, 1.0
+    holds_lo = sim(biomarker_icc=lo).net_savings_musd > 0
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        if (sim(biomarker_icc=mid).net_savings_musd > 0) == holds_lo:
+            lo = mid
+        else:
+            hi = mid
+    return {
+        "net": d.net_savings_musd,
+        "pct": d.sample_size_reduction_pct,
+        "n_u": d.unstratified_n_total,
+        "n_e": d.enriched_n_total,
+        "cost_u": d.unstratified_cost_musd,
+        "cost_e": d.enriched_cost_musd,
+        "net_measured": m.net_savings_musd,
+        "flip": (lo + hi) / 2,
+    }
+
+
 def build_registry() -> dict[str, Any]:
     tel = _load("telemetry.json")
     real_b = _load("real_flow2_benchmark.json")
     ds6545 = _load("ds006545_reliability.json")
     abl = _load("multimodal_ablation.json")
     ds4514 = _load("ds004514_multimodal.json")
+    ft6545 = _load("ds006545_finetuned.json")
 
     ev = tel.get("evaluation", {})
     trait_icc = round(float(ev.get("trait_subspace", {}).get("icc_2_1", 0.997)), 3)
@@ -38,13 +68,18 @@ def build_registry() -> dict[str, Any]:
     real_f1 = round(float(real_b.get("macro_f1", 0.566)), 3)
     real_acc = round(float(real_b.get("accuracy_pct", 50.0)), 1)
 
-    ft = ds6545.get("finetuned", {})
-    raw6545 = ds6545.get("raw", {})
-    zs6545 = ds6545.get("zeroshot", {})
-    real_p75_icc = round(float(ft.get("p75_icc", 0.981)), 3)
-    real_med_icc = round(float(ft.get("median_icc", 0.974)), 3)
-    raw_p75_icc = round(float(raw6545.get("p75_icc", 0.307)), 3)
-    zs_p75_icc = round(float(zs6545.get("p75_icc", 0.656)), 3)
+    # ds006545: n = 2 people. The tuned scores come from tuning and scoring on the same two
+    # people (held-out final 25% of windows), so they are not a population measurement.
+    n6545 = int(ds6545.get("n_subjects", 2))
+    real_p75_icc = round(float(ft6545.get("finetuned_p75_icc", 0.981)), 3)
+    real_med_icc = round(float(ft6545.get("finetuned_median_icc", 0.974)), 3)
+    raw_p75_icc = round(float(ds6545.get("p75_raw_icc_2_1", 0.307)), 3)
+    zs_p75_icc = round(float(ds6545.get("p75_fm_icc_2_1", 0.656)), 3)
+    zs_med_icc = round(float(ds6545.get("median_fm_icc_2_1", 0.268)), 3)
+    zs_p75_tuning_run = round(float(ft6545.get("zero_shot_p75_icc", 0.824)), 3)
+
+    # Trial savings come from the repo's own trial model, at its defaults and at the measured median.
+    trial = _trial_numbers(zs_med_icc)
 
     raw_variants = abl.get("variants", {})
     if isinstance(raw_variants, list):
@@ -72,15 +107,18 @@ def build_registry() -> dict[str, Any]:
         },
         {
             "id": "real_flow2_icc",
-            "plain_label": "Real human repeat-visit stability (Flow 2)",
-            "technical_code": "Held-out Tail P75 ICC(2,1) · OpenNeuro ds006545",
+            "plain_label": f"Repeat-visit stability after tuning on the same {n6545} people (Flow 2)",
+            "technical_code": "Held-out Tail P75 ICC(2,1) · OpenNeuro ds006545 · tuned",
             "value": f"{real_p75_icc:.3f}",
-            "baseline": f"{raw_p75_icc:.3f} raw · {zs_p75_icc:.3f} zero-shot",
-            "evidence_basis": "Measured on real humans",
-            "dataset": "OpenNeuro ds006545 (1.84 GB, 5,400–8,340 raw TD-fNIRS moments channels)",
+            "baseline": (
+                f"{raw_p75_icc:.3f} raw · {zs_p75_icc:.3f} untuned P75 (median {zs_med_icc:.3f}); "
+                f"the tuning run reports {zs_p75_tuning_run:.3f} untuned P75 · owner to confirm"
+            ),
+            "evidence_basis": f"Tuned on the same {n6545} people",
+            "dataset": f"OpenNeuro ds006545 (n = {n6545} people × 2 visits, 1.84 GB)",
             "source_script": "scripts/train_ds006545_longitudinal.py",
-            "formula": "Strictly held-out chronological final 25% tail across repeat visits; median ICC = " + f"{real_med_icc:.3f}",
-            "what_this_does_not_show": "Small healthy-volunteer cohort; multi-month longitudinal drift across clinical sites is unmeasured.",
+            "formula": "Tuned on the first 75% of each recording, scored on the held-out final 25% of the same people; median ICC = " + f"{real_med_icc:.3f}",
+            "what_this_does_not_show": f"Not a population result: tuned and scored on the same {n6545} people. Stability on new people is not yet measured.",
         },
         {
             "id": "real_task_f1",
@@ -122,13 +160,20 @@ def build_registry() -> dict[str, Any]:
             "id": "trial_savings",
             "plain_label": "Modeled Phase II/III brain-drug trial savings",
             "technical_code": "Two-Sample Power Model · d_eff = d_true · √ICC · enrich(AUC)",
-            "value": "$18.0M (-71.8% N)",
-            "baseline": "390 patients ($25.4M) → 110 patients ($7.4M)",
+            "value": f"${trial['net']:.1f}M (-{trial['pct']:.1f}% N)",
+            "baseline": (
+                f"{trial['n_u']} patients (${trial['cost_u']:.2f}M) → {trial['n_e']} patients (${trial['cost_e']:.2f}M), "
+                "at an assumed 0.85 stability"
+            ),
             "evidence_basis": "Planning estimate",
             "dataset": "CNS Phase II/III power model ($65k/patient, $1.2k/wearable scan, 80% power)",
             "source_script": "src/neuroflow/clinical/trial_simulator.py",
-            "formula": "N_arm = 2 · ((z_α/2 + z_β) / d_eff)²; break-even near AUC 0.62",
-            "what_this_does_not_show": "Modeled economic projection; actual FDA endpoint qualification and site recruitment overhead are not yet tested.",
+            "formula": "N_arm = 2 · ((z_α/2 + z_β) / d_eff)²",
+            "what_this_does_not_show": (
+                f"Assumes 0.85 stability, which has no source. At the measured median {zs_med_icc:.3f} the model gives "
+                f"${trial['net_measured']:.2f}M and the saving disappears below {trial['flip']:.3f}. "
+                "FDA endpoint qualification and site recruitment overhead are not yet tested."
+            ),
         },
         {
             "id": "ds004514_real_mm",

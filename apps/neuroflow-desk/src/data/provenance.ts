@@ -22,7 +22,7 @@ export interface SpecialistGate {
 
 export const PROVENANCE_REGISTRY = {
   "schema_version": "1.0.0",
-  "generated_utc": "2026-12-09T22:22:20Z",
+  "generated_utc": "2026-12-13T00:34:05Z",
   "state_icc": 0.036,
   "entries": [
     {
@@ -39,15 +39,15 @@ export const PROVENANCE_REGISTRY = {
     },
     {
       "id": "real_flow2_icc",
-      "plain_label": "Real human repeat-visit stability (Flow 2)",
-      "technical_code": "Held-out Tail P75 ICC(2,1) \u00b7 OpenNeuro ds006545",
+      "plain_label": "Repeat-visit stability after tuning on the same 2 people (Flow 2)",
+      "technical_code": "Held-out Tail P75 ICC(2,1) \u00b7 OpenNeuro ds006545 \u00b7 tuned",
       "value": "0.981",
-      "baseline": "0.307 raw \u00b7 0.656 zero-shot",
-      "evidence_basis": "Measured on real humans",
-      "dataset": "OpenNeuro ds006545 (1.84 GB, 5,400\u20138,340 raw TD-fNIRS moments channels)",
+      "baseline": "0.307 raw \u00b7 0.656 untuned P75 (median 0.268); the tuning run reports 0.824 untuned P75 \u00b7 owner to confirm",
+      "evidence_basis": "Tuned on the same 2 people",
+      "dataset": "OpenNeuro ds006545 (n = 2 people \u00d7 2 visits, 1.84 GB)",
       "source_script": "scripts/train_ds006545_longitudinal.py",
-      "formula": "Strictly held-out chronological final 25% tail across repeat visits; median ICC = 0.974",
-      "what_this_does_not_show": "Small healthy-volunteer cohort; multi-month longitudinal drift across clinical sites is unmeasured."
+      "formula": "Tuned on the first 75% of each recording, scored on the held-out final 25% of the same people; median ICC = 0.974",
+      "what_this_does_not_show": "Not a population result: tuned and scored on the same 2 people. Stability on new people is not yet measured."
     },
     {
       "id": "real_task_f1",
@@ -89,13 +89,13 @@ export const PROVENANCE_REGISTRY = {
       "id": "trial_savings",
       "plain_label": "Modeled Phase II/III brain-drug trial savings",
       "technical_code": "Two-Sample Power Model \u00b7 d_eff = d_true \u00b7 \u221aICC \u00b7 enrich(AUC)",
-      "value": "$18.0M (-71.8% N)",
-      "baseline": "390 patients ($25.4M) \u2192 110 patients ($7.4M)",
+      "value": "$17.7M (-71.1% N)",
+      "baseline": "388 patients ($25.22M) \u2192 112 patients ($7.52M), at an assumed 0.85 stability",
       "evidence_basis": "Planning estimate",
       "dataset": "CNS Phase II/III power model ($65k/patient, $1.2k/wearable scan, 80% power)",
       "source_script": "src/neuroflow/clinical/trial_simulator.py",
-      "formula": "N_arm = 2 \u00b7 ((z_\u03b1/2 + z_\u03b2) / d_eff)\u00b2; break-even near AUC 0.62",
-      "what_this_does_not_show": "Modeled economic projection; actual FDA endpoint qualification and site recruitment overhead are not yet tested."
+      "formula": "N_arm = 2 \u00b7 ((z_\u03b1/2 + z_\u03b2) / d_eff)\u00b2",
+      "what_this_does_not_show": "Assumes 0.85 stability, which has no source. At the measured median 0.268 the model gives $1.45M and the saving disappears below 0.253. FDA endpoint qualification and site recruitment overhead are not yet tested."
     },
     {
       "id": "ds004514_real_mm",

@@ -1,5 +1,6 @@
 import { Button, ButtonRow, Card, Table } from '@mehtama1234/signal-desk-ui';
 import { Funnel, Waterfall } from '@mehtama1234/signal-desk-ui/charts';
+import { TRIAL_SAVINGS_MODELLED } from '../data/derived';
 import { ArchitectureDocsView } from './ArchitectureDocsView';
 import { ClinicalTrialTab } from './ClinicalTrialTab';
 import { SpecialistSignOffGate } from './SpecialistSignOffGate';
@@ -54,12 +55,13 @@ export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
       <header className="s2s-hero-header">
         <div className="s2s-sheet-eyebrow">Room 4 · Real-World Impact &amp; Executive Artifacts</div>
         <h1 className="s2s-hero-h1">
-          Why better brain scans cut <em>drug trial costs by $18M+</em>
+          Why steadier brain scans could cut <em>trial costs: {TRIAL_SAVINGS_MODELLED} modelled</em>
         </h1>
         <p className="s2s-hero-lede">
           Nine out of ten brain-drug trials fail partly because questionnaires are noisy. When a headset gives
           repeatable brain measurements and spots likely responders early, pharma teams need far fewer patients
-          to prove whether a new depression or memory therapy actually works.
+          to prove whether a new depression or memory therapy actually works. The {TRIAL_SAVINGS_MODELLED} assumes a
+          0.85 repeat-visit stability that has no source; at today&apos;s measured median the saving is far smaller.
         </p>
         <div className="nf-cta-strip">
           <ButtonRow>
@@ -70,7 +72,7 @@ export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
               Open Print Whitepaper Booklet →
             </Button>
             <Button variant="secondary" size="lg" onClick={() => onOpenProvenance('trial_savings')}>
-              How We Checked the $18M Math
+              How We Checked the {TRIAL_SAVINGS_MODELLED} Math
             </Button>
           </ButtonRow>
         </div>

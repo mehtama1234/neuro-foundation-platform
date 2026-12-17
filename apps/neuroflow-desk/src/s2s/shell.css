@@ -1,0 +1,21 @@
+/* Shell pieces around the ported S2S screens: skip link, More menu extras, rooms bar. */
+.s2v-contents { display: contents; }
+.s2v-skip {
+  position: absolute; left: -999px; top: 8px; z-index: 100;
+  background: #fbf8f2; color: #211a16; padding: 8px 12px; font: 500 16px 'Inter Tight', system-ui, sans-serif;
+}
+.s2v-skip:focus, .s2v-skip:focus-visible { left: 8px; outline: 2px solid #211a16; outline-offset: 2px; box-shadow: 0 0 0 4px #fbf8f2; }
+#main:focus, #main [tabindex='-1']:focus { outline: none; box-shadow: none; }
+.s2v .sub-sep { padding: 8px 16px 2px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #54493f; }
+.s2v .sub-btn { display: flex; width: 100%; min-height: 44px; align-items: center; padding: 0 16px; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.s2v.rooms-bar { margin-bottom: 32px; }
+.s2v.rooms-bar .wrap { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; padding: 0 0 12px; max-width: none; border-bottom: 1px solid var(--x-line, #dccfba); }
+.s2v.rooms-bar .rooms-title { font-size: clamp(26px, 3vw, 36px); }
+.s2v .api-health { font-size: 13px; }
+@media (max-width: 860px) {
+  .s2v .sub-sep { padding: 8px 0 2px; }
+  .s2v .sub-btn { padding: 0; }
+}
+/* Original room drawings: scale to the column instead of pushing the page sideways on phones. */
+.rooms-wrap svg[viewBox] { max-width: 100%; height: auto; }
+.rooms-main { overflow-x: clip; }

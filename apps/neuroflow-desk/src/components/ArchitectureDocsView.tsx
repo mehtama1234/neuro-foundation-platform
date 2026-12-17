@@ -1,4 +1,5 @@
 import { Badge, Card, StatusTag, StepChain, Table } from '@mehtama1234/signal-desk-ui';
+import { SCALING_FULL_F1, TUNED } from '../data/derived';
 
 interface ModuleRow {
   layer: string;
@@ -154,11 +155,11 @@ export function ArchitectureDocsView() {
               <strong>VERIFIED</strong>
             </div>
             <div className="nf-meta-row">
-              <span>Rung 2 · Real ds005927 Scaling &amp; Task Decoding (0.566 F1)</span>
+              <span>Rung 2 · Real ds005927 Scaling &amp; Task Decoding ({SCALING_FULL_F1 ?? '—'} F1)</span>
               <strong>VERIFIED</strong>
             </div>
             <div className="nf-meta-row">
-              <span>Rung 3 · Real ds006545 Longitudinal Fine-Tuning (0.981 P75)</span>
+              <span>Rung 3 · ds006545 longitudinal fine-tuning ({TUNED.p75} P75, {TUNED.caveat})</span>
               <strong style={{ color: 'var(--s2s-rust)' }}>VERIFIED</strong>
             </div>
             <div className="nf-meta-row">
@@ -188,7 +189,7 @@ export function ArchitectureDocsView() {
             </div>
             <div className="nf-meta-row">
               <span>Gen 2 · Kernel Flow 2 (ds005927 / ds006545)</span>
-              <span>3,240–8,340 ch · 0.981 longitudinal ICC</span>
+              <span>3,240–8,340 ch · {TUNED.p75} longitudinal ICC, {TUNED.caveat}</span>
             </div>
             <div className="nf-meta-row">
               <span>Gen 3 · Kernel Flow 2e + NeuroFlow-FM v0.2</span>
