@@ -47,8 +47,8 @@ export function DataScalePlate() {
           >
             <defs>
               <pattern id="nf-waffle-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <rect width="6" height="6" fill="var(--s2s-paper)" />
-                <line x1="0" y1="0" x2="0" y2="6" stroke="var(--s2s-hair2)" strokeWidth="1.4" />
+                <rect width="6" height="6" fill="#ece3d3" />
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#b3a492" strokeWidth="1.6" />
               </pattern>
             </defs>
             {Array.from({ length: 100 }).map((_, i) => {
@@ -65,7 +65,7 @@ export function DataScalePlate() {
                 : isFocal
                   ? 'var(--s2s-rust)'
                   : 'url(#nf-waffle-hatch)';
-              const stroke = isPublic || isFocal ? 'var(--s2s-ink)' : 'var(--s2s-hair2)';
+              const stroke = isPublic || isFocal ? 'var(--s2s-ink)' : '#9b8d7d';
               return (
                 <rect
                   key={i}
