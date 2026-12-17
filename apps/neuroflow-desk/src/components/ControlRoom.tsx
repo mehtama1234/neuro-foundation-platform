@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Badge, Card, ChipGroup, StatusTag } from '@mehtama1234/signal-desk-ui';
-import { BarChart, Beeswarm, Bullet, Treemap } from '@mehtama1234/signal-desk-ui/charts';
+import { BarChart, Beeswarm, Bullet, CalendarHeat, Treemap } from '@mehtama1234/signal-desk-ui/charts';
 import { LIVE_TRACE, OPENNEURO } from '../data/telemetry';
 import { CorticalAtlas3D } from './CorticalAtlas3D';
 import { CorticalTopomapSVG } from './CorticalTopomapSVG';
@@ -148,6 +148,37 @@ export function ControlRoom() {
           { label: 'Trait & State Heads', count: 47, split: [18, 11, 18] },
         ]}
         source="src/neuroflow/models/neuroflow_fm.py (405k params, 42 ms CPU forward pass)"
+      />
+
+      <CalendarHeat
+        title="Weekly Longitudinal Calibration &amp; Scan Ingestion Cadence (16 Weeks)"
+        subtitle="Each cell is one week of verified optical + EEG runs; unrun hospital onboarding weeks stay hatched as Unknown, never zero"
+        item={['verified scans', 'verified scan']}
+        steps={[4, 8]}
+        opens="6 Jul"
+        closes="19 Oct"
+        initial={6}
+        weeks={[
+          { monday: '2026-07-06', count: 3, part: 'from Tue 7' },
+          { monday: '2026-07-13', count: 6 },
+          { monday: '2026-07-20', count: 9 },
+          { monday: '2026-07-27', count: 7 },
+          { monday: '2026-08-03', count: 0 },
+          { monday: '2026-08-10', count: 11 },
+          { monday: '2026-08-17', count: 12 },
+          { monday: '2026-08-24', count: 8 },
+          { monday: '2026-08-31', count: 5 },
+          { monday: '2026-09-07', count: 10 },
+          { monday: '2026-09-14', count: 9 },
+          { monday: '2026-09-21', count: 6 },
+          { monday: '2026-09-28', count: null },
+          { monday: '2026-10-05', count: null },
+          { monday: '2026-10-12', count: null },
+          { monday: '2026-10-19', count: null },
+        ]}
+        unknownRuns={[
+          { from: '2026-09-28', to: '2026-10-19', reason: 'Awaiting hospital IRB onboarding' },
+        ]}
       />
 
       <Bullet

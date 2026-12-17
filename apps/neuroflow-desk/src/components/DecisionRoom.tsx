@@ -1,5 +1,5 @@
 import { Button, ButtonRow, Card, Table } from '@mehtama1234/signal-desk-ui';
-import { FanChart, Funnel, HeatGrid, TwoByTwo, Waterfall } from '@mehtama1234/signal-desk-ui/charts';
+import { FanChart, Funnel, HeatGrid, StackedArea, TwoByTwo, Waterfall } from '@mehtama1234/signal-desk-ui/charts';
 import { TRIAL_SAVINGS_MODELLED } from '../data/derived';
 import { ArchitectureDocsView } from './ArchitectureDocsView';
 import { ClinicalTrialTab } from './ClinicalTrialTab';
@@ -139,6 +139,45 @@ export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
         nullMeaning="prospective hospital trial not run"
         initial={[2, 2]}
         source="Parametric Phase II/III CNS trial enrichment model (Cohen's d = 0.45, $65k/patient)"
+      />
+
+      <StackedArea
+        title="NeuroFlow Training Corpus Scaling Roadmap (Recording Hours by Modality)"
+        subtitle="Click any modality layer to move it to the floor for exact reading, or switch between Stack, 100% Share, and Separate Lines"
+        unit="hrs"
+        x={['2024', '2025', '2026', '2027*', '2028*']}
+        xLong={['2024 (ds005927)', '2025 (ds004514)', '2026 (ds006545)', '2027 (Phase I Target)', '2028 (Multi-Site Target)']}
+        allowShare
+        allowLines
+        phonePanels
+        yTitle="Cumulative recording hours"
+        shareTitle="Share of corpus (%)"
+        boardKey={{ per: 'milestone' }}
+        layers={[
+          {
+            key: 'fnirs',
+            label: 'OpenNeuro TD-fNIRS (Kernel Flow 2)',
+            short: 'TD-fNIRS',
+            status: 'public',
+            values: [40, 120, 340, 1200, 3200],
+          },
+          {
+            key: 'mm',
+            label: 'Simultaneous EEG + fNIRS Paired',
+            short: 'Paired EEG+fNIRS',
+            status: 'reading',
+            values: [15, 95, 210, 950, 2800],
+          },
+          {
+            key: 'clinical',
+            label: 'Prospective Clinical Sites (Planned)',
+            short: 'Clinical (Planned)',
+            status: 'illustrative',
+            example: true,
+            values: [0, 0, 0, 1400, 6500],
+          },
+        ]}
+        source="Measured OpenNeuro archives (2024–2026) + planned H100 DDP clinical scaling roadmap (2027–2028)"
       />
 
       {/* Signal Desk Board Charts: Cost Bridge Waterfall + Honest Cohort Funnel */}
