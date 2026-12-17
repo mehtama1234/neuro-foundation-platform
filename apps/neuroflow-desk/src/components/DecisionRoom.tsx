@@ -1,4 +1,5 @@
 import { Button, ButtonRow, Card, Table } from '@mehtama1234/signal-desk-ui';
+import { Funnel, Waterfall } from '@mehtama1234/signal-desk-ui/charts';
 import { ArchitectureDocsView } from './ArchitectureDocsView';
 import { ClinicalTrialTab } from './ClinicalTrialTab';
 import { SpecialistSignOffGate } from './SpecialistSignOffGate';
@@ -90,6 +91,80 @@ export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
       </figure>
 
       <ClinicalTrialTab />
+
+      {/* Signal Desk Board Charts: Cost Bridge Waterfall + Honest Cohort Funnel */}
+      <div className="nf-grid-2">
+        <Waterfall
+          build="from-whole"
+          title="Phase II/III CNS Trial Cost Bridge ($25.4M → $7.4M)"
+          subtitle="How reliability lift and responder screening remove $18.0M in net trial cost after wearable scan fees"
+          unit="$M"
+          textToggle
+          total={{ label: 'Standard Questionnaire Trial (390 pts)', short: 'Baseline', value: 25.4, status: 'public' }}
+          steps={[
+            {
+              label: 'Repeat-Visit Reliability Lift (ICC 0.40 → 0.88)',
+              short: 'ICC lift',
+              change: -11.8,
+              status: 'reading',
+              note: 'Higher test-retest stability shrinks measurement variance and cuts required sample size.',
+            },
+            {
+              label: 'Responder Stratification (AUC 0.86)',
+              short: 'AUC screen',
+              change: -7.6,
+              status: 'reading',
+              note: 'Enriching likely responders amplifies effective treatment Cohen’s d.',
+            },
+            {
+              label: 'Wearable Optical + EEG Screening Cost ($1.2k/scan)',
+              short: 'Scan fees',
+              change: 1.4,
+              status: 'illustrative',
+              note: 'Includes screening non-enrolled candidates before randomization.',
+            },
+          ]}
+          result={{ label: 'NeuroFlow-Enriched Trial (110 pts)', value: 7.4, status: 'reading' }}
+        />
+
+        <Funnel
+          rowsLayout
+          title="Honest Phase II/III Cohort Enrichment Funnel"
+          subtitle="Single-scale bars (never trapezoids); unmeasured prospective FDA cohort stays drawn as a dashed ceiling"
+          stages={[
+            {
+              label: 'Standard Unstratified Trial',
+              count: 390,
+              unit: 'patients',
+              status: 'public',
+              note: 'Required enrollment at subjective questionnaire reliability (ICC 0.40, 80% power).',
+            },
+            {
+              label: 'Pass Cardiac-SNR QC & Baseline Scan',
+              count: 210,
+              unit: 'patients',
+              status: 'reading',
+              gapNote: 'High-noise sessions filtered out before randomization',
+            },
+            {
+              label: 'NeuroFlow-Enriched Responder Cohort',
+              count: 110,
+              unit: 'patients',
+              status: 'reading',
+              gapNote: '71.8% smaller enrollment at identical 80% statistical power',
+            },
+            {
+              label: 'Prospective Multi-Site FDA Validation',
+              count: null,
+              unit: 'patients',
+              atMost: 110,
+              atMostWords: 'not yet run',
+              gapNotMeasured: true,
+              note: 'Requires 4-discipline specialist sign-off below before clinical deployment.',
+            },
+          ]}
+        />
+      </div>
 
       <SpecialistSignOffGate mode={mode} />
 

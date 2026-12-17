@@ -1,4 +1,5 @@
 import { Button, ButtonRow, Card, StatStrip, StatusTag } from '@mehtama1234/signal-desk-ui';
+import { EvidenceKindMatrix } from '@mehtama1234/signal-desk-ui/charts';
 import { RevealPair } from '@mehtama1234/signal-desk-ui/story';
 import { PROVENANCE_REGISTRY } from '../data/provenance';
 import { DS6545, REAL_BENCH, TELEMETRY } from '../data/telemetry';
@@ -256,6 +257,81 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
             direct access to the 10-Slide Edition 52 Deck and Print-Calibrated Whitepaper Booklet.
           </Card>
         </div>
+      </section>
+      {/* Signal Desk Board Component: EvidenceKindMatrix (Areas × Evidence Kinds, unranked) */}
+      <section className="nf-section">
+        <div className="s2s-sec-head">
+          <span className="s2s-sec-num">03</span>
+          <div>
+            <div className="s2s-sheet-eyebrow">Signal Desk Board · Evidence Kind Matrix (Unranked)</div>
+            <h2 className="s2s-sec-title">Every claim sorted by how we know it — public data, model reading, or estimate</h2>
+          </div>
+        </div>
+        <EvidenceKindMatrix
+          label="NeuroFlow evidence matrix by research area and evidence kind"
+          areas={[
+            { id: 'physics', name: 'Measurement Physics' },
+            { id: 'real_human', name: 'Real Human Flow 2' },
+            { id: 'multimodal', name: 'Multimodal AI' },
+            { id: 'clinical', name: 'Clinical Trial ROI' },
+          ]}
+          findings={[
+            {
+              n: 1,
+              area: 'physics',
+              kind: 'public',
+              title: 'Photon arrival depth gating (Ban et al. 2022)',
+              figure: '276.3 vs 959.7 ps',
+              note: '10 mm scalp vs 30 mm cortical mean arrival',
+              href: '#top',
+            },
+            {
+              n: 2,
+              area: 'real_human',
+              kind: 'public',
+              title: 'OpenNeuro ds005927 & ds006545 recordings',
+              figure: '2.23 GB',
+              note: 'Real human Kernel Flow 2 datasets + ds004514 paired EEG+fNIRS',
+              href: '#top',
+            },
+            {
+              n: 3,
+              area: 'real_human',
+              kind: 'reading',
+              title: 'Longitudinal multi-visit reliability lift',
+              figure: '0.981 P75 ICC',
+              note: 'Strictly held-out 25% chronological tail (up from 0.307 raw)',
+              href: '#top',
+            },
+            {
+              n: 4,
+              area: 'multimodal',
+              kind: 'reading',
+              title: '3-way EEG + TD-fNIRS ablation',
+              figure: '0.995 vs 0.228',
+              note: 'Both sensors together beat either modality alone on every metric',
+              href: '#top',
+            },
+            {
+              n: 5,
+              area: 'multimodal',
+              kind: 'company',
+              title: 'Kernel 100,000-hour target dataset scale',
+              figure: '50× public corpus',
+              note: 'Compared against 1,955 hrs across 67 public academic datasets',
+              href: '#top',
+            },
+            {
+              n: 6,
+              area: 'clinical',
+              kind: 'illustrative',
+              title: 'Phase II/III CNS trial enrichment model',
+              figure: '$18.0M (-71.8% N)',
+              note: 'Modeled power savings (390 → 110 patients); prospective FDA trial unrun',
+              href: '#top',
+            },
+          ]}
+        />
       </section>
     </div>
   );

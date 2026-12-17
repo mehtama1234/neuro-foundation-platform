@@ -1,5 +1,5 @@
 import { Card, Table } from '@mehtama1234/signal-desk-ui';
-import { AdjacencyMatrix, ChartSyncProvider, Dumbbell, FalsifierGauge, LineChart } from '@mehtama1234/signal-desk-ui/charts';
+import { AdjacencyMatrix, ChartSyncProvider, Dumbbell, FalsifierGauge, LineChart, SlopeChart } from '@mehtama1234/signal-desk-ui/charts';
 import { DataFlowTrace } from '@mehtama1234/signal-desk-ui/flow';
 import { ExplodedChain3D } from '@mehtama1234/signal-desk-ui/three';
 import { DS6545, MULTIMODAL_ABLATION, OPENNEURO, REAL_BENCH, SCALING_LAWS, TELEMETRY } from '../data/telemetry';
@@ -39,6 +39,26 @@ export function MechanismRoom() {
       </figure>
 
       {/* 1. Interactive 3D Exploded Chain (@mehtama1234/signal-desk-ui/three) */}
+      <section className="nf-section" style={{ marginTop: 24 }}>
+        <SlopeChart
+          title="Before vs. After NeuroFlow-FM v0.2 across reliability & clinical accuracy metrics"
+          subtitle="All four benchmarks rise steeply once 3D MNI coordinates and Trait/State disentanglement are applied"
+          unit=""
+          startLabel="Raw / v0.1 Baseline"
+          endLabel="NeuroFlow-FM v0.2"
+          better="higher"
+          min={0}
+          max={1.05}
+          textToggle
+          rows={[
+            { label: 'Model Trait Stability (ICC)', start: 0.03, end: 0.997 },
+            { label: 'Real Flow 2 Multi-Visit (ds006545)', start: 0.307, end: 0.981 },
+            { label: 'Multimodal vs Light-Only (ICC)', start: 0.228, end: 0.995 },
+            { label: 'Unseen MCI Detection (ROC-AUC)', start: 0.859, end: 1.0 },
+          ]}
+        />
+      </section>
+
       <section className="nf-section" style={{ marginTop: 24 }}>
         <ExplodedChain3D
           title="Exploded 5-Stage Pipeline — drag apart to see where real measurements hold vs. stop"

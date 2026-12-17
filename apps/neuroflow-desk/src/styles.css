@@ -1130,3 +1130,10 @@ body {
     color: var(--s2s-paper);
   }
 }
+
+.nf-mode-btn,
+.nf-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

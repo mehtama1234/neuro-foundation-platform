@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BoundaryNote, ProvenanceLine } from '@mehtama1234/signal-desk-ui';
+import { BoundaryNote, Icon, ProvenanceLine } from '@mehtama1234/signal-desk-ui';
 import { CommandBar, type CommandItem } from './components/CommandBar';
 import { ControlRoom } from './components/ControlRoom';
 import { DecisionRoom } from './components/DecisionRoom';
@@ -78,16 +78,16 @@ export function App() {
               NeuroFlow
             </button>
             <button type="button" className={`nf-mode-btn ${room === 'story' ? 'active' : ''}`} onClick={() => navigate('story')}>
-              1 · Story
+              <Icon name="reading" size={14} /> 1 · Story
             </button>
             <button type="button" className={`nf-mode-btn ${room === 'mechanism' ? 'active' : ''}`} onClick={() => navigate('mechanism')}>
-              2 · Mechanism
+              <Icon name="layers" size={14} /> 2 · Mechanism
             </button>
             <button type="button" className={`nf-mode-btn ${room === 'control' ? 'active' : ''}`} onClick={() => navigate('control')}>
-              3 · Control Room
+              <Icon name="pulse" size={14} /> 3 · Control Room
             </button>
             <button type="button" className={`nf-mode-btn ${room === 'decision' ? 'active' : ''}`} onClick={() => navigate('decision')}>
-              4 · Decision Desk
+              <Icon name="scale" size={14} /> 4 · Decision Desk
             </button>
           </div>
 
@@ -98,20 +98,20 @@ export function App() {
               onClick={() => setMode((m) => (m === 'plain' ? 'technical' : 'plain'))}
               title="Toggle between plain layman words and technical engineering codes"
             >
-              {mode === 'plain' ? 'Plain words' : 'Technical codes'}
+              <Icon name="sliders" size={14} /> {mode === 'plain' ? 'Plain words' : 'Technical codes'}
             </button>
             <button type="button" className="nf-theme-toggle nf-hide-phone" onClick={() => setFbOpen(true)}>
-              Feedback
+              <Icon name="send" size={14} /> Feedback
             </button>
             <button type="button" className="nf-theme-toggle nf-hide-phone" onClick={() => setCmdOpen(true)}>
-              / Search
+              <Icon name="search" size={14} /> / Search
             </button>
             <button
               type="button"
               className="nf-theme-toggle"
               onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
             >
-              {theme === 'light' ? 'Dark' : 'Paper'}
+              <Icon name="eye" size={14} /> {theme === 'light' ? 'Dark' : 'Paper'}
             </button>
           </div>
         </div>
