@@ -1,5 +1,5 @@
 import { Card, Table } from '@mehtama1234/signal-desk-ui';
-import { AdjacencyMatrix, ChartSyncProvider, ChordDiagram, DotPlot, Dumbbell, FalsifierGauge, LineChart, SankeyFlow, Scatter, ScoreRadar, SlopeChart } from '@mehtama1234/signal-desk-ui/charts';
+import { AdjacencyMatrix, BumpChart, ChartSyncProvider, ChordDiagram, DotPlot, Dumbbell, FalsifierGauge, LineChart, SankeyFlow, Scatter, ScoreRadar, SlopeChart } from '@mehtama1234/signal-desk-ui/charts';
 import { DataFlowTrace } from '@mehtama1234/signal-desk-ui/flow';
 import { ExplodedChain3D } from '@mehtama1234/signal-desk-ui/three';
 import { SCALING_FULL_F1, TUNED } from '../data/derived';
@@ -145,6 +145,28 @@ export function MechanismRoom() {
             [4, 3, 3, 12, 8, 0],
           ]}
           source="3D MNI-152 cross-lobe coherence graph (ds005927 + ds004514)"
+        />
+      </section>
+
+      <section className="nf-section" style={{ marginTop: 24 }}>
+        <BumpChart
+          title="Model Architecture Ranking Across Four OpenNeuro &amp; Multimodal Milestones"
+          subtitle="Pick any model family to highlight its trajectory in rust; switch between Ranks and Values to inspect the exact accuracy gaps"
+          periods={['ds005927', 'ds004514', 'ds006545', 'Multimodal']}
+          periodsLong={['OpenNeuro ds005927 (Tasks)', 'OpenNeuro ds004514 (EEG+fNIRS)', 'OpenNeuro ds006545 (Longitudinal)', 'Combined Multimodal Eval']}
+          unit="%"
+          view="ranks"
+          rankLabels="ordinal"
+          gapNote="pairs"
+          pickable
+          initialPick={0}
+          series={[
+            { label: 'NeuroFlow-FM (TD-fNIRS + EEG)', short: 'NeuroFlow-FM', values: [72, 91, 88, 94] },
+            { label: 'TD-fNIRS Only (Optical)', short: 'Optical Only', values: [69, 76, 81, 82] },
+            { label: 'EEG Only (Electrical)', short: 'EEG Only', values: [64, 79, 62, 74] },
+            { label: 'Linear Ridge Baseline', short: 'Linear Ridge', values: [58, 63, 55, 61] },
+          ]}
+          source="Measured OpenNeuro benchmarks (ds005927, ds004514, ds006545) & multimodal ablation suite"
         />
       </section>
 

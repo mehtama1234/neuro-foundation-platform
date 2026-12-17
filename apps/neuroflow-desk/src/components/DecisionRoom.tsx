@@ -4,6 +4,7 @@ import { TRIAL_SAVINGS_MODELLED } from '../data/derived';
 import { ArchitectureDocsView } from './ArchitectureDocsView';
 import { ClinicalTrialTab } from './ClinicalTrialTab';
 import { SpecialistSignOffGate } from './SpecialistSignOffGate';
+import { ToolchainGovernancePlate } from './ToolchainGovernancePlate';
 
 export interface DecisionRoomProps {
   mode: 'plain' | 'technical';
@@ -112,6 +113,8 @@ export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
         todayLabel="end of OpenNeuro ds006545 benchmark"
         source="Measured OpenNeuro benchmarks (left) + parametric multi-site clinical projection (right)"
       />
+
+      <ToolchainGovernancePlate />
 
       {/* Signal Desk Board Charts: Cost Bridge Waterfall + Honest Cohort Funnel */}
       <div className="nf-grid-2">

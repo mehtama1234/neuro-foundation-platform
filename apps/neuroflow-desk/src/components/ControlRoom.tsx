@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Badge, Card, ChipGroup, StatusTag } from '@mehtama1234/signal-desk-ui';
-import { BarChart, Beeswarm, Bullet } from '@mehtama1234/signal-desk-ui/charts';
+import { BarChart, Beeswarm, Bullet, Treemap } from '@mehtama1234/signal-desk-ui/charts';
 import { LIVE_TRACE, OPENNEURO } from '../data/telemetry';
 import { CorticalAtlas3D } from './CorticalAtlas3D';
 import { CorticalTopomapSVG } from './CorticalTopomapSVG';
@@ -127,6 +127,27 @@ export function ControlRoom() {
           { id: 'S24 · PPC V3', value: 86, group: 'PPC', period: 'Visit 3' },
         ]}
         source="OpenNeuro ds006545 longitudinal visit-to-visit stability calibration"
+      />
+
+      <Treemap
+        title="NeuroFlow-FM Parameter &amp; Compute Budget (405k Active Parameters)"
+        subtitle="Area equals parameter count; switch to Sunburst or click any subsystem to inspect how optical, EEG, and cross-modal weights divide"
+        unit="k params"
+        groupWord="Subsystem"
+        partWord="modality path"
+        splitExample={false}
+        splitToggle={false}
+        showKey
+        readoutBox
+        parts={['Optical TD-fNIRS Path', 'Fast EEG Path', 'Cross-Modal Bridge']}
+        partsShort={['Optical', 'EEG', 'Bridge']}
+        groups={[
+          { label: 'Criss-Cross Axial Blocks', count: 146, split: [64, 38, 44] },
+          { label: 'Sparse Top-2 MoE Experts', count: 128, split: [52, 34, 42] },
+          { label: '3D MNI Patch Stem', count: 84, split: [48, 22, 14] },
+          { label: 'Trait & State Heads', count: 47, split: [18, 11, 18] },
+        ]}
+        source="src/neuroflow/models/neuroflow_fm.py (405k params, 42 ms CPU forward pass)"
       />
 
       <Bullet
