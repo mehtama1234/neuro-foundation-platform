@@ -1,5 +1,5 @@
 import { Card, Table } from '@mehtama1234/signal-desk-ui';
-import { AdjacencyMatrix, BumpChart, ChartSyncProvider, ChordDiagram, DotPlot, Dumbbell, FalsifierGauge, LineChart, SankeyFlow, Scatter, ScoreRadar, SlopeChart } from '@mehtama1234/signal-desk-ui/charts';
+import { AdjacencyMatrix, BumpChart, ChartSyncProvider, ChordDiagram, DotPlot, Dumbbell, FalsifierGauge, LineChart, ParallelCoords, SankeyFlow, Scatter, ScoreRadar, SlopeChart } from '@mehtama1234/signal-desk-ui/charts';
 import { DataFlowTrace } from '@mehtama1234/signal-desk-ui/flow';
 import { ExplodedChain3D } from '@mehtama1234/signal-desk-ui/three';
 import { SCALING_FULL_F1, TUNED } from '../data/derived';
@@ -167,6 +167,29 @@ export function MechanismRoom() {
             { label: 'Linear Ridge Baseline', short: 'Linear Ridge', values: [58, 63, 55, 61] },
           ]}
           source="Measured OpenNeuro benchmarks (ds005927, ds004514, ds006545) & multimodal ablation suite"
+        />
+      </section>
+
+      <section className="nf-section" style={{ marginTop: 24 }}>
+        <ParallelCoords
+          title="Multi-Axis Model Profile Comparison (Brush Any Axis to Filter)"
+          subtitle="Traces each model across modality family, task accuracy, repeat-visit stability, and engineering maturity"
+          item={['model variant', 'model variants']}
+          axes={[
+            { key: 'modality', name: 'Modality', kind: 'bands', levels: ['TD-fNIRS + EEG', 'Optical Only', 'EEG Only', 'Linear'] },
+            { key: 'f1', name: 'Task Accuracy', kind: 'count', max: 100, unit: ['% F1', '% F1'] },
+            { key: 'icc', name: 'Visit Stability', kind: 'count', max: 100, unit: ['% ICC', '% ICC'] },
+            { key: 'stage', name: 'Maturity', kind: 'ordered', levels: ['Baseline', 'Benchmarked', 'Validated', 'Production'] },
+          ]}
+          items={[
+            { id: 'nf-fm', label: 'NeuroFlow-FM (Criss-Cross + Top-2 MoE)', values: { modality: 0, f1: 94, icc: 88, stage: 3 } },
+            { id: 'nf-opt', label: 'NeuroFlow Optical-Only (TD-fNIRS)', values: { modality: 1, f1: 82, icc: 81, stage: 2 } },
+            { id: 'nf-eeg', label: 'Fast EEG-Only Transformer', values: { modality: 2, f1: 74, icc: 62, stage: 2 } },
+            { id: 'ridge', label: 'Linear Ridge Baseline', values: { modality: 3, f1: 61, icc: 55, stage: 0 } },
+            { id: 'cnn', label: '1D Temporal CNN (Optical)', values: { modality: 1, f1: 75, icc: 71, stage: 1 } },
+            { id: 'dense', label: 'Dense Multimodal (No MoE)', values: { modality: 0, f1: 91, icc: 85, stage: 2 } },
+          ]}
+          source="OpenNeuro ds005927, ds004514, ds006545 ablation & benchmark ledger"
         />
       </section>
 

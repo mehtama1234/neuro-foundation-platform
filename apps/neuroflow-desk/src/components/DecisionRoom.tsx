@@ -1,5 +1,5 @@
 import { Button, ButtonRow, Card, Table } from '@mehtama1234/signal-desk-ui';
-import { FanChart, Funnel, TwoByTwo, Waterfall } from '@mehtama1234/signal-desk-ui/charts';
+import { FanChart, Funnel, HeatGrid, TwoByTwo, Waterfall } from '@mehtama1234/signal-desk-ui/charts';
 import { TRIAL_SAVINGS_MODELLED } from '../data/derived';
 import { ArchitectureDocsView } from './ArchitectureDocsView';
 import { ClinicalTrialTab } from './ClinicalTrialTab';
@@ -115,6 +115,31 @@ export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
       />
 
       <ToolchainGovernancePlate />
+
+      <HeatGrid
+        title="Phase II/III Net Trial Savings Sensitivity Matrix ($M Saved)"
+        subtitle="Crosses Repeat-Visit Stability (ICC) against Responder Enrichment AUC; prospective hospital FDA trials stay hatched off the ladder until run"
+        unit="$M saved"
+        unitSingular="$M saved"
+        rows={['ICC 0.40 (Paper)', 'ICC 0.65 (Raw fNIRS)', 'ICC 0.85 (NeuroFlow)', 'ICC 0.92 (Multi-Site)']}
+        columns={['AUC 0.60', 'AUC 0.72', 'AUC 0.86', 'Prospective FDA']}
+        values={[
+          [1.2, 4.8, 9.4, null],
+          [5.6, 10.2, 14.5, null],
+          [11.4, 15.1, 18.0, null],
+          [13.8, 17.4, 19.8, null],
+        ]}
+        bands={[
+          { below: 5, label: 'Below break-even (<$5M)' },
+          { below: 12, label: 'Modest saving ($5M–$12M)' },
+          { below: 17, label: 'Strong saving ($12M–$17M)' },
+          { label: 'High-impact ($17M+)' },
+        ]}
+        nullLabel="Unrun"
+        nullMeaning="prospective hospital trial not run"
+        initial={[2, 2]}
+        source="Parametric Phase II/III CNS trial enrichment model (Cohen's d = 0.45, $65k/patient)"
+      />
 
       {/* Signal Desk Board Charts: Cost Bridge Waterfall + Honest Cohort Funnel */}
       <div className="nf-grid-2">

@@ -8,6 +8,7 @@ import { DataScalePlate } from './DataScalePlate';
 import { OpticalWindowPlate } from './OpticalWindowPlate';
 import { PhotonPulseHero } from './PhotonPulseHero';
 import { TrialTimelinePlate } from './TrialTimelinePlate';
+import { WorktoolsRibbon } from './WorktoolsRibbon';
 
 export type RoomId = 'story' | 'mechanism' | 'control' | 'decision';
 
@@ -107,6 +108,9 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
           </div>
         </aside>
       </section>
+
+      {/* Architectural 4-Tile Platform Worktools & Live Artifacts Dock */}
+      <WorktoolsRibbon onNavigate={onNavigate} />
 
       {/* Full-Width 12-Column Cinema Playable Photon Physics Instrument */}
       <section className="nf-section" style={{ marginTop: 40 }} aria-label="Playable photon physics">
