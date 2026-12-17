@@ -3,6 +3,7 @@ import { EvidenceKindMatrix } from '@mehtama1234/signal-desk-ui/charts';
 import { RevealPair } from '@mehtama1234/signal-desk-ui/story';
 import { PROVENANCE_REGISTRY } from '../data/provenance';
 import { DS6545, MULTIMODAL_ABLATION, REAL_BENCH, TELEMETRY } from '../data/telemetry';
+import { CrissCrossMoEPlate } from './CrissCrossMoEPlate';
 import { DataScalePlate } from './DataScalePlate';
 import { OpticalWindowPlate } from './OpticalWindowPlate';
 import { PhotonPulseHero } from './PhotonPulseHero';
@@ -112,6 +113,9 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
         <PhotonPulseHero />
         <div style={{ marginTop: 24 }}>
           <OpticalWindowPlate />
+        </div>
+        <div style={{ marginTop: 24 }}>
+          <CrissCrossMoEPlate />
         </div>
       </section>
 

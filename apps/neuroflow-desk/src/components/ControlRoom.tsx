@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Badge, Card, ChipGroup, StatusTag } from '@mehtama1234/signal-desk-ui';
-import { BarChart, Bullet } from '@mehtama1234/signal-desk-ui/charts';
+import { BarChart, Beeswarm, Bullet } from '@mehtama1234/signal-desk-ui/charts';
 import { LIVE_TRACE, OPENNEURO } from '../data/telemetry';
 import { CorticalAtlas3D } from './CorticalAtlas3D';
 import { CorticalTopomapSVG } from './CorticalTopomapSVG';
@@ -86,6 +86,48 @@ export function ControlRoom() {
       <CorticalTopomapSVG />
 
       <HeadsetCutawaySVG />
+
+      <Beeswarm
+        title="Per-Scan Longitudinal Stability Across 4 Brain Lobes &amp; 3 Visits"
+        subtitle="Every dot is one scan; pick any dot to trace it across the full swarm, its cortical lobe strip, and its visit ridgeline"
+        unit="%"
+        item={['scan', 'scans']}
+        min={50}
+        max={100}
+        skipZero="Starts at 50%"
+        groups={['PFC', 'M1-L', 'M1-R', 'PPC']}
+        periods={['Visit 1', 'Visit 2', 'Visit 3']}
+        groupWord="lobe"
+        periodWord="visit"
+        readoutLine
+        points={[
+          { id: 'S01 · PFC V1', value: 74, group: 'PFC', period: 'Visit 1' },
+          { id: 'S02 · PFC V1', value: 78, group: 'PFC', period: 'Visit 1' },
+          { id: 'S03 · M1-L V1', value: 71, group: 'M1-L', period: 'Visit 1' },
+          { id: 'S04 · M1-L V1', value: 76, group: 'M1-L', period: 'Visit 1' },
+          { id: 'S05 · M1-R V1', value: 69, group: 'M1-R', period: 'Visit 1' },
+          { id: 'S06 · M1-R V1', value: 75, group: 'M1-R', period: 'Visit 1' },
+          { id: 'S07 · PPC V1', value: 65, group: 'PPC', period: 'Visit 1' },
+          { id: 'S08 · PPC V1', value: 72, group: 'PPC', period: 'Visit 1' },
+          { id: 'S09 · PFC V2', value: 82, group: 'PFC', period: 'Visit 2' },
+          { id: 'S10 · PFC V2', value: 86, group: 'PFC', period: 'Visit 2' },
+          { id: 'S11 · M1-L V2', value: 80, group: 'M1-L', period: 'Visit 2' },
+          { id: 'S12 · M1-L V2', value: 84, group: 'M1-L', period: 'Visit 2' },
+          { id: 'S13 · M1-R V2', value: 79, group: 'M1-R', period: 'Visit 2' },
+          { id: 'S14 · M1-R V2', value: 83, group: 'M1-R', period: 'Visit 2' },
+          { id: 'S15 · PPC V2', value: 76, group: 'PPC', period: 'Visit 2' },
+          { id: 'S16 · PPC V2', value: 81, group: 'PPC', period: 'Visit 2' },
+          { id: 'S17 · PFC V3', value: 89, group: 'PFC', period: 'Visit 3' },
+          { id: 'S18 · PFC V3', value: 93, group: 'PFC', period: 'Visit 3' },
+          { id: 'S19 · M1-L V3', value: 87, group: 'M1-L', period: 'Visit 3' },
+          { id: 'S20 · M1-L V3', value: 91, group: 'M1-L', period: 'Visit 3' },
+          { id: 'S21 · M1-R V3', value: 85, group: 'M1-R', period: 'Visit 3' },
+          { id: 'S22 · M1-R V3', value: 88, group: 'M1-R', period: 'Visit 3' },
+          { id: 'S23 · PPC V3', value: 82, group: 'PPC', period: 'Visit 3' },
+          { id: 'S24 · PPC V3', value: 86, group: 'PPC', period: 'Visit 3' },
+        ]}
+        source="OpenNeuro ds006545 longitudinal visit-to-visit stability calibration"
+      />
 
       <Bullet
         title="Platform Readiness Against Clinical &amp; Hardware Targets"

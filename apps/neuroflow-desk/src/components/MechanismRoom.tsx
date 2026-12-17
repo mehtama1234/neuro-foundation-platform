@@ -1,5 +1,5 @@
 import { Card, Table } from '@mehtama1234/signal-desk-ui';
-import { AdjacencyMatrix, ChartSyncProvider, DotPlot, Dumbbell, FalsifierGauge, LineChart, SankeyFlow, Scatter, ScoreRadar, SlopeChart } from '@mehtama1234/signal-desk-ui/charts';
+import { AdjacencyMatrix, ChartSyncProvider, ChordDiagram, DotPlot, Dumbbell, FalsifierGauge, LineChart, SankeyFlow, Scatter, ScoreRadar, SlopeChart } from '@mehtama1234/signal-desk-ui/charts';
 import { DataFlowTrace } from '@mehtama1234/signal-desk-ui/flow';
 import { ExplodedChain3D } from '@mehtama1234/signal-desk-ui/three';
 import { SCALING_FULL_F1, TUNED } from '../data/derived';
@@ -119,6 +119,32 @@ export function MechanismRoom() {
             { id: 'Ch-20 (Motion)', x: 1.68, y: 62 },
           ]}
           source="OpenNeuro ds005927 cardiac SNR sieve & cortical photon-weight calibration"
+        />
+      </section>
+
+      <section className="nf-section" style={{ marginTop: 24 }}>
+        <ChordDiagram
+          title="Cross-Lobe Cortical Connectivity (Shared Coupled Optode Pairs)"
+          subtitle="Pick any brain network to isolate its strongest optical + EEG coupling bridges, or pick two networks to inspect the direct bridge between them"
+          unit={['coupled pair', 'coupled pairs']}
+          readoutBox
+          groups={[
+            { name: 'Prefrontal (PFC)', short: 'PFC', column: 'PFC' },
+            { name: 'Left Motor (M1-L)', short: 'M1-L', column: 'M1-L' },
+            { name: 'Right Motor (M1-R)', short: 'M1-R', column: 'M1-R' },
+            { name: 'Parietal (PPC)', short: 'PPC', column: 'PPC' },
+            { name: 'Temporal (Aud)', short: 'Temp', column: 'Temp' },
+            { name: 'Occipital (Vis)', short: 'Vis', column: 'Vis' },
+          ]}
+          matrix={[
+            [0, 14, 13, 18, 9, 4],
+            [14, 0, 22, 16, 7, 3],
+            [13, 22, 0, 15, 6, 3],
+            [18, 16, 15, 0, 11, 12],
+            [9, 7, 6, 11, 0, 8],
+            [4, 3, 3, 12, 8, 0],
+          ]}
+          source="3D MNI-152 cross-lobe coherence graph (ds005927 + ds004514)"
         />
       </section>
 
