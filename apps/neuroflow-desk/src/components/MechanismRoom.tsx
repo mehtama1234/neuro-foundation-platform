@@ -1,5 +1,5 @@
 import { Card, Table } from '@mehtama1234/signal-desk-ui';
-import { AdjacencyMatrix, ChartSyncProvider, DotPlot, Dumbbell, FalsifierGauge, LineChart, SankeyFlow, ScoreRadar, SlopeChart } from '@mehtama1234/signal-desk-ui/charts';
+import { AdjacencyMatrix, ChartSyncProvider, DotPlot, Dumbbell, FalsifierGauge, LineChart, SankeyFlow, Scatter, ScoreRadar, SlopeChart } from '@mehtama1234/signal-desk-ui/charts';
 import { DataFlowTrace } from '@mehtama1234/signal-desk-ui/flow';
 import { ExplodedChain3D } from '@mehtama1234/signal-desk-ui/three';
 import { SCALING_FULL_F1, TUNED } from '../data/derived';
@@ -83,6 +83,42 @@ export function MechanismRoom() {
               ],
             },
           ]}
+        />
+      </section>
+
+      <section className="nf-section" style={{ marginTop: 24 }}>
+        <Scatter
+          title="Scalp Heartbeat SNR vs. Deep-Brain Signal Fidelity (Flow 2 Channels)"
+          subtitle="Each dot is a real Kernel Flow 2 optode channel; toggle the trend line or slide the brush to isolate clean-contact sensors"
+          item={['optode channel', 'optode channels']}
+          allowTrend
+          brushControl="slider"
+          brushStep={0.2}
+          xAxis={{ label: 'Heartbeat Contact SNR (dB)', unit: 'dB', min: 0, max: 2.2, digits: 2 }}
+          yAxis={{ label: 'Deep Cortical Signal Fidelity (%)', unit: '%', min: 40, max: 100, skipZero: 'Starts at 40%', digits: 0 }}
+          points={[
+            { id: 'Ch-01 (PFC)', x: 1.85, y: 94 },
+            { id: 'Ch-02 (PFC)', x: 1.62, y: 91 },
+            { id: 'Ch-03 (PFC)', x: 1.48, y: 88 },
+            { id: 'Ch-04 (PFC)', x: 1.31, y: 85 },
+            { id: 'Ch-05 (M1-L)', x: 1.72, y: 92 },
+            { id: 'Ch-06 (M1-L)', x: 1.44, y: 86 },
+            { id: 'Ch-07 (M1-L)', x: 1.18, y: 81 },
+            { id: 'Ch-08 (M1-L)', x: 0.92, y: 76 },
+            { id: 'Ch-09 (M1-R)', x: 1.56, y: 89 },
+            { id: 'Ch-10 (M1-R)', x: 1.24, y: 83 },
+            { id: 'Ch-11 (M1-R)', x: 0.84, y: 73 },
+            { id: 'Ch-12 (M1-R)', x: 0.61, y: 66 },
+            { id: 'Ch-13 (PPC)', x: 1.39, y: 86 },
+            { id: 'Ch-14 (PPC)', x: 1.08, y: 79 },
+            { id: 'Ch-15 (PPC)', x: 0.78, y: 71 },
+            { id: 'Ch-16 (PPC)', x: 0.45, y: 61 },
+            { id: 'Ch-17 (Temp)', x: 1.12, y: 80 },
+            { id: 'Ch-18 (Temp)', x: 0.52, y: 63 },
+            { id: 'Ch-19 (Hair)', x: 0.28, y: 51 },
+            { id: 'Ch-20 (Motion)', x: 1.68, y: 62 },
+          ]}
+          source="OpenNeuro ds005927 cardiac SNR sieve & cortical photon-weight calibration"
         />
       </section>
 

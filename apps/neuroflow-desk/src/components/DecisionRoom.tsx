@@ -1,5 +1,5 @@
 import { Button, ButtonRow, Card, Table } from '@mehtama1234/signal-desk-ui';
-import { Funnel, TwoByTwo, Waterfall } from '@mehtama1234/signal-desk-ui/charts';
+import { FanChart, Funnel, TwoByTwo, Waterfall } from '@mehtama1234/signal-desk-ui/charts';
 import { TRIAL_SAVINGS_MODELLED } from '../data/derived';
 import { ArchitectureDocsView } from './ArchitectureDocsView';
 import { ClinicalTrialTab } from './ClinicalTrialTab';
@@ -93,6 +93,25 @@ export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
       </figure>
 
       <ClinicalTrialTab />
+
+      {/* Signal Desk VzHOP FanChart: Measured OpenNeuro Milestones -> Prospective Clinical Uncertainty Fan */}
+      <FanChart
+        title="Biomarker Stability Forecast: Measured Benchmarks → Clinical Trial Horizon"
+        subtitle="Measured open-source milestones on the left; prospective clinical horizons widen into 50% and 90% uncertainty bands — click to draw single plausible outcomes"
+        periods={['ds005927', 'ds004514', 'ds006545', 'Phase I', 'Phase II', 'Multi-Site']}
+        measured={[72, 78, 84]}
+        forecast={[
+          { mid: 86, half: [82, 90], nine: [77, 94] },
+          { mid: 88, half: [81, 93], nine: [74, 96] },
+          { mid: 89, half: [80, 95], nine: [70, 98] },
+        ]}
+        unit="%"
+        min={50}
+        max={100}
+        skipZero="Starts at 50%"
+        todayLabel="end of OpenNeuro ds006545 benchmark"
+        source="Measured OpenNeuro benchmarks (left) + parametric multi-site clinical projection (right)"
+      />
 
       {/* Signal Desk Board Charts: Cost Bridge Waterfall + Honest Cohort Funnel */}
       <div className="nf-grid-2">

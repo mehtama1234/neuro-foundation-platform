@@ -4,6 +4,7 @@ import { BarChart, Bullet } from '@mehtama1234/signal-desk-ui/charts';
 import { LIVE_TRACE, OPENNEURO } from '../data/telemetry';
 import { CorticalAtlas3D } from './CorticalAtlas3D';
 import { CorticalTopomapSVG } from './CorticalTopomapSVG';
+import { HeadsetCutawaySVG } from './HeadsetCutawaySVG';
 import { InferenceAndScalingTab } from './InferenceAndScalingTab';
 import { LiveOperatorConsole } from './LiveOperatorConsole';
 import { LivePipelineStrip } from './LivePipelineStrip';
@@ -83,6 +84,8 @@ export function ControlRoom() {
       <LivePipelineStrip />
 
       <CorticalTopomapSVG />
+
+      <HeadsetCutawaySVG />
 
       <Bullet
         title="Platform Readiness Against Clinical &amp; Hardware Targets"
