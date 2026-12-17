@@ -9,6 +9,7 @@ build/
 
 # Large neuroimaging binaries (downloadable via scripts/fetch_*.py)
 data/openneuro/
+checkpoints/
 *.snirf
 *.edf
 *.fif
