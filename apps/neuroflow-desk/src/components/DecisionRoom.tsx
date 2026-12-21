@@ -67,7 +67,7 @@ export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
         <div className="nf-cta-strip">
           <ButtonRow>
             <Button variant="primary" size="lg" href="./deck/">
-              Open 10-Slide Executive Deck →
+              Open 8-Slide Executive Deck →
             </Button>
             <Button variant="secondary" size="lg" href="./booklet/">
               Open Print Whitepaper Booklet →

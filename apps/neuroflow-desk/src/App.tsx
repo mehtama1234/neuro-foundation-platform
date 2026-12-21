@@ -23,14 +23,19 @@ const ROOMS: { id: RoomId; label: string }[] = [
 const ROOM_IDS = ROOMS.map((r) => r.id) as string[];
 type Route = ViewId | RoomId;
 
-const PRIMARY: [ViewId, string][] = [
+const PRIMARY: [Route, string][] = [
+  ['story', 'Story'],
+  ['mechanism', 'Mechanism'],
+  ['control', 'Control'],
+  ['decision', 'Decision'],
+  ['deck', 'Deck'],
+];
+const MORE: [ViewId, string][] = [
+  ['home', 'Overview (S2S)'],
   ['how', 'How it works'],
   ['evidence', 'Evidence'],
   ['calculator', 'Calculator'],
   ['console', 'Console'],
-  ['deck', 'Deck'],
-];
-const MORE: [ViewId, string][] = [
   ['signals', 'Signals'],
   ['answer', 'Answer sheet'],
   ['docs', 'Docs'],
@@ -42,7 +47,7 @@ const MORE: [ViewId, string][] = [
 const DESCRIPTION_FALLBACK = 'A brain reading from a wearable light and EEG headset, sized for drug trials.';
 
 function parseHash(): Route {
-  const h = (window.location.hash || '#home').slice(1) || 'home';
+  const h = (window.location.hash || '#story').slice(1) || 'story';
   if ((VIEW_ORDER as string[]).includes(h) || ROOM_IDS.includes(h)) return h as Route;
   return 'notfound';
 }
@@ -176,8 +181,9 @@ export function App() {
 
   const commandItems = useMemo<CommandItem[]>(
     () => [
-      ...[...PRIMARY, ...MORE].map(([id, label]) => ({ id: `v-${id}`, kind: 'PAGE', title: label, sub: VIEWS[id].desc, action: () => navigate(id) })),
       ...ROOMS.map((r, i) => ({ id: r.id, kind: `ROOM ${i + 1}`, title: r.label, sub: `key ${i + 1}`, action: () => navigate(r.id) })),
+      { id: 'v-deck', kind: 'DECK', title: 'Interactive Deck', sub: VIEWS.deck.desc, action: () => navigate('deck') },
+      ...MORE.map(([id, label]) => ({ id: `v-${id}`, kind: 'PAGE', title: label, sub: VIEWS[id].desc, action: () => navigate(id) })),
       { id: 'lang', kind: 'WORDS', title: mode === 'plain' ? 'Switch room labels to technical codes (ICC, MNI, HRF)' : 'Switch room labels back to plain words', sub: 'Rooms only', action: () => setMode((m) => (m === 'plain' ? 'technical' : 'plain')) },
       { id: 'fb', kind: 'FEEDBACK', title: 'Send feedback', sub: 'POST /api/feedback', action: () => setFbOpen(true) },
       { id: 'theme', kind: 'THEME', title: theme === 'light' ? 'Switch to dark' : 'Switch to paper light', sub: 'Theme', action: () => setTheme((t) => (t === 'light' ? 'dark' : 'light')) },
@@ -186,7 +192,7 @@ export function App() {
   );
 
   const isRoom = ROOM_IDS.includes(route);
-  const moreCurrent = isRoom || MORE.some(([id]) => id === route);
+  const moreCurrent = MORE.some(([id]) => id === route);
 
   return (
     <div className="s2v-app">
@@ -203,7 +209,7 @@ export function App() {
       <div className="s2v s2v-contents">
       <header className="site">
         <div className="wrap">
-          <a className="brand" href="#home">
+          <a className="brand" href="#story">
             <i aria-hidden="true" />
             NeuroFlow
           </a>
@@ -247,20 +253,22 @@ export function App() {
                   More
                 </button>
                 <ul className="sub" id="moreList" ref={moreList} hidden={!moreOpen} onKeyDown={onMoreKey}>
+                  <li className="sub-sep mono" aria-hidden="true">
+                    Artifacts
+                  </li>
+                  <li>
+                    <a href="./deck/">8-Slide Executive Deck ↗</a>
+                  </li>
+                  <li>
+                    <a href="./booklet/">Print Whitepaper Booklet ↗</a>
+                  </li>
+                  <li className="sub-sep mono" aria-hidden="true">
+                    Reference Views
+                  </li>
                   {MORE.map(([id, label]) => (
                     <li key={id}>
                       <a href={`#${id}`} aria-current={route === id ? 'page' : undefined}>
                         {label}
-                      </a>
-                    </li>
-                  ))}
-                  <li className="sub-sep mono" aria-hidden="true">
-                    Rooms
-                  </li>
-                  {ROOMS.map((r) => (
-                    <li key={r.id}>
-                      <a href={`#${r.id}`} aria-current={route === r.id ? 'page' : undefined}>
-                        {r.label}
                       </a>
                     </li>
                   ))}

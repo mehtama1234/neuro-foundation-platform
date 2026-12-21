@@ -132,22 +132,37 @@ def build() -> None:
     display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--mute);
     font-family: 'IBM Plex Mono', monospace;
   }}
+  .nav-bar {{
+    position: fixed; top: 14px; right: 16px; display: flex; gap: 8px; align-items: center;
+    background: rgba(251, 247, 240, 0.94); border: 1px solid var(--line);
+    padding: 6px 8px; border-radius: 6px; backdrop-filter: blur(6px);
+  }}
+  .nav-link {{
+    color: var(--ink); text-decoration: none; padding: 6px 10px; border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; border: 1px solid var(--line);
+    background: var(--paper);
+  }}
+  .nav-link:hover {{ border-color: var(--ink); }}
   .print-btn {{
-    position: fixed; top: 16px; right: 16px; background: var(--esp); color: var(--paper);
-    border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer;
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem;
+    background: var(--esp); color: var(--paper);
+    border: none; padding: 7px 12px; border-radius: 4px; cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem;
   }}
   @media print {{
     body {{ background: var(--paper); padding: 0; }}
     .book {{ border: none; padding: 0; max-width: none; }}
-    .print-btn {{ display: none; }}
+    .nav-bar {{ display: none; }}
   }}
 </style>
 </head>
 <body>
-  <button class="print-btn" onclick="window.print()">[ Print / Save PDF ]</button>
+  <div class="nav-bar">
+    <a class="nav-link" href="../">← Signal Desk</a>
+    <a class="nav-link" href="../deck/">8-Slide Deck ↗</a>
+    <button class="print-btn" onclick="window.print()">[ Print / Save PDF ]</button>
+  </div>
   <article class="book">
-    <div class="eyebrow">NeuroFlow Platform v1.0 · Single-Source Provenance Booklet · Generated {reg['generated_utc']}</div>
+    <div class="eyebrow">NeuroFlow Platform v1.1 · Single-Source Provenance Booklet · Generated {reg['generated_utc']}</div>
     <h1>An ECG for the human brain — <em>without a $3M hospital scanner</em></h1>
 
     <div class="duo-box">

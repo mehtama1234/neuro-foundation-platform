@@ -89,22 +89,37 @@
     display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--mute);
     font-family: 'IBM Plex Mono', monospace;
   }
+  .nav-bar {
+    position: fixed; top: 14px; right: 16px; display: flex; gap: 8px; align-items: center;
+    background: rgba(251, 247, 240, 0.94); border: 1px solid var(--line);
+    padding: 6px 8px; border-radius: 6px; backdrop-filter: blur(6px);
+  }
+  .nav-link {
+    color: var(--ink); text-decoration: none; padding: 6px 10px; border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .nav-link:hover { border-color: var(--ink); }
   .print-btn {
-    position: fixed; top: 16px; right: 16px; background: var(--esp); color: var(--paper);
-    border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer;
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem;
+    background: var(--esp); color: var(--paper);
+    border: none; padding: 7px 12px; border-radius: 4px; cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem;
   }
   @media print {
     body { background: var(--paper); padding: 0; }
     .book { border: none; padding: 0; max-width: none; }
-    .print-btn { display: none; }
+    .nav-bar { display: none; }
   }
 </style>
 </head>
 <body>
-  <button class="print-btn" onclick="window.print()">[ Print / Save PDF ]</button>
+  <div class="nav-bar">
+    <a class="nav-link" href="../">← Signal Desk</a>
+    <a class="nav-link" href="../deck/">8-Slide Deck ↗</a>
+    <button class="print-btn" onclick="window.print()">[ Print / Save PDF ]</button>
+  </div>
   <article class="book">
-    <div class="eyebrow">NeuroFlow Platform v1.0 · Single-Source Provenance Booklet · Generated 2026-12-09T22:22:20Z</div>
+    <div class="eyebrow">NeuroFlow Platform v1.1 · Single-Source Provenance Booklet · Generated 2026-12-13T00:34:05Z</div>
     <h1>An ECG for the human brain — <em>without a $3M hospital scanner</em></h1>
 
     <div class="duo-box">
@@ -117,7 +132,7 @@
       <div>
         <div class="duo-tag p">WILL IT PAY?</div><br/>
         Raising clinical-trial endpoint stability from 0.40 to 0.88 cuts Phase II/III enrollment from
-        390 → 110 patients (−71.8%), saving an estimated <strong>$18.0M (-71.8% N)</strong> per trial.
+        390 → 110 patients (−71.8%), saving an estimated <strong>$17.7M (-71.1% N)</strong> per trial.
       </div>
     </div>
 
@@ -146,7 +161,7 @@
         <tr><th>Measurement</th><th class="num">Value</th><th>Basis</th><th>What this does not show</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Repeat-visit stability (model score, 0–1)</strong><br/><span class='subcode'>Shrout–Fleiss ICC(2,1) · Trait Subspace</span></td><td class='num'>0.997</td><td><span class='basis-pill'>Simulated benchmark</span></td><td class='limit-col'>Does not prove multi-hospital clinical diagnostic accuracy on patients with psychiatric illness.</td></tr><tr><td><strong>Real human repeat-visit stability (Flow 2)</strong><br/><span class='subcode'>Held-out Tail P75 ICC(2,1) · OpenNeuro ds006545</span></td><td class='num'>0.981</td><td><span class='basis-pill'>Measured on real humans</span></td><td class='limit-col'>Small healthy-volunteer cohort; multi-month longitudinal drift across clinical sites is unmeasured.</td></tr><tr><td><strong>Decoding 3 real human tasks (chance = 0.333)</strong><br/><span class='subcode'>Frozen-Backbone Macro-F1 · OpenNeuro ds005927</span></td><td class='num'>0.513</td><td><span class='basis-pill'>Measured on real humans</span></td><td class='limit-col'>Limited to 3 controlled lab tasks on a single Kernel Flow 2 headset; real-world ambulatory tasks are untested.</td></tr><tr><td><strong>Both sensors together vs. one sensor alone</strong><br/><span class='subcode'>3-Way Modality Ablation · EEG + TD-fNIRS + HRF InfoNCE</span></td><td class='num'>0.995 vs 0.228</td><td><span class='basis-pill'>Simulated ablation</span></td><td class='limit-col'>Full paired EEG+TD-fNIRS clinical cohorts at 1,000+ subjects are not yet publicly available.</td></tr><tr><td><strong>Deep brain light arrival vs. shallow skin light</strong><br/><span class='subcode'>Semi-Infinite EBC Diffusion Green's Function · m₁ (ps)</span></td><td class='num'>959.7 ps vs 276.3 ps</td><td><span class='basis-pill'>Analytical physics</span></td><td class='limit-col'>Assumes homogeneous semi-infinite slab; layered Monte Carlo skull geometry varies across individuals.</td></tr><tr><td><strong>Modeled Phase II/III brain-drug trial savings</strong><br/><span class='subcode'>Two-Sample Power Model · d_eff = d_true · √ICC · enrich(AUC)</span></td><td class='num'>$18.0M (-71.8% N)</td><td><span class='basis-pill'>Planning estimate</span></td><td class='limit-col'>Modeled economic projection; actual FDA endpoint qualification and site recruitment overhead are not yet tested.</td></tr><tr><td><strong>Real paired EEG + fNIRS zero-shot alignment (ds004514)</strong><br/><span class='subcode'>OpenNeuro ds004514 · 10-20 MNI + SNIRF Zero-Shot Cosine</span></td><td class='num'>0.977</td><td><span class='basis-pill'>Measured on real humans</span></td><td class='limit-col'>Single-subject zero-shot check; full multi-subject EEG+fNIRS training requires the complete dataset.</td></tr>
+        <tr><td><strong>Repeat-visit stability (model score, 0–1)</strong><br/><span class='subcode'>Shrout–Fleiss ICC(2,1) · Trait Subspace</span></td><td class='num'>0.997</td><td><span class='basis-pill'>Simulated benchmark</span></td><td class='limit-col'>Does not prove multi-hospital clinical diagnostic accuracy on patients with psychiatric illness.</td></tr><tr><td><strong>Repeat-visit stability after tuning on the same 2 people (Flow 2)</strong><br/><span class='subcode'>Held-out Tail P75 ICC(2,1) · OpenNeuro ds006545 · tuned</span></td><td class='num'>0.981</td><td><span class='basis-pill'>Tuned on the same 2 people</span></td><td class='limit-col'>Not a population result: tuned and scored on the same 2 people. Stability on new people is not yet measured.</td></tr><tr><td><strong>Decoding 3 real human tasks (chance = 0.333)</strong><br/><span class='subcode'>Frozen-Backbone Macro-F1 · OpenNeuro ds005927</span></td><td class='num'>0.513</td><td><span class='basis-pill'>Measured on real humans</span></td><td class='limit-col'>Limited to 3 controlled lab tasks on a single Kernel Flow 2 headset; real-world ambulatory tasks are untested.</td></tr><tr><td><strong>Both sensors together vs. one sensor alone</strong><br/><span class='subcode'>3-Way Modality Ablation · EEG + TD-fNIRS + HRF InfoNCE</span></td><td class='num'>0.995 vs 0.228</td><td><span class='basis-pill'>Simulated ablation</span></td><td class='limit-col'>Full paired EEG+TD-fNIRS clinical cohorts at 1,000+ subjects are not yet publicly available.</td></tr><tr><td><strong>Deep brain light arrival vs. shallow skin light</strong><br/><span class='subcode'>Semi-Infinite EBC Diffusion Green's Function · m₁ (ps)</span></td><td class='num'>959.7 ps vs 276.3 ps</td><td><span class='basis-pill'>Analytical physics</span></td><td class='limit-col'>Assumes homogeneous semi-infinite slab; layered Monte Carlo skull geometry varies across individuals.</td></tr><tr><td><strong>Modeled Phase II/III brain-drug trial savings</strong><br/><span class='subcode'>Two-Sample Power Model · d_eff = d_true · √ICC · enrich(AUC)</span></td><td class='num'>$17.7M (-71.1% N)</td><td><span class='basis-pill'>Planning estimate</span></td><td class='limit-col'>Assumes 0.85 stability, which has no source. At the measured median 0.268 the model gives $1.45M and the saving disappears below 0.253. FDA endpoint qualification and site recruitment overhead are not yet tested.</td></tr><tr><td><strong>Real paired EEG + fNIRS zero-shot alignment (ds004514)</strong><br/><span class='subcode'>OpenNeuro ds004514 · 10-20 MNI + SNIRF Zero-Shot Cosine</span></td><td class='num'>0.977</td><td><span class='basis-pill'>Measured on real humans</span></td><td class='limit-col'>Single-subject zero-shot check; full multi-subject EEG+fNIRS training requires the complete dataset.</td></tr>
       </tbody>
     </table>
 
