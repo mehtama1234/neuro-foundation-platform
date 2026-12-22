@@ -28,5 +28,6 @@ Thumbs.db
 apps/*/test-results/
 apps/*/playwright-report/
 
-# Runtime feedback log written by POST /api/feedback (and the API tests)
+# Runtime feedback & enterprise audit logs
 dashboard/user_feedback.jsonl
+dashboard/audit_log.jsonl

@@ -4,6 +4,7 @@ import { CommandBar, type CommandItem } from './components/CommandBar';
 import { ControlRoom } from './components/ControlRoom';
 import { DecisionRoom } from './components/DecisionRoom';
 import { FeedbackModal } from './components/FeedbackModal';
+import { FieldGuideRoom } from './components/FieldGuideRoom';
 import { MechanismRoom } from './components/MechanismRoom';
 import { ProvenanceDrawer } from './components/ProvenanceDrawer';
 import { StoryRoom, type RoomId } from './components/StoryRoom';
@@ -14,17 +15,21 @@ import { VIEWS, VIEW_ORDER, type ViewId } from './s2s/views';
 
 export type LanguageMode = 'plain' | 'technical';
 
-const ROOMS: { id: RoomId; label: string }[] = [
+type ExtendedRoomId = RoomId | 'guide';
+
+const ROOMS: { id: ExtendedRoomId; label: string }[] = [
   { id: 'story', label: 'Story room' },
+  { id: 'guide', label: 'Field guide' },
   { id: 'mechanism', label: 'Mechanism room' },
   { id: 'control', label: 'Control room' },
   { id: 'decision', label: 'Decision desk' },
 ];
 const ROOM_IDS = ROOMS.map((r) => r.id) as string[];
-type Route = ViewId | RoomId;
+type Route = ViewId | ExtendedRoomId;
 
 const PRIMARY: [Route, string][] = [
   ['story', 'Story'],
+  ['guide', 'Field guide'],
   ['mechanism', 'Mechanism'],
   ['control', 'Control'],
   ['decision', 'Decision'],
@@ -116,7 +121,7 @@ export function App() {
   // Title, description, scroll and focus on every route change.
   useEffect(() => {
     const isRoom = ROOM_IDS.includes(route);
-    if (isRoom) setLastRoom(route as RoomId);
+    if (isRoom && route !== 'guide') setLastRoom(route as RoomId);
     const room = ROOMS.find((r) => r.id === route);
     const title = isRoom ? `${room!.label} · NeuroFlow` : VIEWS[route as ViewId].title;
     const desc = isRoom ? DESCRIPTION_FALLBACK : VIEWS[route as ViewId].desc;
@@ -146,7 +151,7 @@ export function App() {
       if (e.key === '/') {
         e.preventDefault();
         setCmdOpen(true);
-      } else if (['1', '2', '3', '4'].includes(e.key)) {
+      } else if (['1', '2', '3', '4', '5'].includes(e.key)) {
         navigate(ROOMS[+e.key - 1].id);
       }
     };
@@ -257,10 +262,10 @@ export function App() {
                     Artifacts
                   </li>
                   <li>
-                    <a href="./deck/">8-Slide Executive Deck ↗</a>
+                    <a href="./deck/">12-Slide Investor &amp; Product Deck ↗</a>
                   </li>
                   <li>
-                    <a href="./booklet/">Print Whitepaper Booklet ↗</a>
+                    <a href="./booklet/">6-Chapter Executive Whitepaper ↗</a>
                   </li>
                   <li className="sub-sep mono" aria-hidden="true">
                     Reference Views
@@ -321,6 +326,7 @@ export function App() {
               </div>
             </div>
             {route === 'story' && <StoryRoom onNavigate={navigate} mode={mode} onOpenProvenance={openProvenance} />}
+            {route === 'guide' && <FieldGuideRoom onNavigate={navigate} />}
             {route === 'mechanism' && <MechanismRoom />}
             {route === 'control' && <ControlRoom />}
             {route === 'decision' && <DecisionRoom mode={mode} onOpenProvenance={openProvenance} />}

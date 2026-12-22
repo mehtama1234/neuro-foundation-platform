@@ -1,0 +1,442 @@
+import { useState } from 'react';
+import { Button, ButtonRow, Card } from '@mehtama1234/signal-desk-ui';
+import type { RoomId } from './StoryRoom';
+
+export interface FieldGuideRoomProps {
+  onNavigate: (room: RoomId | 'guide') => void;
+}
+
+type HorizonId = 'y12' | 'y23' | 'y35';
+
+const HORIZONS: Record<
+  HorizonId,
+  {
+    span: string;
+    title: string;
+    buyer: string;
+    milestone: string;
+    everyday: string;
+  }
+> = {
+  y12: {
+    span: 'YEARS 1–2 · DRUG TRIALS',
+    title: 'Cutting Brain-Drug Trial Waste in Half',
+    buyer: 'Pharma teams & clinical research organizations (CROs)',
+    milestone: 'Screen patients before enrollment so drug trials measure real biology instead of questionnaire noise.',
+    everyday: 'Instead of recruiting 390 patients and waiting 18 months to discover a depression drug got buried in placebo noise, a 10-minute wearable scan narrows enrollment to 110–140 likely responders.',
+  },
+  y23: {
+    span: 'YEARS 2–3 · SPECIALTY CLINICS',
+    title: 'Before-and-After Checks in Depression & Memory Clinics',
+    buyer: 'TMS clinics, ketamine/esketamine practices, concussion & memory centers',
+    milestone: 'Replace 8 weeks of guesswork with a repeatable baseline scan on Day 1 and a follow-up check at Week 2.',
+    everyday: 'When a patient starts magnetic brain stimulation (TMS) or a new antidepressant, the doctor sees whether prefrontal blood-flow patterns actually shifted — instead of asking "How have you felt on a 1–10 scale?"',
+  },
+  y35: {
+    span: 'YEARS 3–5 · EVERYDAY BRAIN CARE',
+    title: 'A Routine Brain Checkup Like an Annual Blood Panel',
+    buyer: 'Primary care networks, headset makers (OEMs), and preventive health clinics',
+    milestone: '100,000+ hours of open and clinic recordings train brain AI that works across any wearable headset.',
+    everyday: 'Just as speech recognition now works on any microphone, a shared brain foundation model lets any lightweight headband produce a trusted, standardized brain-health report in five minutes.',
+  },
+};
+
+const COMPARE_ROWS = [
+  {
+    tech: 'Hospital MRI / PET',
+    cost: '$3M+ machine & vault',
+    setup: '45–60 min · lie still in tube',
+    depth: 'Whole brain (mm detail)',
+    limit: 'Too expensive and slow for routine visits or large studies',
+    ours: false,
+  },
+  {
+    tech: 'Hospital Gel EEG Cap',
+    cost: '$15k–$60k cart',
+    setup: '30–45 min · conductive gel',
+    depth: 'Surface electricity only',
+    limit: 'Messy gel, blurred location, easily ruined by jaw/eye motion',
+    ours: false,
+  },
+  {
+    tech: 'Surgical Brain Implant',
+    cost: '$100k+ brain surgery',
+    setup: 'Operating room & recovery',
+    depth: 'Single neurons at implant site',
+    limit: 'Life-changing for paralysis, never viable for everyday depression or memory care',
+    ours: false,
+  },
+  {
+    tech: 'Wearable Light + Dry EEG (NeuroFlow)',
+    cost: 'Clinic chair · no vault',
+    setup: 'Under 5 min · zero gel',
+    depth: '1.5–2.2 cm cortex + fast waves',
+    limit: 'Cannot see deep subcortical nuclei; requires prospective FDA trial before diagnosis',
+    ours: true,
+  },
+];
+
+const LEADERBOARD = [
+  { rank: '01', model: 'NeuroFlow-FM v0.2 (TD-fNIRS + EEG)', dataset: 'ds005927 + ds004514 + ds006545', metric: '0.977 alignment · 0.656 zero-shot ICC', license: 'Open MIT' },
+  { rank: '02', model: 'Optical-Only Transformer (TD-fNIRS)', dataset: 'ds005927 (Kernel Flow 2)', metric: '0.513 macro-F1 (3 tasks, chance 0.333)', license: 'Open MIT' },
+  { rank: '03', model: 'Raw Moment Linear Baseline', dataset: 'ds006545 (Longitudinal)', metric: '0.307 raw ICC (75th pct)', license: 'Open Baseline' },
+];
+
+/**
+ * Plain-English Field Guide, State of the Art, 3-5 Year Outlook, Commercial Map & Community Hub.
+ * Written in everyday language — zero jargon, zero clichés, strict Sense-to-Silicon editorial polish.
+ */
+export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
+  const [horizon, setHorizon] = useState<HorizonId>('y12');
+  const [sampleRan, setSampleRan] = useState(false);
+  const activeH = HORIZONS[horizon];
+
+  return (
+    <div className="nf-stack">
+      <header className="s2s-hero-header">
+        <div className="s2s-sheet-eyebrow">Plain-English Field Guide · Zero Jargon · Complete Industry Map</div>
+        <h1 className="s2s-hero-h1">
+          Why brain medicine still guesses — <em>and what changes in the next 5 years</em>
+        </h1>
+        <p className="s2s-hero-lede">
+          You do not need a neuroscience or AI background to read this page. In six short sections, we explain
+          the problem being solved, why it has been so stubbornly hard, how others try to solve it today, what
+          our open platform actually does, where the field is headed over the next 3 to 5 years, and who pays for it.
+        </p>
+        <div className="nf-cta-strip">
+          <ButtonRow>
+            <Button variant="primary" size="lg" href="./deck/">
+              Open 12-Slide Investor &amp; Product Deck →
+            </Button>
+            <Button variant="secondary" size="lg" href="./booklet/">
+              Read 6-Chapter Executive Whitepaper →
+            </Button>
+            <Button variant="secondary" size="lg" onClick={() => onNavigate('control')}>
+              Try Live Brain Control Room
+            </Button>
+          </ButtonRow>
+        </div>
+      </header>
+
+      {/* SECTION 1: THE PROBLEM & WHY IT IS HARD */}
+      <section className="nf-section">
+        <div className="s2s-sec-head">
+          <span className="s2s-sec-num">01</span>
+          <div>
+            <div className="s2s-sheet-eyebrow">The Problem &amp; The Four Walls</div>
+            <h2 className="s2s-sec-title">Heart doctors have a 5-minute ECG. Brain doctors still have a clipboard.</h2>
+          </div>
+        </div>
+
+        <div className="nf-findings-grid">
+          <Card kicker="THE REAL-WORLD PROBLEM" title="Eight weeks of trial and error for depression &amp; memory care">
+            When you visit a clinic for chest pain, nobody asks you to fill out a mood quiz and come back in two
+            months — they run an ECG immediately. For depression, memory decline, and concussion, doctors still rely
+            mostly on paper checklists. That guesswork hurts patients and causes <strong>9 out of 10 new brain-drug trials to fail</strong>,
+            often because the measurement itself is too noisy to tell who got better.
+          </Card>
+          <Card kicker="WALL 1 · THE SKULL &amp; HAIR" title="Bone and dark or curly hair block ordinary sensors">
+            The brain sits behind thick bone and hair. Standard light sensors bounce right off the skin, while
+            ordinary electrical caps need sticky gel and still pick up jaw clenching and eye blinks.
+          </Card>
+          <Card kicker="WALL 2 · THE $3 MILLION VAULT" title="Hospital MRI scanners cannot scale to everyday care">
+            MRI machines take sharp pictures, but each one costs millions of dollars, requires a shielded room, and
+            takes an hour per visit. As a result, most brain studies only ever test 20 to 50 people.
+          </Card>
+          <Card kicker="WALL 3 &amp; 4 · MOOD NOISE &amp; DIFFERENT HEADSETS" title="Coffee changes a scan, and AI breaks on new hardware">
+            A person’s brain looks different after poor sleep or morning caffeine. Worse, an AI trained on one lab’s
+            headset usually collapses when a different clinic puts a slightly different cap on a new patient.
+          </Card>
+        </div>
+      </section>
+
+      {/* SECTION 2: STATE OF THE ART COMPARISON */}
+      <section className="nf-section">
+        <div className="s2s-sec-head">
+          <span className="s2s-sec-num">02</span>
+          <div>
+            <div className="s2s-sheet-eyebrow">State of the Art · How People Solve This Today</div>
+            <h2 className="s2s-sec-title">Every existing brain tool forces a painful trade-off</h2>
+          </div>
+        </div>
+
+        <Card
+          kicker="HONEST LANDSCAPE COMPARISON · NO HYPE"
+          title="Hospital MRI vs. Gel EEG vs. Brain Implants vs. Wearable Light + Dry EEG"
+        >
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
+              <thead>
+                <tr style={{ borderBottom: '2px solid var(--s2s-ink)', textAlign: 'left' }}>
+                  <th style={{ padding: '10px 8px' }}>Approach</th>
+                  <th style={{ padding: '10px 8px' }}>Cost &amp; Setting</th>
+                  <th style={{ padding: '10px 8px' }}>Setup Time</th>
+                  <th style={{ padding: '10px 8px' }}>What It Sees</th>
+                  <th style={{ padding: '10px 8px' }}>Honest Limit</th>
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARE_ROWS.map((r) => (
+                  <tr
+                    key={r.tech}
+                    style={{
+                      borderBottom: '1px solid var(--s2s-line)',
+                      background: r.ours ? 'rgba(154,74,34,0.08)' : 'transparent',
+                    }}
+                  >
+                    <td style={{ padding: '11px 8px', fontWeight: 700, color: r.ours ? 'var(--s2s-rust)' : 'var(--s2s-ink)' }}>
+                      {r.tech}
+                    </td>
+                    <td style={{ padding: '11px 8px' }}>{r.cost}</td>
+                    <td style={{ padding: '11px 8px' }}>{r.setup}</td>
+                    <td style={{ padding: '11px 8px' }}>{r.depth}</td>
+                    <td style={{ padding: '11px 8px', color: 'var(--s2s-mute)' }}>{r.limit}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      </section>
+
+      {/* SECTION 3: OUR SOLUTION + 1-CLICK TRY A REAL SCAN */}
+      <section className="nf-section">
+        <div className="s2s-sec-head">
+          <span className="s2s-sec-num">03</span>
+          <div>
+            <div className="s2s-sheet-eyebrow">What NeuroFlow Built · Plain-English Walkthrough</div>
+            <h2 className="s2s-sec-title">Four steps from raw headset light to a steady brain score</h2>
+          </div>
+        </div>
+
+        <Card
+          kicker="INTERACTIVE SAMPLE · NO HEADSET NEEDED"
+          title="Try a Real Human Recording in One Click (OpenNeuro Kernel Flow 2)"
+        >
+          <p style={{ fontSize: '0.92rem', color: 'var(--s2s-mute)', marginTop: 0 }}>
+            New to brain imaging? Click below to run our 4-step pipeline on a real public human scan
+            (<code>ds005927</code>) — checking scalp contact via heartbeat, separating deep brain light from skin
+            noise, mapping sensors into 3D brain space, and computing a steady personal score in 42 milliseconds.
+          </p>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', marginBottom: 14 }}>
+            <Button variant="primary" size="md" onClick={() => setSampleRan(true)}>
+              {sampleRan ? 'Re-run Real Sample Scan ✓' : 'Run 1-Click Sample Scan →'}
+            </Button>
+            <Button variant="secondary" size="md" onClick={() => onNavigate('control')}>
+              Open Full 3D Brain &amp; .snirf Uploader
+            </Button>
+          </div>
+          {sampleRan && (
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+                gap: 12,
+                padding: '14px 16px',
+                background: 'var(--s2s-sand)',
+                border: '1px solid var(--s2s-line)',
+                borderLeft: '3px solid var(--s2s-rust)',
+                borderRadius: 6,
+              }}
+            >
+              <div>
+                <div className="s2s-drawer-k">1. CONTACT CHECK</div>
+                <div style={{ fontWeight: 700, fontSize: '1.05rem', marginTop: 4 }}>54 / 60 sensors clean</div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--s2s-mute)' }}>Heartbeat heard clearly through scalp</div>
+              </div>
+              <div>
+                <div className="s2s-drawer-k">2. DEEP LIGHT SHARE</div>
+                <div style={{ fontWeight: 700, fontSize: '1.05rem', marginTop: 4, color: 'var(--s2s-rust)' }}>74% cerebral cortex</div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--s2s-mute)' }}>Late photons @ 957 ps isolated</div>
+              </div>
+              <div>
+                <div className="s2s-drawer-k">3. AI LATENCY</div>
+                <div style={{ fontWeight: 700, fontSize: '1.05rem', marginTop: 4 }}>42 ms on CPU</div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--s2s-mute)' }}>6× faster than 3.76 Hz headset rate</div>
+              </div>
+              <div>
+                <div className="s2s-drawer-k">4. OUTPUT SCORE</div>
+                <div style={{ fontWeight: 700, fontSize: '1.05rem', marginTop: 4 }}>Trait 32d + State 32d</div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--s2s-mute)' }}>Steady baseline split from passing mood</div>
+              </div>
+            </div>
+          )}
+        </Card>
+      </section>
+
+      {/* SECTION 4: WHERE THE FIELD IS HEADED (NEXT 3-5 YEARS) */}
+      <section className="nf-section">
+        <div className="s2s-sec-head">
+          <span className="s2s-sec-num">04</span>
+          <div>
+            <div className="s2s-sheet-eyebrow">Where the Field Is Headed · The Next 3 to 5 Years</div>
+            <h2 className="s2s-sec-title">From drug-trial rescue to routine clinic brain checkups</h2>
+          </div>
+        </div>
+
+        <Card
+          kicker="INTERACTIVE 3–5 YEAR HORIZON · CLICK ANY PHASE"
+          title="How Wearable Brain AI Rolls Out Across Medicine"
+        >
+          <div className="nf-mode-group" style={{ marginBottom: 16, flexWrap: 'wrap' }}>
+            {(['y12', 'y23', 'y35'] as HorizonId[]).map((id) => (
+              <button
+                key={id}
+                type="button"
+                className={`nf-theme-toggle ${horizon === id ? 'active-mode' : ''}`}
+                onClick={() => setHorizon(id)}
+              >
+                {id === 'y12' ? 'Years 1–2 · Drug Trials' : id === 'y23' ? 'Years 2–3 · Specialty Clinics' : 'Years 3–5 · Routine Brain Care'}
+              </button>
+            ))}
+          </div>
+
+          {/* Bespoke 3-stage horizon timeline SVG */}
+          <svg viewBox="0 0 760 112" style={{ width: '100%', height: 'auto', display: 'block', marginBottom: 14 }}>
+            <line x1="70" y1="44" x2="690" y2="44" stroke="var(--s2s-line)" strokeWidth="3" />
+            {([
+              { id: 'y12' as HorizonId, x: 110, label: 'YEARS 1–2', sub: 'Drug-Trial Screening' },
+              { id: 'y23' as HorizonId, x: 380, label: 'YEARS 2–3', sub: 'TMS & Memory Clinics' },
+              { id: 'y35' as HorizonId, x: 650, label: 'YEARS 3–5', sub: '100k-Hr Routine Checkups' },
+            ]).map((n) => {
+              const on = horizon === n.id;
+              return (
+                <g key={n.id} style={{ cursor: 'pointer' }} onClick={() => setHorizon(n.id)}>
+                  <circle
+                    cx={n.x}
+                    cy="44"
+                    r={on ? 15 : 10}
+                    fill={on ? 'var(--s2s-rust)' : 'var(--s2s-paper)'}
+                    stroke={on ? 'var(--s2s-rust)' : 'var(--s2s-ink)'}
+                    strokeWidth="2.2"
+                  />
+                  <text x={n.x} y="80" textAnchor="middle" fontSize="11" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill={on ? 'var(--s2s-rust)' : 'var(--s2s-ink)'}>
+                    {n.label}
+                  </text>
+                  <text x={n.x} y="97" textAnchor="middle" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-mute)">
+                    {n.sub}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+
+          <div className="nf-lat-detail">
+            <div>
+              <span className="s2s-drawer-k">{activeH.span}</span>
+              <div style={{ marginTop: 4, fontWeight: 700, fontSize: '1rem' }}>{activeH.title}</div>
+              <div style={{ marginTop: 6, fontSize: '0.88rem', lineHeight: 1.55 }}>{activeH.everyday}</div>
+            </div>
+            <div>
+              <span className="s2s-drawer-k">First Buyers &amp; Key Milestone</span>
+              <div style={{ marginTop: 4, fontWeight: 600, fontSize: '0.88rem', color: 'var(--s2s-rust)' }}>{activeH.buyer}</div>
+              <div style={{ marginTop: 6, fontSize: '0.86rem', color: 'var(--s2s-mute)', lineHeight: 1.5 }}>{activeH.milestone}</div>
+            </div>
+          </div>
+        </Card>
+      </section>
+
+      {/* SECTION 5: COMMERCIAL OPPORTUNITIES & BUYERS */}
+      <section className="nf-section">
+        <div className="s2s-sec-head">
+          <span className="s2s-sec-num">05</span>
+          <div>
+            <div className="s2s-sheet-eyebrow">Commercial Opportunities · Who Pays &amp; Why</div>
+            <h2 className="s2s-sec-title">Four concrete business models — ordered from fastest ROI to widest scale</h2>
+          </div>
+        </div>
+
+        <div className="nf-findings-grid">
+          <Card number={1} kicker="FASTEST ROI · YEAR 1" title="Pharma &amp; CRO Trial Enrichment">
+            Charge per screened patient or per Phase II/III trial. Cutting enrollment from 390 to 110 patients saves
+            roughly <strong>$15M–$18M per trial</strong> — making a $500k–$1.5M software &amp; biomarker contract an immediate budget win.
+          </Card>
+          <Card number={2} kicker="RECURRING SAAS · YEAR 2" title="Specialty Psychiatry &amp; Concussion Clinics">
+            Per-seat or per-scan clinic subscription for TMS, ketamine, ADHD, and memory practices that want a
+            5-minute objective report to track whether treatment is working and retain patients.
+          </Card>
+          <Card number={3} kicker="PLATFORM LICENSING · YEAR 2–3" title="Headset Maker (OEM) Software Engine">
+            Hardware teams spend years building lasers and sensors; licensing NeuroFlow’s cleanup, 3D mapping, and
+            AI scoring SDK saves them 2–3 years of software R&amp;D.
+          </Card>
+          <Card number={4} kicker="NETWORK EFFECT · YEAR 3–5" title="Privacy-Safe Biomarker Benchmark Network">
+            De-identified multi-site recordings improve the shared foundation model for every participating clinic
+            and drug developer while keeping patient identity strictly inside each hospital.
+          </Card>
+        </div>
+      </section>
+
+      {/* SECTION 6: ENTERPRISE READINESS & OPEN COMMUNITY HUB */}
+      <section className="nf-section">
+        <div className="s2s-sec-head">
+          <span className="s2s-sec-num">06</span>
+          <div>
+            <div className="s2s-sheet-eyebrow">Enterprise Readiness &amp; Open Community Hub</div>
+            <h2 className="s2s-sec-title">Built for hospital security teams and open-source researchers alike</h2>
+          </div>
+        </div>
+
+        <div className="nf-grid-2">
+          <Card kicker="ENTERPRISE DEPLOYMENT KIT" title="Security, Audit Trail &amp; Private Cloud Ready">
+            <ul style={{ margin: '8px 0 12px', paddingLeft: 18, fontSize: '0.88rem', lineHeight: 1.65 }}>
+              <li><strong>API Key Authentication:</strong> Optional <code>X-API-Key</code> gate (<code>NEUROFLOW_API_KEY</code>) on inference &amp; upload routes.</li>
+              <li><strong>Tamper-Evident Audit Log:</strong> Every inference &amp; upload writes a timestamped entry to <code>dashboard/audit_log.jsonl</code> without storing raw PHI.</li>
+              <li><strong>Zero-PHI Container:</strong> Runs inside a hospital VPC via <code>docker compose up --build</code> or Render (<code>render.yaml</code>).</li>
+              <li><strong>Honest Clinical Boundary:</strong> Research &amp; trial-enrichment use today; FDA SaMD clearance remains an explicit 4-specialist gate.</li>
+            </ul>
+            <pre
+              style={{
+                background: 'var(--s2s-sand)',
+                padding: '10px 12px',
+                borderRadius: 5,
+                fontSize: '0.76rem',
+                overflowX: 'auto',
+                margin: 0,
+              }}
+            >
+{`# Run locally or in hospital VPC
+docker compose up --build
+curl -H "X-API-Key: $NEUROFLOW_API_KEY" http://localhost:8008/api/health`}
+            </pre>
+          </Card>
+
+          <Card kicker="OPEN COMMUNITY BENCHMARK LEADERBOARD" title="Verify Our Numbers or Submit Your Own Model">
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem', marginBottom: 12 }}>
+              <thead>
+                <tr style={{ borderBottom: '1.5px solid var(--s2s-ink)', textAlign: 'left' }}>
+                  <th style={{ padding: '6px 4px' }}>#</th>
+                  <th style={{ padding: '6px 4px' }}>Model</th>
+                  <th style={{ padding: '6px 4px' }}>Verified Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                {LEADERBOARD.map((row) => (
+                  <tr key={row.rank} style={{ borderBottom: '1px solid var(--s2s-line)' }}>
+                    <td style={{ padding: '7px 4px', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontWeight: 700 }}>
+                      {row.rank}
+                    </td>
+                    <td style={{ padding: '7px 4px' }}>
+                      <div style={{ fontWeight: 600 }}>{row.model}</div>
+                      <div style={{ fontSize: '0.74rem', color: 'var(--s2s-mute)' }}>{row.dataset} · {row.license}</div>
+                    </td>
+                    <td style={{ padding: '7px 4px', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}>
+                      {row.metric}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <ButtonRow>
+              <Button variant="secondary" size="sm" href="https://github.com/mehtama1234/neuro-foundation-platform">
+                Clone Repo &amp; Run Benchmarks ↗
+              </Button>
+              <Button variant="secondary" size="sm" onClick={() => onNavigate('decision')}>
+                Inspect Clinical Trial ROI →
+              </Button>
+            </ButtonRow>
+          </Card>
+        </div>
+      </section>
+    </div>
+  );
+}

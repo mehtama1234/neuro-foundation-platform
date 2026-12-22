@@ -67,10 +67,10 @@ export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
         <div className="nf-cta-strip">
           <ButtonRow>
             <Button variant="primary" size="lg" href="./deck/">
-              Open 8-Slide Executive Deck →
+              Open 12-Slide Investor &amp; Product Deck →
             </Button>
             <Button variant="secondary" size="lg" href="./booklet/">
-              Open Print Whitepaper Booklet →
+              Open 6-Chapter Executive Whitepaper →
             </Button>
             <Button variant="secondary" size="lg" onClick={() => onOpenProvenance('trial_savings')}>
               How We Checked the {TRIAL_SAVINGS_MODELLED} Math

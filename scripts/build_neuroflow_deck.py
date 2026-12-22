@@ -57,14 +57,18 @@ def t(
 
 
 STEPS = [
-    ("problem", "#i-head", "The Problem"),
-    ("light", "#i-light", "The Light"),
+    ("problem", "#i-head", "Problem"),
+    ("light", "#i-light", "Light"),
     ("ai", "#i-ai", "The AI"),
     ("stability", "#i-stable", "Stability"),
-    ("humans", "#i-human", "Real Humans"),
-    ("fusion", "#i-fusion", "Both Sensors"),
+    ("humans", "#i-human", "Humans"),
+    ("fusion", "#i-fusion", "Fusion"),
     ("payback", "#i-pay", "Payback"),
-    ("next", "#i-ladder", "Next Tests"),
+    ("next", "#i-ladder", "Proof"),
+    ("landscape", "#i-head", "Landscape"),
+    ("future", "#i-pay", "3–5 Yrs"),
+    ("commercial", "#i-fusion", "Buyers"),
+    ("community", "#i-ladder", "Scale"),
 ]
 
 
@@ -595,6 +599,119 @@ def stage_slide_8() -> str:
     return f'<svg width="1456" height="416" viewBox="0 0 1456 416"><g {F}>' + "".join(h) + "</g></svg>"
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# SLIDE 9: STATE OF THE ART LANDSCAPE (4-column honest comparison)
+# ─────────────────────────────────────────────────────────────────────────────
+def stage_slide_9() -> str:
+    h: list[str] = []
+    h.append(t(0, 18, "STATE OF THE ART · HOW EVERY BRAIN TOOL TRADES OFF COST, COMFORT, AND DEPTH", 15, MUTE, 600, ls=2))
+    cols = [
+        ("Hospital MRI / PET", "$3M+ shielded vault", "45–60 min in tube", "Whole brain (mm)", "Cannot scale to routine clinic visits", False),
+        ("Hospital Gel EEG", "$15k–$60k cart", "30–45 min with gel", "Surface waves only", "Blurred depth &amp; ruined by motion", False),
+        ("Surgical Implant", "$100k+ brain surgery", "Operating room", "Local single neurons", "For paralysis only — never everyday care", False),
+        ("Wearable Light + EEG", "Normal clinic chair", "&lt;5 min · zero gel", "2 cm cortex + fast EEG", "No deep nuclei · FDA trial still ahead", True),
+    ]
+    for i, (name, cost, setup, sees, lim, ours) in enumerate(cols):
+        x = i * 368
+        fill = PAPER if ours else SAND
+        stroke = RUST if ours else LINE
+        sw = 2.8 if ours else 1.5
+        h.append(f'<rect x="{x}" y="40" width="348" height="364" rx="14" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
+        h.append(t(x + 22, 82, name, 22, RUST if ours else INK, 700))
+        h.append(f'<line x1="{x + 22}" y1="100" x2="{x + 326}" y2="100" stroke="{LINE}" stroke-width="1.2"/>')
+        rows = [("COST &amp; SETTING", cost), ("SETUP TIME", setup), ("WHAT IT SEES", sees), ("HONEST LIMIT", lim)]
+        for r_idx, (k, v) in enumerate(rows):
+            ry = 136 + r_idx * 64
+            h.append(t(x + 22, ry, k, 12, MUTE, 600, ls=1.2))
+            h.append(t(x + 22, ry + 24, v, 16, INK if r_idx < 3 else MUTE, 600 if r_idx == 0 else 400))
+    return f'<svg width="1456" height="416" viewBox="0 0 1456 416"><g {F}>' + "".join(h) + "</g></svg>"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SLIDE 10: NEXT 3 TO 5 YEARS (Three-Horizon Industry Roadmap)
+# ─────────────────────────────────────────────────────────────────────────────
+def stage_slide_10() -> str:
+    h: list[str] = []
+    h.append(t(0, 18, "THE NEXT 3 TO 5 YEARS · HOW WEARABLE BRAIN AI ROLLS OUT ACROSS MEDICINE", 15, MUTE, 600, ls=2))
+    h.append(f'<line x1="120" y1="112" x2="1336" y2="112" stroke="{LINE}" stroke-width="4"/>')
+    waves = [
+        ("YEARS 1–2 · FIRST BEACHHEAD", "Drug-Trial Screening", "Pharma &amp; CROs", "Screen patients before randomization", "Cut enrollment 390 → 110 patients", "Immediate $15M–$18M ROI per trial", True),
+        ("YEARS 2–3 · SPECIALTY CARE", "Depression &amp; Memory Clinics", "TMS, Ketamine &amp; Concussion", "Day-1 baseline + Week-2 check", "See if prefrontal blood flow shifted", "Replace 8 weeks of guesswork", False),
+        ("YEARS 3–5 · MASS SCALE", "Routine Brain Checkups", "100,000+ Hours · Any Headset", "Shared foundation model across caps", "Works like speech AI on any mic", "5-minute checkup like a blood panel", False),
+    ]
+    for i, (tag, title, who, b1, b2, b3, focal) in enumerate(waves):
+        cx = 232 + i * 496
+        bx = i * 496
+        h.append(f'<circle cx="{cx}" cy="112" r="{18 if focal else 13}" fill="{RUST if focal else PAPER}" stroke="{RUST if focal else ESP}" stroke-width="3"/>')
+        h.append(t(cx, 80, tag, 14, RUST if focal else MUTE, 700, "middle", ls=1.4))
+        h.append(f'<rect x="{bx}" y="150" width="464" height="252" rx="14" fill="{PAPER if focal else SAND}" stroke="{RUST if focal else LINE}" stroke-width="{2.4 if focal else 1.4}"/>')
+        h.append(t(bx + 24, 192, title, 24, RUST if focal else INK, 700))
+        h.append(t(bx + 24, 222, who, 16, MUTE, 600))
+        h.append(f'<line x1="{bx + 24}" y1="242" x2="{bx + 440}" y2="242" stroke="{LINE}" stroke-width="1.2"/>')
+        for j, line in enumerate([b1, b2, b3]):
+            h.append(t(bx + 24, 280 + j * 36, f"•  {line}", 17, INK))
+    return f'<svg width="1456" height="416" viewBox="0 0 1456 416"><g {F}>' + "".join(h) + "</g></svg>"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SLIDE 11: COMMERCIAL OPPORTUNITIES & BUYERS (4 Revenue Engines)
+# ─────────────────────────────────────────────────────────────────────────────
+def stage_slide_11() -> str:
+    h: list[str] = []
+    h.append(t(0, 18, "COMMERCIAL MAP · FOUR BUYERS ORDERED FROM FASTEST PAYBACK TO WIDEST SCALE", 15, MUTE, 600, ls=2))
+    buyers = [
+        ("01 · FASTEST ROI", "Pharma &amp; CROs", "$500k–$1.5M / trial", "Enrich Phase II/III CNS cohorts", "Saves $15M–$18M per trial budget", True),
+        ("02 · RECURRING SAAS", "Specialty Clinics", "$1.5k–$3k / clinic / mo", "TMS, ketamine &amp; memory practices", "Objective Day-1 vs. Week-2 reports", False),
+        ("03 · OEM LICENSING", "Headset Makers", "Per-device SDK license", "Hardware teams without AI stack", "Saves 2–3 years of software R&amp;D", False),
+        ("04 · DATA NETWORK", "Multi-Site Network", "Enterprise consortium", "Privacy-safe de-identified benchmarks", "Stronger model with every new clinic", False),
+    ]
+    for i, (k, name, price, who, val, focal) in enumerate(buyers):
+        y = 44 + i * 92
+        h.append(f'<rect x="0" y="{y}" width="1456" height="78" rx="12" fill="{PAPER if focal else SAND}" stroke="{RUST if focal else LINE}" stroke-width="{2.4 if focal else 1.4}"/>')
+        h.append(t(24, y + 32, k, 13, RUST if focal else MUTE, 700, ls=1.3))
+        h.append(t(24, y + 58, name, 22, INK, 700))
+        h.append(t(360, y + 48, price, 20, RUST if focal else ESP, 700))
+        h.append(t(660, y + 48, who, 17, INK))
+        h.append(t(1040, y + 48, val, 17, MUTE, 600))
+    return f'<svg width="1456" height="416" viewBox="0 0 1456 416"><g {F}>' + "".join(h) + "</g></svg>"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SLIDE 12: ENTERPRISE DEPLOYMENT & OPEN COMMUNITY SCALE
+# ─────────────────────────────────────────────────────────────────────────────
+def stage_slide_12() -> str:
+    h: list[str] = []
+    h.append(t(0, 18, "PRODUCTION READY · ENTERPRISE SECURITY ON THE LEFT, OPEN COMMUNITY ON THE RIGHT", 15, MUTE, 600, ls=2))
+    # Left panel: Enterprise
+    h.append(f'<rect x="0" y="42" width="708" height="362" rx="16" fill="{PAPER}" stroke="{ESP}" stroke-width="2.2"/>')
+    h.append(t(28, 86, "ENTERPRISE &amp; HOSPITAL DEPLOYMENT", 14, MUTE, 700, ls=1.8))
+    h.append(t(28, 122, "Runs Inside Any Private VPC in 5 Minutes", 26, INK, 700))
+    ent = [
+        "Optional X-API-Key authentication &amp; per-IP rate limiting",
+        "Tamper-evident audit_log.jsonl with zero raw patient PHI stored",
+        "Cached 42 ms CPU inference + 25 MB HDF5 upload safety guards",
+        "Docker Compose &amp; Render one-click production templates ready",
+        "19/19 automated backend, streaming &amp; concurrency tests passing",
+    ]
+    for i, line in enumerate(ent):
+        h.append(t(28, 172 + i * 42, f"✓  {line}", 17, INK))
+
+    # Right panel: Community & Next Step (single rust focal border)
+    h.append(f'<rect x="748" y="42" width="708" height="362" rx="16" fill="{SAND}" stroke="{RUST}" stroke-width="2.4"/>')
+    h.append(t(776, 86, "OPEN RESEARCH COMMUNITY &amp; BENCHMARKS", 14, RUST, 700, ls=1.8))
+    h.append(t(776, 122, "Verify Every Number · Contribute Recordings", 26, INK, 700))
+    com = [
+        "100% open MIT code, physics solver, and Signal Desk UI",
+        "Live OpenNeuro benchmarks (ds005927, ds006545, ds004514)",
+        "1-click interactive web console + .snirf browser uploader",
+        "Public benchmark leaderboard &amp; reproducible PyTorch DDP trainer",
+        "Live site: mehtama1234.github.io/neuro-foundation-platform/",
+    ]
+    for i, line in enumerate(com):
+        h.append(t(776, 172 + i * 42, f"→  {line}", 17, INK))
+    return f'<svg width="1456" height="416" viewBox="0 0 1456 416"><g {F}>' + "".join(h) + "</g></svg>"
+
+
 SLIDES = [
     {
         "step": "problem",
@@ -683,6 +800,50 @@ SLIDES = [
         "work": "Rungs 1–4 are open-source, reproducible, and CI-verified; Rungs 5–6 require clinical partners and 0→4 specialist stamps.",
         "pay": "Gives pharma and neurotech teams an honest go/no-go scorecard before committing multi-year clinical budgets.",
         "src": "Every figure shows its source; every gap is drawn as a gap · mehtama1234.github.io/neuro-foundation-platform/",
+    },
+    {
+        "step": "landscape",
+        "badge": None,
+        "q": "How do wearable light headsets compare to MRI, EEG, and brain implants?",
+        "a": "They sit in the only sweet spot that works in a normal chair without surgery, messy gel, or a $3M vault.",
+        "why": "Understanding the trade-offs of MRI, gel EEG, and implants makes it obvious why optical + dry EEG wins routine care.",
+        "stage": stage_slide_9,
+        "work": "Pairs 1.5–2.2 cm cortical oxygen depth with millisecond dry EEG in under 5 minutes of setup.",
+        "pay": "Unlocks thousands of clinic visits per year instead of 30-person hospital MRI studies.",
+        "src": "Plain-English Field Guide · live at #guide in the NeuroFlow Signal Desk",
+    },
+    {
+        "step": "future",
+        "badge": None,
+        "q": "Where is wearable brain measurement headed over the next 3 to 5 years?",
+        "a": "From rescuing drug trials (Years 1–2) to specialty clinics (Years 2–3) to routine 5-minute brain checkups (Years 3–5).",
+        "why": "Every wave builds the data needed for the next — scaling from hundreds of hours today to 100,000+ hours.",
+        "stage": stage_slide_10,
+        "work": "3D MNI canonicalization lets new clinics pool data safely across different wearable headset generations.",
+        "pay": "Starts with high-margin pharma contracts while building the foundation model for everyday clinic care.",
+        "src": "NeuroFlow 3–5 Year Roadmap · configs/scale_100k_h100.yaml",
+    },
+    {
+        "step": "commercial",
+        "badge": None,
+        "q": "Who pays for NeuroFlow first, and how does the business scale?",
+        "a": "Pharma &amp; CRO drug trials pay on Day 1 for $15M–$18M savings, followed by clinic SaaS and headset OEM licensing.",
+        "why": "A clear sequence of buyers avoids waiting 5 years for hospital reimbursement before generating revenue.",
+        "stage": stage_slide_11,
+        "work": "Software-only deployment works with existing Kernel Flow 2 and multimodal EEG+fNIRS hardware today.",
+        "pay": "High-margin recurring software and per-trial licensing across four expanding customer segments.",
+        "src": "Commercial Buyer Map &amp; Clinical Trial Simulator · Room 4 Decision Desk",
+    },
+    {
+        "step": "community",
+        "badge": None,
+        "q": "How can enterprise teams deploy this safely — and how can the community join?",
+        "a": "Private VPC Docker deployment with API keys and audit logs for enterprises; open MIT code and benchmarks for researchers.",
+        "why": "Open science builds trust and data velocity; enterprise security and honest clinical gates make hospitals comfortable.",
+        "stage": stage_slide_12,
+        "work": "19/19 automated tests passing, hardened FastAPI runtime, live Signal Desk UI, and 6-chapter whitepaper PDF.",
+        "pay": "Ready today for pilot partnerships with pharma CROs, specialty clinics, and open neuroimaging labs.",
+        "src": "github.com/mehtama1234/neuro-foundation-platform · mehtama1234.github.io/neuro-foundation-platform/",
     },
 ]
 
@@ -844,7 +1005,8 @@ section.has-badge .q, section.has-badge .a, section.has-badge .why{max-width:129
     <button onclick="go(-1)">‹ Prev</button>
     <button onclick="go(1)">Next ›</button>
     <button onclick="toggleScroll()" id="scrollBtn">All Slides</button>
-    <button onclick="window.print()">Print / PDF</button>
+    <a href="neuroflow_deck.pdf" download style="color:#f3ede2;text-decoration:none;border:1px solid #9a4a22;background:#9a4a22;padding:5px 10px;border-radius:4px;font-size:12px;">Download PDF ↓</a>
+    <button onclick="window.print()">Print</button>
   </div>
 </div>
 

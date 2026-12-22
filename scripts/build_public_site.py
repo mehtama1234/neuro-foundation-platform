@@ -25,17 +25,21 @@ def main() -> None:
 
     shutil.copytree(dist_dir, site_dir)
 
-    # /deck/index.html + /deck/plates/*
+    # /deck/index.html + /deck/neuroflow_deck.pdf + /deck/plates/*
     deck_dir = site_dir / "deck"
     deck_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(root / "decks" / "neuroflow_deck.html", deck_dir / "index.html")
+    if (root / "decks" / "neuroflow_deck.pdf").exists():
+        shutil.copy2(root / "decks" / "neuroflow_deck.pdf", deck_dir / "neuroflow_deck.pdf")
     if (root / "decks" / "plates").exists():
         shutil.copytree(root / "decks" / "plates", deck_dir / "plates")
 
-    # /booklet/index.html + /booklet/figures/* + /booklet/plates/*
+    # /booklet/index.html + /booklet/neuroflow_booklet.pdf + /booklet/figures/* + /booklet/plates/*
     booklet_dir = site_dir / "booklet"
     booklet_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(root / "docs" / "neuroflow_booklet.html", booklet_dir / "index.html")
+    if (root / "docs" / "neuroflow_booklet.pdf").exists():
+        shutil.copy2(root / "docs" / "neuroflow_booklet.pdf", booklet_dir / "neuroflow_booklet.pdf")
     shutil.copytree(root / "docs" / "figures", booklet_dir / "figures")
     if (root / "docs" / "plates").exists():
         shutil.copytree(root / "docs" / "plates", booklet_dir / "plates")

@@ -6,6 +6,7 @@ import asyncio
 from collections import defaultdict, deque
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import tempfile
 import threading
@@ -75,6 +76,29 @@ def _get_cached_model() -> tuple[NeuroFlowFM, bool]:
         model.eval()
         _CACHED_MODEL = (model, ckpt_loaded)
         return _CACHED_MODEL
+
+
+def _require_enterprise_key(request: Request) -> None:
+    """Enforce X-API-Key header when NEUROFLOW_API_KEY is configured for enterprise VPC deployments."""
+    expected = os.environ.get("NEUROFLOW_API_KEY", "").strip()
+    if not expected:
+        return
+    provided = (request.headers.get("x-api-key") or "").strip()
+    if provided != expected:
+        raise HTTPException(status_code=401, detail="Missing or invalid X-API-Key header.")
+
+
+def _write_audit_event(action: str, client_ip: str, meta: dict[str, Any] | None = None) -> None:
+    """Append a zero-PHI audit trail record for enterprise compliance."""
+    record = {
+        "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "action": action,
+        "client_ip": client_ip,
+        "meta": meta or {},
+    }
+    DASH_DIR.mkdir(parents=True, exist_ok=True)
+    with (DASH_DIR / "audit_log.jsonl").open("a", encoding="utf-8") as f:
+        f.write(json.dumps(record) + "\n")
 
 
 def _check_rate_limit(client_ip: str, limit: int = 60, window_sec: float = 60.0) -> None:
@@ -216,7 +240,42 @@ def create_app():
 
     @app.get("/api/health")
     def health():
-        return {"status": "ok", "service": "neuroflow-signal-desk", "version": "0.2.0"}
+        return {
+            "status": "ok",
+            "service": "neuroflow-signal-desk",
+            "version": "1.1.0",
+            "enterprise_auth_enabled": bool(os.environ.get("NEUROFLOW_API_KEY", "").strip()),
+        }
+
+    @app.get("/api/community/leaderboard")
+    def community_leaderboard():
+        return {
+            "schema_version": "1.0.0",
+            "entries": [
+                {
+                    "rank": 1,
+                    "model": "NeuroFlow-FM v0.2 (TD-fNIRS + EEG)",
+                    "datasets": ["ds005927", "ds004514", "ds006545"],
+                    "zero_shot_alignment": 0.9772,
+                    "zero_shot_icc_p75": 0.656,
+                    "license": "MIT",
+                },
+                {
+                    "rank": 2,
+                    "model": "Optical-Only Transformer (TD-fNIRS)",
+                    "datasets": ["ds005927"],
+                    "macro_f1": 0.513,
+                    "license": "MIT",
+                },
+                {
+                    "rank": 3,
+                    "model": "Raw Optical Moment Baseline",
+                    "datasets": ["ds006545"],
+                    "zero_shot_icc_p75": 0.307,
+                    "license": "Open Baseline",
+                },
+            ],
+        }
 
     @app.get("/api/telemetry")
     def telemetry():
@@ -273,6 +332,7 @@ def create_app():
 
     @app.post("/api/infer/snirf")
     async def infer_snirf_endpoint(request: Request, file: UploadFile = File(...)):
+        _require_enterprise_key(request)
         client_ip = request.client.host if request.client else "unknown"
         _check_rate_limit(f"snirf:{client_ip}", limit=30, window_sec=60.0)
         raw = await file.read()
@@ -287,6 +347,7 @@ def create_app():
         try:
             report = infer_snirf_file(tmp_path)
             report["filename"] = file.filename or "upload.snirf"
+            _write_audit_event("infer_snirf", client_ip, {"bytes": len(raw), "n_frames": report.get("n_frames")})
             return report
         finally:
             tmp_path.unlink(missing_ok=True)

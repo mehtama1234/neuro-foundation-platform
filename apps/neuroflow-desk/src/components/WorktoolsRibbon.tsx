@@ -148,14 +148,14 @@ export function WorktoolsRibbon({ onNavigate }: WorktoolsRibbonProps) {
             <line x1="13" y1="19" x2="13" y2="22" stroke="var(--s2s-ink)" strokeWidth="1.4" />
           </svg>
           <span style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.7rem', color: 'var(--s2s-mute)', fontWeight: 600 }}>
-            8 SLIDES · PDF
+            12 SLIDES · PDF
           </span>
         </div>
         <div style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--s2s-ink)' }}>
-          Executive Deck &amp; Booklet ↗
+          Investor Deck &amp; Whitepaper ↗
         </div>
         <div style={{ fontSize: '0.8rem', color: 'var(--s2s-mute)', lineHeight: 1.45 }}>
-          Hand-crafted 1600×900 SVG briefing deck &amp; print-ready technical whitepaper.
+          Hand-crafted 12-slide SVG briefing deck &amp; 6-chapter executive whitepaper PDF.
         </div>
       </a>
     </section>
