@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Button, ButtonRow, Card } from '@mehtama1234/signal-desk-ui';
+import { FiveYearHorizonPlate } from './FiveYearHorizonPlate';
+import { FourToolsLandscapePlate } from './FourToolsLandscapePlate';
 import type { RoomId } from './StoryRoom';
 
 export interface FieldGuideRoomProps {
@@ -130,22 +132,54 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
 
         <div className="nf-findings-grid">
           <Card kicker="THE REAL-WORLD PROBLEM" title="Eight weeks of trial and error for depression &amp; memory care">
-            When you visit a clinic for chest pain, nobody asks you to fill out a mood quiz and come back in two
-            months — they run an ECG immediately. For depression, memory decline, and concussion, doctors still rely
-            mostly on paper checklists. That guesswork hurts patients and causes <strong>9 out of 10 new brain-drug trials to fail</strong>,
-            often because the measurement itself is too noisy to tell who got better.
+            <div className="nf-wall-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--s2s-rust)" strokeWidth="1.9">
+                <path d="M3 12h4l2.5-6 4 12 2.5-6H21" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+            <div>
+              When you visit a clinic for chest pain, nobody asks you to fill out a mood quiz and come back in two
+              months — they run an ECG immediately. For depression, memory decline, and concussion, doctors still rely
+              mostly on paper checklists. That guesswork hurts patients and causes <strong>9 out of 10 new brain-drug trials to fail</strong>,
+              often because the measurement itself is too noisy to tell who got better.
+            </div>
           </Card>
           <Card kicker="WALL 1 · THE SKULL &amp; HAIR" title="Bone and dark or curly hair block ordinary sensors">
-            The brain sits behind thick bone and hair. Standard light sensors bounce right off the skin, while
-            ordinary electrical caps need sticky gel and still pick up jaw clenching and eye blinks.
+            <div className="nf-wall-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--s2s-ink)" strokeWidth="1.8">
+                <path d="M4 18c2-5 6-8 8-8s6 3 8 8" strokeLinecap="round" />
+                <path d="M7 7c1.5-2 3.5-3 5-3s3.5 1 5 3" strokeDasharray="3 2" />
+              </svg>
+            </div>
+            <div>
+              The brain sits behind thick bone and hair. Standard light sensors bounce right off the skin, while
+              ordinary electrical caps need sticky gel and still pick up jaw clenching and eye blinks.
+            </div>
           </Card>
           <Card kicker="WALL 2 · THE $3 MILLION VAULT" title="Hospital MRI scanners cannot scale to everyday care">
-            MRI machines take sharp pictures, but each one costs millions of dollars, requires a shielded room, and
-            takes an hour per visit. As a result, most brain studies only ever test 20 to 50 people.
+            <div className="nf-wall-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--s2s-ink)" strokeWidth="1.8">
+                <circle cx="12" cy="12" r="8" />
+                <circle cx="12" cy="12" r="3.5" />
+                <line x1="4" y1="20" x2="20" y2="20" />
+              </svg>
+            </div>
+            <div>
+              MRI machines take sharp pictures, but each one costs millions of dollars, requires a shielded room, and
+              takes an hour per visit. As a result, most brain studies only ever test 20 to 50 people.
+            </div>
           </Card>
           <Card kicker="WALL 3 &amp; 4 · MOOD NOISE &amp; DIFFERENT HEADSETS" title="Coffee changes a scan, and AI breaks on new hardware">
-            A person’s brain looks different after poor sleep or morning caffeine. Worse, an AI trained on one lab’s
-            headset usually collapses when a different clinic puts a slightly different cap on a new patient.
+            <div className="nf-wall-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--s2s-ink)" strokeWidth="1.8">
+                <path d="M3 16q4-8 8 0t10-4" strokeLinecap="round" />
+                <line x1="3" y1="8" x2="21" y2="8" strokeDasharray="3 3" />
+              </svg>
+            </div>
+            <div>
+              A person’s brain looks different after poor sleep or morning caffeine. Worse, an AI trained on one lab’s
+              headset usually collapses when a different clinic puts a slightly different cap on a new patient.
+            </div>
           </Card>
         </div>
       </section>
@@ -159,6 +193,8 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
             <h2 className="s2s-sec-title">Every existing brain tool forces a painful trade-off</h2>
           </div>
         </div>
+
+        <FourToolsLandscapePlate />
 
         <Card
           kicker="HONEST LANDSCAPE COMPARISON · NO HYPE"
@@ -274,6 +310,8 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
           </div>
         </div>
 
+        <FiveYearHorizonPlate />
+
         <Card
           kicker="INTERACTIVE 3–5 YEAR HORIZON · CLICK ANY PHASE"
           title="How Wearable Brain AI Rolls Out Across Medicine"
@@ -346,7 +384,71 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
           </div>
         </div>
 
-        <div className="nf-findings-grid">
+        <Card
+          kicker="BESPOKE VALUE-FLOW DIAGRAM · ONE SHARED AI CORE, FOUR REVENUE ENGINES"
+          title="How Commercial Pilots Compound into a Multi-Site Brain Foundation Model"
+        >
+          <svg
+            viewBox="0 0 760 176"
+            style={{ width: '100%', height: 'auto', display: 'block' }}
+            role="img"
+            aria-label="Diagram showing how one shared NeuroFlow 3D MNI AI core powers Pharma CROs, Specialty Clinics, Headset OEMs, and a Privacy-Safe Benchmark Network"
+          >
+            {/* Left Core Hub */}
+            <rect x="16" y="34" width="186" height="108" rx="10" fill="var(--s2s-ink)" />
+            <text x="109" y="72" textAnchor="middle" fontSize="10" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-sand)" fontWeight="600">
+              SHARED AI ENGINE
+            </text>
+            <text x="109" y="96" textAnchor="middle" fontSize="13" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-paper)" fontWeight="700">
+              NeuroFlow-FM
+            </text>
+            <text x="109" y="116" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-sand)">
+              42 ms CPU · 3D MNI
+            </text>
+
+            {/* Four Buyer Lanes */}
+            {[
+              { y: 12, k: '01 · YEAR 1 BEACHHEAD', name: 'Pharma & CRO Drug Trials', val: '$500k–$1.5M / trial', focal: true },
+              { y: 54, k: '02 · RECURRING SAAS', name: 'TMS & Memory Clinics', val: '$1.5k–$3k / mo', focal: false },
+              { y: 96, k: '03 · OEM LICENSING', name: 'Wearable Headset Makers', val: 'Per-device SDK fee', focal: false },
+              { y: 138, k: '04 · NETWORK MOAT', name: 'De-Identified Network', val: 'Compounding accuracy', focal: false },
+            ].map((b) => {
+              const cy = b.y + 15;
+              return (
+                <g key={b.k}>
+                  <path
+                    d={`M 202 88 C 242 88, 246 ${cy}, 286 ${cy}`}
+                    fill="none"
+                    stroke={b.focal ? 'var(--s2s-rust)' : 'var(--s2s-ink)'}
+                    strokeWidth={b.focal ? 2.4 : 1.3}
+                    strokeDasharray={b.focal ? undefined : '4 3'}
+                  />
+                  <rect
+                    x="286"
+                    y={b.y}
+                    width="458"
+                    height="30"
+                    rx="5"
+                    fill={b.focal ? 'rgba(154,74,34,0.12)' : 'var(--s2s-sand)'}
+                    stroke={b.focal ? 'var(--s2s-rust)' : 'var(--s2s-line)'}
+                    strokeWidth={b.focal ? 1.8 : 1.1}
+                  />
+                  <text x="298" y={b.y + 19} fontSize="10" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill={b.focal ? 'var(--s2s-rust)' : 'var(--s2s-mute)'}>
+                    {b.k}
+                  </text>
+                  <text x="458" y={b.y + 19} fontSize="11" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill="var(--s2s-ink)">
+                    {b.name}
+                  </text>
+                  <text x="732" y={b.y + 19} textAnchor="end" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill={b.focal ? 'var(--s2s-rust)' : 'var(--s2s-mute)'}>
+                    {b.val}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </Card>
+
+        <div className="nf-findings-grid" style={{ marginTop: 18 }}>
           <Card number={1} kicker="FASTEST ROI · YEAR 1" title="Pharma &amp; CRO Trial Enrichment">
             Charge per screened patient or per Phase II/III trial. Cutting enrollment from 390 to 110 patients saves
             roughly <strong>$15M–$18M per trial</strong> — making a $500k–$1.5M software &amp; biomarker contract an immediate budget win.

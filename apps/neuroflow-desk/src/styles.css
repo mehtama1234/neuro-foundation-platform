@@ -1255,3 +1255,33 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Sense-to-Silicon Archival Monograph Polish (v24) */
+[data-theme='light'] body,
+:root:not([data-theme='dark']) body {
+  background-image:
+    radial-gradient(rgba(33, 26, 22, 0.035) 0.6px, transparent 0.6px);
+  background-size: 18px 18px;
+}
+
+.s2s-hero-h1 {
+  font-feature-settings: "kern" 1, "liga" 1, "opsz" 1;
+  text-wrap: balance;
+}
+
+.s2s-sec-title {
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-wrap: balance;
+}
+
+.nf-wall-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--s2s-sand);
+  border: 1px solid var(--s2s-hair-2);
+  margin-bottom: 10px;
+}
