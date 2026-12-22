@@ -69,6 +69,9 @@ export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
             <Button variant="primary" size="lg" href="./deck/">
               Open 12-Slide Investor &amp; Product Deck →
             </Button>
+            <Button variant="secondary" size="lg" href="./architecture-deck/">
+              Open 8-Slide Architecture Deck →
+            </Button>
             <Button variant="secondary" size="lg" href="./booklet/">
               Open 6-Chapter Executive Whitepaper →
             </Button>

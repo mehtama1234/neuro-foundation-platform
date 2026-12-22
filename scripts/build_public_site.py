@@ -34,6 +34,14 @@ def main() -> None:
     if (root / "decks" / "plates").exists():
         shutil.copytree(root / "decks" / "plates", deck_dir / "plates")
 
+    # /architecture-deck/index.html + /architecture-deck/neuroflow_architecture_deck.pdf
+    arch_dir = site_dir / "architecture-deck"
+    arch_dir.mkdir(parents=True, exist_ok=True)
+    if (root / "decks" / "neuroflow_architecture_deck.html").exists():
+        shutil.copy2(root / "decks" / "neuroflow_architecture_deck.html", arch_dir / "index.html")
+    if (root / "decks" / "neuroflow_architecture_deck.pdf").exists():
+        shutil.copy2(root / "decks" / "neuroflow_architecture_deck.pdf", arch_dir / "neuroflow_architecture_deck.pdf")
+
     # /booklet/index.html + /booklet/neuroflow_booklet.pdf + /booklet/figures/* + /booklet/plates/*
     booklet_dir = site_dir / "booklet"
     booklet_dir.mkdir(parents=True, exist_ok=True)

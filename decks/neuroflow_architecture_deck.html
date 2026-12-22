@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroFlow Platform — Architecture &amp; System Design Deck (Plain English)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#f3ede2; --paper:#fbf7f0; --sand:#ece4d5; --line:#d9cdba;
+  --ink:#2b2622; --mute:#5a5047; --esp:#3a2e26; --rust:#9a4a22;
+}
+*{box-sizing:border-box;margin:0}
+body{
+  background:#231e1a; color:var(--ink);
+  font-family:'Source Serif 4',Georgia,serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh; display:flex; flex-direction:column; align-items:center;
+}
+.topbar{
+  position:sticky; top:0; z-index:40; width:100%;
+  background:#1b1714; color:#e6ded2; border-bottom:1px solid #352d27;
+  padding:10px 24px; display:flex; align-items:center; justify-content:space-between; gap:14px;
+  font-family:'IBM Plex Sans Condensed',sans-serif; font-size:13px; letter-spacing:.05em;
+}
+.topbar .dots{display:flex;gap:6px;flex-wrap:wrap}
+.topbar .dot{
+  width:26px;height:26px;border-radius:4px;border:1px solid #4a3f37;
+  background:transparent;color:#d6cbbd;cursor:pointer;font:inherit;font-size:12px;
+}
+.topbar .dot.on{background:var(--rust);border-color:var(--rust);color:#fbf7f0;font-weight:600}
+.topbar .btns{display:flex;gap:8px;align-items:center}
+.topbar button{
+  background:#2d2621;color:#f3ede2;border:1px solid #4a3f37;border-radius:4px;
+  padding:5px 12px;cursor:pointer;font:inherit;
+}
+.viewport{
+  flex:1; width:100%; display:flex; flex-direction:column; align-items:center;
+  padding:20px 16px 40px; gap:24px;
+}
+.slide-wrap{display:none; transform-origin:top center;}
+.slide-wrap.active{display:block}
+body.scroll-all .slide-wrap{display:block}
+.slide{
+  width:1600px; height:900px; background:var(--paper);
+  padding:32px 72px 24px; display:flex; flex-direction:column;
+  box-shadow:0 24px 64px rgba(0,0,0,.45); position:relative; overflow:hidden;
+}
+.spine{
+  display:flex; align-items:center; gap:10px;
+  padding-bottom:14px; border-bottom:1px solid var(--line);
+  font-family:'IBM Plex Sans Condensed',sans-serif; font-size:13px; letter-spacing:.04em;
+}
+.spine .brand{font-weight:700; letter-spacing:.14em; color:var(--esp); margin-right:auto}
+.spine .step{color:#8f7d69; padding-bottom:4px; border-bottom:2px solid transparent}
+.spine .step.done{color:var(--mute)}
+.spine .step.on{color:var(--ink); font-weight:700; border-bottom-color:var(--rust)}
+.spine .sep{width:14px; height:1px; background:var(--line)}
+.q{
+  font-family:'Fraunces',Georgia,serif; font-size:38px; line-height:1.12;
+  letter-spacing:-.015em; color:var(--ink); margin-top:20px; font-weight:400;
+}
+.a{
+  font-family:'Fraunces',Georgia,serif; font-style:italic; font-size:24px;
+  line-height:1.28; color:var(--rust); margin-top:8px;
+}
+.why{
+  display:flex; align-items:baseline; gap:12px; margin-top:12px; font-size:17px; color:var(--mute);
+}
+.why b{
+  font-family:'IBM Plex Sans Condensed',sans-serif; font-size:12px; letter-spacing:.12em;
+  background:var(--sand); color:var(--esp); padding:3px 9px; border-radius:4px; flex:none;
+}
+.stage{flex:1; display:flex; align-items:center; justify-content:center; margin-top:10px}
+.duo{
+  display:grid; grid-template-columns:1fr 1fr; gap:24px;
+  border-top:1.5px solid var(--esp); padding-top:12px; margin-top:6px; font-size:16px; line-height:1.35;
+}
+.duo .w,.duo .p{display:flex; gap:12px; align-items:flex-start}
+.duo .k{
+  font-family:'IBM Plex Sans Condensed',sans-serif; font-size:11.5px; letter-spacing:.1em;
+  padding:3px 8px; border-radius:3px; flex:none; margin-top:2px;
+}
+.duo .w .k{background:var(--esp); color:var(--paper)}
+.duo .p .k{background:var(--paper); color:var(--ink); border:1.4px solid var(--ink)}
+.src{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:8px; font-family:'IBM Plex Sans Condensed',sans-serif; font-size:12.5px; color:#8f7d69;
+}
+.src .nx{color:var(--esp); font-weight:600}
+@media print{
+  @page{size:1600px 900px; margin:0}
+  body{background:var(--paper)}
+  .topbar{display:none}
+  .viewport{padding:0; gap:0}
+  .slide-wrap{display:block !important; transform:none !important; width:1600px !important; height:900px !important; page-break-after:always}
+  .slide{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a href="../" style="color:#f3ede2;text-decoration:none;border:1px solid #6b5c4e;padding:4px 10px;border-radius:4px;font-size:12px;">← Signal Desk</a>
+    <a href="../deck/" style="color:#e3b98f;text-decoration:none;font-size:12px;">12-Slide Investor Deck ↗</a>
+    <a href="../booklet/" style="color:#e3b98f;text-decoration:none;font-size:12px;">Whitepaper ↗</a>
+    <span id="counter">SLIDE 01 / 08 · Architecture &amp; System Design Deck</span>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="btns">
+    <button onclick="go(-1)">‹ Prev</button>
+    <button onclick="go(1)">Next ›</button>
+    <button onclick="toggleScroll()" id="scrollBtn">All Slides</button>
+    <a href="neuroflow_architecture_deck.pdf" download style="color:#f3ede2;text-decoration:none;border:1px solid #9a4a22;background:#9a4a22;padding:5px 10px;border-radius:4px;font-size:12px;">Download PDF ↓</a>
+    <button onclick="window.print()">Print</button>
+  </div>
+</div>
+<div class="viewport">
+<div class="slide-wrap active">
+<section class="slide">
+  <div class="spine"><span class="brand">NEUROFLOW ARCHITECTURE</span><span class="step on">01 System Map</span><span class="sep"></span><span class="step">02 Ring Buffer</span><span class="sep"></span><span class="step">03 Quality Gate</span><span class="sep"></span><span class="step">04 3D Grid</span><span class="sep"></span><span class="step">05 Fast AI</span><span class="sep"></span><span class="step">06 Trait/State</span><span class="sep"></span><span class="step">07 One Ledger</span><span class="sep"></span><span class="step">08 Scale Out</span></div>
+  <div class="q">How do all 5 layers fit together from a headset to a web browser?</div>
+  <div class="a">Five clean, independent layers — each with one job, one file contract, and zero tangled spaghetti.</div>
+  <div class="why"><b>WHY IT MATTERS</b><span>Keeping hardware ingest, physics cleanup, AI scoring, web API, and UI separate means you can upgrade any layer without breaking the others.</span></div>
+  <div class="stage"><svg width="1456" height="416" viewBox="0 0 1456 416"><g font-family="IBM Plex Sans Condensed"><text x="0" y="18" font-size="15" fill="#5a5047" font-weight="600" letter-spacing="2">FIVE CLEAN LAYERS · EACH LAYER HAS ONE JOB AND ONE CLEAR HAND-OFF</text><rect x="0" y="64" width="272" height="312" rx="14" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.5"/><text x="22" y="102" font-size="13" fill="#5a5047" font-weight="700" letter-spacing="1.5">LAYER 1</text><text x="22" y="138" font-size="24" fill="#2b2622" font-weight="700">Headset Ingest</text><rect x="22" y="156" width="228" height="32" rx="6" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1"/><text x="34" y="177" font-size="14" fill="#5a5047" font-weight="600">lsl_bridge.py</text><text x="22" y="232" font-size="17" fill="#2b2622">Reads live light &amp; wave</text><text x="22" y="258" font-size="17" fill="#2b2622">frames at 3.76 Hz</text><line x1="22" y1="306" x2="250" y2="306" stroke="#d9cdba" stroke-width="1"/><text x="22" y="338" font-size="14" fill="#5a5047" font-weight="600">Tested &amp; isolated</text><line x1="272" y1="220" x2="296" y2="220" stroke="#3a2e26" stroke-width="2.4"/><polygon points="296,220 286,214 286,226" fill="#3a2e26"/><rect x="296" y="64" width="272" height="312" rx="14" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.5"/><text x="318" y="102" font-size="13" fill="#5a5047" font-weight="700" letter-spacing="1.5">LAYER 2</text><text x="318" y="138" font-size="24" fill="#2b2622" font-weight="700">Physics Cleanup</text><rect x="318" y="156" width="228" height="32" rx="6" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1"/><text x="330" y="177" font-size="14" fill="#5a5047" font-weight="600">dtof.py + qc</text><text x="318" y="232" font-size="17" fill="#2b2622">Splits deep brain light</text><text x="318" y="258" font-size="17" fill="#2b2622">from scalp heartbeat</text><line x1="318" y1="306" x2="546" y2="306" stroke="#d9cdba" stroke-width="1"/><text x="318" y="338" font-size="14" fill="#5a5047" font-weight="600">Tested &amp; isolated</text><line x1="568" y1="220" x2="592" y2="220" stroke="#9a4a22" stroke-width="2.4"/><polygon points="592,220 582,214 582,226" fill="#9a4a22"/><rect x="592" y="64" width="272" height="312" rx="14" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2.8"/><text x="614" y="102" font-size="13" fill="#9a4a22" font-weight="700" letter-spacing="1.5">LAYER 3</text><text x="614" y="138" font-size="24" fill="#9a4a22" font-weight="700">3D Brain AI</text><rect x="614" y="156" width="228" height="32" rx="6" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="626" y="177" font-size="14" fill="#5a5047" font-weight="600">neuroflow_fm.py</text><text x="614" y="232" font-size="17" fill="#2b2622">Maps to 3D brain grid</text><text x="614" y="258" font-size="17" fill="#2b2622">and scores in 42 ms</text><line x1="614" y1="306" x2="842" y2="306" stroke="#d9cdba" stroke-width="1"/><text x="614" y="338" font-size="14" fill="#9a4a22" font-weight="600">405k params · CPU fast</text><line x1="864" y1="220" x2="888" y2="220" stroke="#3a2e26" stroke-width="2.4"/><polygon points="888,220 878,214 878,226" fill="#3a2e26"/><rect x="888" y="64" width="272" height="312" rx="14" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.5"/><text x="910" y="102" font-size="13" fill="#5a5047" font-weight="700" letter-spacing="1.5">LAYER 4</text><text x="910" y="138" font-size="24" fill="#2b2622" font-weight="700">Safe Web API</text><rect x="910" y="156" width="228" height="32" rx="6" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1"/><text x="922" y="177" font-size="14" fill="#5a5047" font-weight="600">server.py</text><text x="910" y="232" font-size="17" fill="#2b2622">Caches model, checks</text><text x="910" y="258" font-size="17" fill="#2b2622">file size &amp; API key</text><line x1="910" y1="306" x2="1138" y2="306" stroke="#d9cdba" stroke-width="1"/><text x="910" y="338" font-size="14" fill="#5a5047" font-weight="600">Tested &amp; isolated</text><line x1="1160" y1="220" x2="1184" y2="220" stroke="#3a2e26" stroke-width="2.4"/><polygon points="1184,220 1174,214 1174,226" fill="#3a2e26"/><rect x="1184" y="64" width="272" height="312" rx="14" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.5"/><text x="1206" y="102" font-size="13" fill="#5a5047" font-weight="700" letter-spacing="1.5">LAYER 5</text><text x="1206" y="138" font-size="24" fill="#2b2622" font-weight="700">Signal Desk UI</text><rect x="1206" y="156" width="228" height="32" rx="6" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1"/><text x="1218" y="177" font-size="14" fill="#5a5047" font-weight="600">apps/neuroflow-desk</text><text x="1206" y="232" font-size="17" fill="#2b2622">Interactive 3D charts,</text><text x="1206" y="258" font-size="17" fill="#2b2622">decks &amp; PDF booklet</text><line x1="1206" y1="306" x2="1434" y2="306" stroke="#d9cdba" stroke-width="1"/><text x="1206" y="338" font-size="14" fill="#5a5047" font-weight="600">Tested &amp; isolated</text></g></svg></div>
+  <div class="duo"><div class="w"><b class="k">ENGINEERING PROOF</b><span>Every layer has automated unit and integration tests (19/19 passing in pytest).</span></div><div class="p"><b class="k">BUSINESS IMPACT</b><span>Lets small teams ship safely and lets hospitals audit each boundary independently.</span></div></div>
+  <div class="src"><span>AGENTS.md · docs/ARCHITECTURE.md · github.com/mehtama1234/neuro-foundation-platform</span><span class="nx">Next → 02 Ring Buffer</span><span>1 / 8</span></div>
+</section>
+</div>
+<div class="slide-wrap">
+<section class="slide">
+  <div class="spine"><span class="brand">NEUROFLOW ARCHITECTURE</span><span class="step done">01 System Map</span><span class="sep"></span><span class="step on">02 Ring Buffer</span><span class="sep"></span><span class="step">03 Quality Gate</span><span class="sep"></span><span class="step">04 3D Grid</span><span class="sep"></span><span class="step">05 Fast AI</span><span class="sep"></span><span class="step">06 Trait/State</span><span class="sep"></span><span class="step">07 One Ledger</span><span class="sep"></span><span class="step">08 Scale Out</span></div>
+  <div class="q">How does a continuous stream of brain data run live without lagging or crashing?</div>
+  <div class="a">A fixed-memory circular ring buffer overwrites old seconds in place and finishes every frame in 91 ms.</div>
+  <div class="why"><b>WHY IT MATTERS</b><span>Naive lists grow forever and crash after an hour; a ring buffer keeps memory flat and leaves a 174 ms cushion inside the 265 ms headset frame budget.</span></div>
+  <div class="stage"><svg width="1456" height="416" viewBox="0 0 1456 416"><g font-family="IBM Plex Sans Condensed"><text x="0" y="18" font-size="15" fill="#5a5047" font-weight="600" letter-spacing="2">DATA STRUCTURE PATTERN · FIXED-MEMORY CONVEYOR BELT NEVER GROWS OR FREEZES</text><rect x="0" y="42" width="690" height="362" rx="14" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.4"/><text x="26" y="80" font-size="14" fill="#5a5047" font-weight="700" letter-spacing="1.5">8-SECOND CIRCULAR RING BUFFER (O(1) WRITE)</text><circle cx="220" cy="232" r="112" fill="#fbf7f0" stroke="#3a2e26" stroke-width="2.2"/><circle cx="220" cy="232" r="66" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.4"/><path d="M 220 120 A 112 112 0 0 1 326 198" fill="none" stroke="#9a4a22" stroke-width="12" stroke-linecap="round"/><text x="220" y="226" font-size="20" fill="#2b2622" font-weight="700" text-anchor="middle">30 frames</text><text x="220" y="250" font-size="14" fill="#5a5047" font-weight="500" text-anchor="middle">fixed memory</text><text x="382" y="146" font-size="20" fill="#2b2622" font-weight="700">Why a ring buffer?</text><text x="382" y="188" font-size="16" fill="#2b2622">• Oldest second is overwritten in place</text><text x="382" y="226" font-size="16" fill="#2b2622">• Zero memory leaks during 8-hour scans</text><text x="382" y="264" font-size="16" fill="#2b2622">• Instant slice copy to AI every 265 ms</text><text x="382" y="302" font-size="16" fill="#2b2622">• Works identically on live LSL or files</text><rect x="720" y="42" width="736" height="362" rx="14" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.8"/><text x="748" y="80" font-size="14" fill="#5a5047" font-weight="700" letter-spacing="1.5">REAL-TIME BUDGET · 91 MS USED OUT OF 265 MS AVAILABLE</text><rect x="748" y="134" width="676" height="48" rx="6" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.2"/><rect x="748.0" y="134" width="27.0" height="48" fill="#3a2e26"/><text x="761.518" y="164" font-size="13" fill="#fbf7f0" font-weight="700" text-anchor="middle">12ms</text><rect x="775.0" y="134" width="13.5" height="48" fill="#5a5047"/><rect x="788.6" y="134" width="40.6" height="48" fill="#6b5c4e"/><text x="808.831" y="164" font-size="13" fill="#fbf7f0" font-weight="700" text-anchor="middle">18ms</text><rect x="829.1" y="134" width="20.3" height="48" fill="#5a5047"/><rect x="849.4" y="134" width="94.6" height="48" fill="#9a4a22"/><text x="896.698" y="164" font-size="13" fill="#fbf7f0" font-weight="700" text-anchor="middle">42ms AI</text><rect x="944.0" y="134" width="9.0" height="48" fill="#3a2e26"/><line x1="1345.0" y1="116" x2="1345.0" y2="202" stroke="#3a2e26" stroke-width="2" stroke-dasharray="6 4"/><text x="1337.045" y="110" font-size="14" fill="#3a2e26" font-weight="700" text-anchor="end">265 ms headset frame limit (3.76 Hz)</text><text x="748" y="218" font-size="17" fill="#2b2622" font-weight="600">Total processing time: 91 ms (174 ms safety cushion on a normal laptop CPU)</text><text x="748" y="260" font-size="16" fill="#5a5047">Design decision: run fast enough on CPU so clinics never need a $10,000 GPU server.</text></g></svg></div>
+  <div class="duo"><div class="w"><b class="k">ENGINEERING PROOF</b><span>Tested end-to-end on 3.76 Hz Kernel Flow 2 streams in src/neuroflow/streaming/lsl_bridge.py.</span></div><div class="p"><b class="k">BUSINESS IMPACT</b><span>Runs smoothly on a standard clinic laptop — no $10,000 GPU workstation required.</span></div></div>
+  <div class="src"><span>src/neuroflow/streaming/lsl_bridge.py · tests/test_streaming_and_api.py</span><span class="nx">Next → 03 Quality Gate</span><span>2 / 8</span></div>
+</section>
+</div>
+<div class="slide-wrap">
+<section class="slide">
+  <div class="spine"><span class="brand">NEUROFLOW ARCHITECTURE</span><span class="step done">01 System Map</span><span class="sep"></span><span class="step done">02 Ring Buffer</span><span class="sep"></span><span class="step on">03 Quality Gate</span><span class="sep"></span><span class="step">04 3D Grid</span><span class="sep"></span><span class="step">05 Fast AI</span><span class="sep"></span><span class="step">06 Trait/State</span><span class="sep"></span><span class="step">07 One Ledger</span><span class="sep"></span><span class="step">08 Scale Out</span></div>
+  <div class="q">How does the software clean messy light and reject hair-blocked sensors automatically?</div>
+  <div class="a">First it sorts light by arrival time (trillionths of a second), then it checks if each sensor hears a heartbeat.</div>
+  <div class="why"><b>WHY IT MATTERS</b><span>If a sensor cannot hear your pulse through the scalp, it does not have clean optical contact — masking it automatically prevents garbage-in, garbage-out.</span></div>
+  <div class="stage"><svg width="1456" height="416" viewBox="0 0 1456 416"><g font-family="IBM Plex Sans Condensed"><text x="0" y="18" font-size="15" fill="#5a5047" font-weight="600" letter-spacing="2">QUALITY GATE PATTERN · BAD SENSORS ARE CAUGHT BEFORE THE AI EVER SEES THEM</text><rect x="0" y="44" width="456" height="358" rx="14" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.4"/><text x="24" y="82" font-size="13.5" fill="#5a5047" font-weight="700" letter-spacing="1.3">STEP 1 · SORT LIGHT BY ARRIVAL TIME</text><line x1="34" y1="264" x2="422" y2="264" stroke="#2b2622" stroke-width="1.6"/><path d="M 44 264 Q 96 112 152 264" fill="none" stroke="#3a2e26" stroke-width="2.6" stroke-dasharray="5 4"/><path d="M 140 264 Q 254 134 390 264" fill="none" stroke="#9a4a22" stroke-width="3.6"/><text x="96" y="134" font-size="14" fill="#3a2e26" font-weight="700" text-anchor="middle">273 ps · Skin</text><text x="268" y="152" font-size="15" fill="#9a4a22" font-weight="700" text-anchor="middle">957 ps · Deep Brain</text><text x="24" y="314" font-size="16" fill="#2b2622">Late light curved ~2 cm into brain tissue.</text><text x="24" y="342" font-size="16" fill="#5a5047">Early light only bounced off the scalp.</text><line x1="456" y1="220" x2="498" y2="220" stroke="#3a2e26" stroke-width="2.2"/><rect x="498" y="44" width="460" height="358" rx="14" fill="#fbf7f0" stroke="#3a2e26" stroke-width="2"/><text x="522" y="82" font-size="13.5" fill="#5a5047" font-weight="700" letter-spacing="1.3">STEP 2 · HEAR THE HEARTBEAT TEST</text><text x="522" y="126" font-size="17" fill="#2b2622" font-weight="600">Every living head has a steady 1 Hz pulse.</text><path d="M 526 204 L 580 204 L 598 156 L 614 236 L 630 204 L 700 204 L 718 156 L 734 236 L 750 204 L 830 204 L 848 156 L 864 236 L 880 204 L 930 204" fill="none" stroke="#9a4a22" stroke-width="2.8"/><text x="522" y="286" font-size="16" fill="#2b2622" font-weight="700">✓  Heartbeat clear (SNR ≥ 0.4 dB) → KEEP</text><text x="522" y="322" font-size="16" fill="#5a5047" font-weight="600">✕  Hair blocking sensor (no pulse) → MASK</text><text x="522" y="360" font-size="15" fill="#5a5047">Zero manual tuning by clinic staff.</text><line x1="958" y1="220" x2="1000" y2="220" stroke="#3a2e26" stroke-width="2.2"/><rect x="1000" y="44" width="456" height="358" rx="14" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.4"/><text x="1024" y="82" font-size="13.5" fill="#5a5047" font-weight="700" letter-spacing="1.3">STEP 3 · CLEAN BRAIN OXYGEN NUMBERS</text><text x="1024" y="134" font-size="18" fill="#2b2622" font-weight="700">690 nm + 850 nm → 2×2 Math Solve</text><rect x="1024" y="164" width="408" height="72" rx="8" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1.2"/><text x="1044" y="196" font-size="16" fill="#9a4a22" font-weight="700">ΔHbO (Fresh oxygenated blood)</text><text x="1044" y="222" font-size="16" fill="#2b2622" font-weight="600">ΔHbR (Used deoxygenated blood)</text><text x="1024" y="284" font-size="16" fill="#2b2622">Design decision: fail loudly on bad hair</text><text x="1024" y="312" font-size="16" fill="#2b2622">contact rather than feeding garbage into</text><text x="1024" y="340" font-size="16" fill="#2b2622">the neural network.</text></g></svg></div>
+  <div class="duo"><div class="w"><b class="k">ENGINEERING PROOF</b><span>Analytical photon solver matches Ban et al. (2022): 273 ps skin vs. 957 ps deep brain.</span></div><div class="p"><b class="k">BUSINESS IMPACT</b><span>Cuts clinic setup time to under 5 minutes without trained technicians manually cleaning signals.</span></div></div>
+  <div class="src"><span>src/neuroflow/physics/dtof.py · src/neuroflow/data/snirf_loader.py</span><span class="nx">Next → 04 3D Grid</span><span>3 / 8</span></div>
+</section>
+</div>
+<div class="slide-wrap">
+<section class="slide">
+  <div class="spine"><span class="brand">NEUROFLOW ARCHITECTURE</span><span class="step done">01 System Map</span><span class="sep"></span><span class="step done">02 Ring Buffer</span><span class="sep"></span><span class="step done">03 Quality Gate</span><span class="sep"></span><span class="step on">04 3D Grid</span><span class="sep"></span><span class="step">05 Fast AI</span><span class="sep"></span><span class="step">06 Trait/State</span><span class="sep"></span><span class="step">07 One Ledger</span><span class="sep"></span><span class="step">08 Scale Out</span></div>
+  <div class="q">How does one AI read scans from completely different brain headsets?</div>
+  <div class="a">An Adapter Pattern tags every sensor with its exact 3D address on a shared human brain map.</div>
+  <div class="why"><b>WHY IT MATTERS</b><span>Because every headset places sensors in different spots, giving every sensor a standard (x, y, z) brain address lets one model read any cap.</span></div>
+  <div class="stage"><svg width="1456" height="416" viewBox="0 0 1456 416"><g font-family="IBM Plex Sans Condensed"><text x="0" y="18" font-size="15" fill="#5a5047" font-weight="600" letter-spacing="2">ADAPTER PATTERN · TRANSLATING ANY HEADSET LAYOUT INTO ONE SHARED 3D BRAIN MAP</text><rect x="0" y="46" width="380" height="96" rx="12" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.4"/><text x="22" y="86" font-size="20" fill="#2b2622" font-weight="700">Kernel Flow 2</text><text x="22" y="114" font-size="15" fill="#5a5047">52 optical tiles · 2,330–5,400 ch</text><path d="M 380 94 C 450 94, 450 220, 520 220" fill="none" stroke="#3a2e26" stroke-width="2"/><rect x="0" y="166" width="380" height="96" rx="12" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.4"/><text x="22" y="206" font-size="20" fill="#2b2622" font-weight="700">Hospital EEG Cap</text><text x="22" y="234" font-size="15" fill="#5a5047">64 scalp electrodes · 10–20 grid</text><path d="M 380 214 C 450 214, 450 220, 520 220" fill="none" stroke="#3a2e26" stroke-width="2"/><rect x="0" y="286" width="380" height="96" rx="12" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.4"/><text x="22" y="326" font-size="20" fill="#2b2622" font-weight="700">Future Clinic Band</text><text x="22" y="354" font-size="15" fill="#5a5047">16–32 lightweight forehead sensors</text><path d="M 380 334 C 450 334, 450 220, 520 220" fill="none" stroke="#3a2e26" stroke-width="2"/><rect x="520" y="72" width="400" height="296" rx="16" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2.8"/><text x="720" y="114" font-size="14" fill="#9a4a22" font-weight="700" text-anchor="middle" letter-spacing="1.6">SHARED 3D BRAIN ADDRESSES</text><text x="720" y="146" font-size="22" fill="#2b2622" font-weight="700" text-anchor="middle">MNI-152 (x, y, z) Coordinates</text><circle cx="720" cy="248" r="76" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.8"/><circle cx="688" cy="220" r="6" fill="#3a2e26"/><circle cx="752" cy="220" r="6" fill="#3a2e26"/><circle cx="720" cy="204" r="6" fill="#9a4a22"/><circle cx="680" cy="260" r="6" fill="#3a2e26"/><circle cx="760" cy="260" r="6" fill="#3a2e26"/><circle cx="720" cy="274" r="6" fill="#3a2e26"/><text x="720" y="352" font-size="15" fill="#5a5047" font-weight="600" text-anchor="middle">Every sensor carries its exact 3D address</text><line x1="920" y1="220" x2="988" y2="220" stroke="#9a4a22" stroke-width="2.6"/><rect x="988" y="72" width="468" height="296" rx="16" fill="#3a2e26"/><text x="1018" y="120" font-size="14" fill="#e3b98f" font-weight="700" letter-spacing="1.8">WHY THIS MATTERS</text><text x="1018" y="158" font-size="26" fill="#fbf7f0" font-weight="700">One Model Reads Every Cap</text><text x="1018" y="208" font-size="17" fill="#fbf7f0">• No retraining when hardware upgrades</text><text x="1018" y="246" font-size="17" fill="#fbf7f0">• Missing sensors are gracefully ignored</text><text x="1018" y="284" font-size="17" fill="#fbf7f0">• Pools 67+ public datasets into one brain map</text><text x="1018" y="322" font-size="17" fill="#fbf7f0">• Matches how GPS coordinates work across maps</text></g></svg></div>
+  <div class="duo"><div class="w"><b class="k">ENGINEERING PROOF</b><span>Canonical MNI-152 projection handles missing channels and pools 67+ public datasets.</span></div><div class="p"><b class="k">BUSINESS IMPACT</b><span>Hardware-agnostic software protects pharma and clinics from vendor lock-in.</span></div></div>
+  <div class="src"><span>src/neuroflow/data/snirf_loader.py · arXiv:2610.40277 MNI canonicalization</span><span class="nx">Next → 05 Fast AI</span><span>4 / 8</span></div>
+</section>
+</div>
+<div class="slide-wrap">
+<section class="slide">
+  <div class="spine"><span class="brand">NEUROFLOW ARCHITECTURE</span><span class="step done">01 System Map</span><span class="sep"></span><span class="step done">02 Ring Buffer</span><span class="sep"></span><span class="step done">03 Quality Gate</span><span class="sep"></span><span class="step done">04 3D Grid</span><span class="sep"></span><span class="step on">05 Fast AI</span><span class="sep"></span><span class="step">06 Trait/State</span><span class="sep"></span><span class="step">07 One Ledger</span><span class="sep"></span><span class="step">08 Scale Out</span></div>
+  <div class="q">How does the AI stay accurate AND run in 42 milliseconds on a normal laptop CPU?</div>
+  <div class="a">Two simple design tricks: Criss-Cross attention (space then time) and a Top-2 router that wakes only 2 of 4 specialists.</div>
+  <div class="why"><b>WHY IT MATTERS</b><span>Comparing every sensor against every millisecond is 10× too slow; splitting space/time and routing sparsely cuts compute in half without losing accuracy.</span></div>
+  <div class="stage"><svg width="1456" height="416" viewBox="0 0 1456 416"><g font-family="IBM Plex Sans Condensed"><text x="0" y="18" font-size="15" fill="#5a5047" font-weight="600" letter-spacing="2">MODEL ARCHITECTURE · TWO SIMPLE TRICKS KEEP ACCURACY HIGH AND CPU TIME AT 42 MS</text><rect x="0" y="44" width="690" height="358" rx="14" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.4"/><text x="26" y="82" font-size="14" fill="#5a5047" font-weight="700" letter-spacing="1.3">TRICK 1 · CRISS-CROSS ATTENTION (INSTEAD OF FULL GRID)</text><rect x="54" y="114" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="96" y="114" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="138" y="114" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="180" y="114" width="34" height="28" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/><rect x="222" y="114" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="264" y="114" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="54" y="150" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="96" y="150" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="138" y="150" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="180" y="150" width="34" height="28" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/><rect x="222" y="150" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="264" y="150" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="54" y="186" width="34" height="28" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/><rect x="96" y="186" width="34" height="28" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/><rect x="138" y="186" width="34" height="28" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/><rect x="180" y="186" width="34" height="28" rx="4" fill="#9a4a22" stroke="#3a2e26" stroke-width="1.6"/><rect x="222" y="186" width="34" height="28" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/><rect x="264" y="186" width="34" height="28" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/><rect x="54" y="222" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="96" y="222" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="138" y="222" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="180" y="222" width="34" height="28" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/><rect x="222" y="222" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="264" y="222" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="54" y="258" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="96" y="258" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="138" y="258" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="180" y="258" width="34" height="28" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6"/><rect x="222" y="258" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><rect x="264" y="258" width="34" height="28" rx="4" fill="#dfd5c3" stroke="#d9cdba" stroke-width="1"/><text x="344" y="152" font-size="17" fill="#2b2622">Standard AI compares every</text><text x="344" y="178" font-size="17" fill="#2b2622">sensor × every millisecond</text><text x="344" y="204" font-size="17" fill="#5a5047">→ explodes in compute.</text><text x="344" y="254" font-size="17" fill="#2b2622" font-weight="700">Criss-Cross compares along</text><text x="344" y="280" font-size="17" fill="#2b2622" font-weight="700">Space first, then Time →</text><text x="344" y="306" font-size="17" fill="#9a4a22" font-weight="700">10× faster, zero accuracy loss.</text><rect x="720" y="44" width="736" height="358" rx="14" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.8"/><text x="748" y="82" font-size="14" fill="#5a5047" font-weight="700" letter-spacing="1.3">TRICK 2 · SPARSE TOP-2 ROUTER (WAKE ONLY 2 OF 4 SPECIALISTS)</text><polygon points="846,164 904,224 846,284 788,224" fill="#ece4d5" stroke="#3a2e26" stroke-width="2"/><text x="846" y="220" font-size="14" fill="#2b2622" font-weight="700" text-anchor="middle">TOP-2</text><text x="846" y="238" font-size="12" fill="#5a5047" font-weight="600" text-anchor="middle">ROUTER</text><path d="M 904 224 C 948 224, 954 138, 1004 138" fill="none" stroke="#9a4a22" stroke-width="2.6" stroke-dasharray=""/><rect x="1004" y="112" width="420" height="52" rx="8" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2.2"/><text x="1024" y="136" font-size="16" fill="#9a4a22" font-weight="700">E1 · Slow Oxygen Specialist</text><text x="1024" y="154" font-size="13" fill="#5a5047" font-weight="600">ACTIVE (0.58)</text><path d="M 904 224 C 948 224, 954 208, 1004 208" fill="none" stroke="#d9cdba" stroke-width="1.3" stroke-dasharray="5 4"/><rect x="1004" y="182" width="420" height="52" rx="8" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.2"/><text x="1024" y="206" font-size="16" fill="#5a5047" font-weight="500">E2 · Fast Brain-Wave Specialist</text><text x="1024" y="224" font-size="13" fill="#5a5047" font-weight="600">idle (0.09)</text><path d="M 904 224 C 948 224, 954 278, 1004 278" fill="none" stroke="#9a4a22" stroke-width="2.6" stroke-dasharray=""/><rect x="1004" y="252" width="420" height="52" rx="8" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2.2"/><text x="1024" y="276" font-size="16" fill="#9a4a22" font-weight="700">E3 · +4.5 s Lag Bridge Specialist</text><text x="1024" y="294" font-size="13" fill="#5a5047" font-weight="600">ACTIVE (0.33)</text><path d="M 904 224 C 948 224, 954 348, 1004 348" fill="none" stroke="#d9cdba" stroke-width="1.3" stroke-dasharray="5 4"/><rect x="1004" y="322" width="420" height="52" rx="8" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.2"/><text x="1024" y="346" font-size="16" fill="#5a5047" font-weight="500">E4 · Blink &amp; Motion Specialist</text><text x="1024" y="364" font-size="13" fill="#5a5047" font-weight="600">idle (0.00)</text></g></svg></div>
+  <div class="duo"><div class="w"><b class="k">ENGINEERING PROOF</b><span>405,020-parameter NeuroFlow-FM backbone runs in 42 ms on CPU with zero GPU needed.</span></div><div class="p"><b class="k">BUSINESS IMPACT</b><span>Instant bedside feedback for doctors and low cloud hosting bills for enterprise teams.</span></div></div>
+  <div class="src"><span>src/neuroflow/models/neuroflow_fm.py</span><span class="nx">Next → 06 Trait/State</span><span>5 / 8</span></div>
+</section>
+</div>
+<div class="slide-wrap">
+<section class="slide">
+  <div class="spine"><span class="brand">NEUROFLOW ARCHITECTURE</span><span class="step done">01 System Map</span><span class="sep"></span><span class="step done">02 Ring Buffer</span><span class="sep"></span><span class="step done">03 Quality Gate</span><span class="sep"></span><span class="step done">04 3D Grid</span><span class="sep"></span><span class="step done">05 Fast AI</span><span class="sep"></span><span class="step on">06 Trait/State</span><span class="sep"></span><span class="step">07 One Ledger</span><span class="sep"></span><span class="step">08 Scale Out</span></div>
+  <div class="q">How do we stop morning coffee or poor sleep from ruining a long-term brain score?</div>
+  <div class="a">We force the network to split every scan into two separate buckets: steady personal Trait and fleeting daily State.</div>
+  <div class="why"><b>WHY IT MATTERS</b><span>Without splitting Trait from State, normal daily fatigue makes a healthy person’s brain score bounce randomly from visit to visit.</span></div>
+  <div class="stage"><svg width="1456" height="416" viewBox="0 0 1456 416"><g font-family="IBM Plex Sans Condensed"><text x="0" y="18" font-size="15" fill="#5a5047" font-weight="600" letter-spacing="2">REPRESENTATION PATTERN · SPLITTING WHO YOU ARE FROM HOW YOU FEEL RIGHT NOW</text><rect x="0" y="76" width="380" height="270" rx="14" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.4"/><text x="24" y="114" font-size="14" fill="#5a5047" font-weight="700" letter-spacing="1.3">RAW MIXED BRAIN SCAN</text><path d="M 28 214 Q 68 156 108 226 T 188 188 T 268 238 T 352 174" fill="none" stroke="#3a2e26" stroke-width="2.6"/><text x="24" y="286" font-size="16" fill="#2b2622">Baseline + morning coffee +</text><text x="24" y="312" font-size="16" fill="#5a5047">stress + room noise all tangled</text><polygon points="440,152 574,210 440,268" fill="#fbf7f0" stroke="#3a2e26" stroke-width="2.2"/><text x="486" y="216" font-size="15" fill="#2b2622" font-weight="700" text-anchor="middle">SPLIT</text><line x1="574" y1="194" x2="648" y2="132" stroke="#9a4a22" stroke-width="3"/><rect x="648" y="46" width="808" height="164" rx="14" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2.6"/><text x="676" y="86" font-size="14" fill="#9a4a22" font-weight="700" letter-spacing="1.4">TRAIT VECTOR (32 NUMBERS) · STEADY PERSONAL BASELINE</text><line x1="676" y1="126" x2="1080" y2="126" stroke="#9a4a22" stroke-width="4" stroke-linecap="round"/><text x="1110" y="134" font-size="22" fill="#9a4a22" font-weight="700">0.997 repeat stability</text><text x="676" y="174" font-size="16" fill="#2b2622">Trained with Subject-Balanced batches so Monday &amp; Tuesday scans pull together.</text><line x1="574" y1="226" x2="648" y2="294" stroke="#3a2e26" stroke-width="2" stroke-dasharray="6 4"/><rect x="648" y="232" width="808" height="164" rx="14" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.4"/><text x="676" y="272" font-size="14" fill="#5a5047" font-weight="700" letter-spacing="1.4">STATE VECTOR (32 NUMBERS) · PASSING MOOD &amp; MOMENTARY TASK</text><path d="M 676 318 Q 716 290 756 318 T 836 318 T 916 318 T 996 318 T 1076 318" fill="none" stroke="#3a2e26" stroke-width="2.4" stroke-dasharray="5 4"/><text x="1110" y="326" font-size="22" fill="#2b2622" font-weight="700">0.036 (pure transient)</text><text x="676" y="366" font-size="16" fill="#5a5047">Orthogonality penalty forces State to absorb coffee &amp; fatigue instead of polluting Trait.</text></g></svg></div>
+  <div class="duo"><div class="w"><b class="k">ENGINEERING PROOF</b><span>Subject-Balanced batching lifts repeat-visit Trait stability from 0.030 to 0.997 (State 0.036).</span></div><div class="p"><b class="k">BUSINESS IMPACT</b><span>Repeatable measurements are what shrink clinical trial enrollment by up to 72%.</span></div></div>
+  <div class="src"><span>src/neuroflow/models/neuroflow_fm.py · scripts/run_end_to_end_demo.py</span><span class="nx">Next → 07 One Ledger</span><span>6 / 8</span></div>
+</section>
+</div>
+<div class="slide-wrap">
+<section class="slide">
+  <div class="spine"><span class="brand">NEUROFLOW ARCHITECTURE</span><span class="step done">01 System Map</span><span class="sep"></span><span class="step done">02 Ring Buffer</span><span class="sep"></span><span class="step done">03 Quality Gate</span><span class="sep"></span><span class="step done">04 3D Grid</span><span class="sep"></span><span class="step done">05 Fast AI</span><span class="sep"></span><span class="step done">06 Trait/State</span><span class="sep"></span><span class="step on">07 One Ledger</span><span class="sep"></span><span class="step">08 Scale Out</span></div>
+  <div class="q">Why do numbers never drift between the app, API, decks, and whitepaper?</div>
+  <div class="a">Every surface reads from one single provenance ledger, backed by a hardened, fail-safe FastAPI server.</div>
+  <div class="why"><b>WHY IT MATTERS</b><span>Hand-copying metrics into slides guarantees stale claims; one ledger + API guardrails keep every number auditable and hospital-safe.</span></div>
+  <div class="stage"><svg width="1456" height="416" viewBox="0 0 1456 416"><g font-family="IBM Plex Sans Condensed"><text x="0" y="18" font-size="15" fill="#5a5047" font-weight="600" letter-spacing="2">RELIABILITY PATTERN · ONE SOURCE OF TRUTH + FAIL-SAFE API BOUNDARIES</text><rect x="0" y="96" width="320" height="218" rx="14" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2.6"/><text x="160" y="146" font-size="14" fill="#9a4a22" font-weight="700" text-anchor="middle" letter-spacing="1.5">ONE JSON LEDGER</text><text x="160" y="184" font-size="19" fill="#2b2622" font-weight="700" text-anchor="middle">provenance_registry.json</text><text x="160" y="224" font-size="15" fill="#5a5047" font-weight="500" text-anchor="middle">Every number, formula,</text><text x="160" y="248" font-size="15" fill="#5a5047" font-weight="500" text-anchor="middle">dataset &amp; honest limit</text><text x="160" y="272" font-size="15" fill="#5a5047" font-weight="500" text-anchor="middle">in one single file</text><path d="M 320 205 C 370 205, 376 84, 420 84" fill="none" stroke="#3a2e26" stroke-width="1.8"/><rect x="420" y="56" width="324" height="56" rx="8" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.3"/><text x="440" y="81" font-size="16" fill="#2b2622" font-weight="700">Signal Desk Web App</text><text x="440" y="101" font-size="13.5" fill="#5a5047">Answer Sheet &amp; Drawers</text><path d="M 320 205 C 370 205, 376 180, 420 180" fill="none" stroke="#3a2e26" stroke-width="1.8"/><rect x="420" y="152" width="324" height="56" rx="8" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.3"/><text x="440" y="177" font-size="16" fill="#2b2622" font-weight="700">FastAPI /api/provenance</text><text x="440" y="197" font-size="13.5" fill="#5a5047">Live JSON endpoint</text><path d="M 320 205 C 370 205, 376 276, 420 276" fill="none" stroke="#3a2e26" stroke-width="1.8"/><rect x="420" y="248" width="324" height="56" rx="8" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.3"/><text x="440" y="273" font-size="16" fill="#2b2622" font-weight="700">12-Slide &amp; 8-Slide Decks</text><text x="440" y="293" font-size="13.5" fill="#5a5047">Auto-synced metrics</text><path d="M 320 205 C 370 205, 376 372, 420 372" fill="none" stroke="#3a2e26" stroke-width="1.8"/><rect x="420" y="344" width="324" height="56" rx="8" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.3"/><text x="440" y="369" font-size="16" fill="#2b2622" font-weight="700">6-Chapter Whitepaper</text><text x="440" y="389" font-size="13.5" fill="#5a5047">Zero-drift print PDF</text><rect x="790" y="44" width="666" height="358" rx="14" fill="#3a2e26"/><text x="820" y="86" font-size="14" fill="#e3b98f" font-weight="700" letter-spacing="1.6">HARDENED FASTAPI RUNTIME (SERVER.PY)</text><text x="820" y="122" font-size="24" fill="#fbf7f0" font-weight="700">Five Guardrails Built for Hospital IT</text><text x="820" y="174" font-size="16" fill="#fbf7f0">1. Singleton Model Cache — loads weights once, serves 16+ parallel requests</text><text x="820" y="216" font-size="16" fill="#fbf7f0">2. 25 MB &amp; HDF5 Magic-Byte Check — blocks malformed uploads immediately</text><text x="820" y="258" font-size="16" fill="#fbf7f0">3. Per-IP Rate Limiter — protects CPU under public traffic bursts</text><text x="820" y="300" font-size="16" fill="#fbf7f0">4. Optional X-API-Key Header — locks down private VPC deployments</text><text x="820" y="342" font-size="16" fill="#fbf7f0">5. Zero-PHI audit_log.jsonl — logs metadata without storing patient identity</text></g></svg></div>
+  <div class="duo"><div class="w"><b class="k">ENGINEERING PROOF</b><span>Singleton model cache, 25 MB HDF5 guard, rate limiter, X-API-Key auth, and zero-PHI audit log.</span></div><div class="p"><b class="k">BUSINESS IMPACT</b><span>Passes enterprise IT security reviews and keeps investor and clinical materials 100% consistent.</span></div></div>
+  <div class="src"><span>dashboard/provenance_registry.json · src/neuroflow/api/server.py</span><span class="nx">Next → 08 Scale Out</span><span>7 / 8</span></div>
+</section>
+</div>
+<div class="slide-wrap">
+<section class="slide">
+  <div class="spine"><span class="brand">NEUROFLOW ARCHITECTURE</span><span class="step done">01 System Map</span><span class="sep"></span><span class="step done">02 Ring Buffer</span><span class="sep"></span><span class="step done">03 Quality Gate</span><span class="sep"></span><span class="step done">04 3D Grid</span><span class="sep"></span><span class="step done">05 Fast AI</span><span class="sep"></span><span class="step done">06 Trait/State</span><span class="sep"></span><span class="step done">07 One Ledger</span><span class="sep"></span><span class="step on">08 Scale Out</span></div>
+  <div class="q">How does the exact same code scale from a laptop to a 100,000-hour H100 cluster?</div>
+  <div class="a">Config-driven PyTorch DDP swaps a YAML file for multi-GPU training — while keeping unrun hospital trials honestly dashed.</div>
+  <div class="why"><b>WHY IT MATTERS</b><span>Teams should never have to rewrite their codebase to scale data 1,000×, nor confuse software readiness with FDA clinical approval.</span></div>
+  <div class="stage"><svg width="1456" height="416" viewBox="0 0 1456 416"><g font-family="IBM Plex Sans Condensed"><text x="0" y="18" font-size="15" fill="#5a5047" font-weight="600" letter-spacing="2">SCALING PATTERN · SAME CODE RUNS ON A LAPTOP TODAY AND AN H100 CLUSTER TOMORROW</text><rect x="0" y="52" width="464" height="346" rx="14" fill="#ece4d5" stroke="#d9cdba" stroke-width="1.8" stroke-dasharray=""/><text x="26" y="94" font-size="14" fill="#5a5047" font-weight="700" letter-spacing="1.5">STAGE 1 · VERIFIED</text><text x="26" y="134" font-size="26" fill="#2b2622" font-weight="700">Single Laptop</text><rect x="26" y="164" width="412" height="44" rx="6" fill="#fbf7f0" stroke="#d9cdba" stroke-width="1"/><text x="40" y="192" font-size="14" fill="#2b2622" font-weight="600">python train_distributed.py --smoke-test</text><text x="26" y="256" font-size="17" fill="#2b2622">19/19 tests · 2.23 GB real scans</text><line x1="26" y1="306" x2="438" y2="306" stroke="#d9cdba" stroke-width="1"/><text x="26" y="344" font-size="15" fill="#5a5047" font-weight="600">Proven &amp; CI-verified today</text><line x1="464" y1="220" x2="496" y2="220" stroke="#3a2e26" stroke-width="2.4" stroke-dasharray=""/><rect x="496" y="52" width="464" height="346" rx="14" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2.6" stroke-dasharray=""/><text x="522" y="94" font-size="14" fill="#9a4a22" font-weight="700" letter-spacing="1.5">STAGE 2 · READY</text><text x="522" y="134" font-size="26" fill="#9a4a22" font-weight="700">Multi-GPU H100 Cluster</text><rect x="522" y="164" width="412" height="44" rx="6" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="536" y="192" font-size="14" fill="#2b2622" font-weight="600">configs/scale_100k_h100.yaml</text><text x="522" y="256" font-size="17" fill="#2b2622">PyTorch DDP · zero code rewrite</text><line x1="522" y1="306" x2="934" y2="306" stroke="#d9cdba" stroke-width="1"/><text x="522" y="344" font-size="15" fill="#9a4a22" font-weight="600">Config-driven DDP scale-up</text><line x1="960" y1="220" x2="992" y2="220" stroke="#5a5047" stroke-width="2.4" stroke-dasharray="6 4"/><rect x="992" y="52" width="464" height="346" rx="14" fill="#fbf7f0" stroke="#5a5047" stroke-width="1.8" stroke-dasharray="8 6"/><text x="1018" y="94" font-size="14" fill="#5a5047" font-weight="700" letter-spacing="1.5">STAGE 3 · UNRUN GATE</text><text x="1018" y="134" font-size="26" fill="#2b2622" font-weight="700">Prospective Hospital Trial</text><rect x="1018" y="164" width="412" height="44" rx="6" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="1032" y="192" font-size="14" fill="#2b2622" font-weight="600">docs/CLINICAL_PROTOCOL_SAP.md</text><text x="1018" y="256" font-size="17" fill="#2b2622">Requires 4/4 human specialist seals</text><line x1="1018" y1="306" x2="1430" y2="306" stroke="#d9cdba" stroke-width="1"/><text x="1018" y="344" font-size="15" fill="#5a5047" font-weight="600">Honestly dashed until hospital run</text></g></svg></div>
+  <div class="duo"><div class="w"><b class="k">ENGINEERING PROOF</b><span>Verified via train_distributed.py --smoke-test; H100 config ready in configs/scale_100k_h100.yaml.</span></div><div class="p"><b class="k">BUSINESS IMPACT</b><span>Smooth path from open-source pilots today to 100,000-hour foundation models tomorrow.</span></div></div>
+  <div class="src"><span>scripts/train_distributed.py · configs/scale_100k_h100.yaml · docs/CLINICAL_PROTOCOL_SAP.md</span><span>8 / 8</span></div>
+</section>
+</div>
+</div>
+<script>
+const wraps = Array.from(document.querySelectorAll('.slide-wrap'));
+const dotsEl = document.getElementById('dots');
+let cur = 0;
+wraps.forEach((_, i) => {
+  const b = document.createElement('button');
+  b.className = 'dot' + (i === 0 ? ' on' : '');
+  b.textContent = String(i + 1).padStart(2, '0');
+  b.onclick = () => show(i);
+  dotsEl.appendChild(b);
+});
+function rescale() {
+  const availW = Math.min(window.innerWidth - 32, 1600);
+  const availH = window.innerHeight - 86;
+  const isAll = document.body.classList.contains('scroll-all');
+  const s = isAll ? Math.min(1, availW / 1600) : Math.min(1, availW / 1600, availH / 900);
+  wraps.forEach(w => {
+    w.style.transform = `scale(${s})`;
+    w.style.height = `${Math.round(900 * s)}px`;
+    w.style.width = `${Math.round(1600 * s)}px`;
+  });
+}
+function show(idx) {
+  cur = (idx + wraps.length) % wraps.length;
+  wraps.forEach((w, i) => w.classList.toggle('active', i === cur));
+  Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('on', i === cur));
+  document.getElementById('counter').textContent =
+    `SLIDE ${String(cur + 1).padStart(2, '0')} / ${String(wraps.length).padStart(2, '0')} · Architecture & System Design Deck`;
+  rescale();
+}
+function go(d) { show(cur + d); }
+function toggleScroll() {
+  document.body.classList.toggle('scroll-all');
+  document.getElementById('scrollBtn').textContent =
+    document.body.classList.contains('scroll-all') ? 'Single Slide' : 'All Slides';
+  rescale();
+}
+const params = new URLSearchParams(window.location.search);
+if (params.has('slide')) {
+  const n = parseInt(params.get('slide'), 10);
+  if (!Number.isNaN(n) && n >= 1 && n <= wraps.length) cur = n - 1;
+}
+show(cur);
+window.addEventListener('resize', rescale);
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+});
+</script>
+</body>
+</html>

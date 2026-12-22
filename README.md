@@ -3,8 +3,10 @@
 **End-to-End Multimodal TD-fNIRS + EEG Brain Foundation Model, Optical Physics Engine, Real OpenNeuro Kernel Flow 2 Benchmarks, Hardened FastAPI Runtime, and Interactive Signal Desk UI.**
 
 - **Live Signal Desk App:** [https://mehtama1234.github.io/neuro-foundation-platform/](https://mehtama1234.github.io/neuro-foundation-platform/)
-- **8-Slide Hand-Crafted SVG Executive Deck:** [https://mehtama1234.github.io/neuro-foundation-platform/deck/](https://mehtama1234.github.io/neuro-foundation-platform/deck/)
-- **Print-Ready Whitepaper Booklet:** [https://mehtama1234.github.io/neuro-foundation-platform/booklet/](https://mehtama1234.github.io/neuro-foundation-platform/booklet/)
+- **12-Slide Investor & Product Deck (+ PDF):** [https://mehtama1234.github.io/neuro-foundation-platform/deck/](https://mehtama1234.github.io/neuro-foundation-platform/deck/)
+- **8-Slide Architecture & System Design Deck (+ PDF):** [https://mehtama1234.github.io/neuro-foundation-platform/architecture-deck/](https://mehtama1234.github.io/neuro-foundation-platform/architecture-deck/)
+- **6-Chapter Executive Whitepaper (+ PDF):** [https://mehtama1234.github.io/neuro-foundation-platform/booklet/](https://mehtama1234.github.io/neuro-foundation-platform/booklet/)
+- **Agent-Ready Operating Guide:** [`AGENTS.md`](AGENTS.md)
 
 > Inspired by the measurement physics of **Kernel Flow / Flow 2e** (picosecond Time-Domain fNIRS + active dry EEG) and 2024–2026 brain foundation architectures (**CBraMod**, **Brain-OF**, **LaBraM**, **NeurIPT**, and the 67-dataset MNI corpus `arXiv:2610.40277`). Built with `@mehtama1234/signal-desk-ui` (`v0.5.0`) and Sense-to-Silicon editorial standards.
 

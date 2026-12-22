@@ -110,6 +110,9 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
             <Button variant="primary" size="lg" href="./deck/">
               Open 12-Slide Investor &amp; Product Deck →
             </Button>
+            <Button variant="secondary" size="lg" href="./architecture-deck/">
+              Open 8-Slide Architecture Deck →
+            </Button>
             <Button variant="secondary" size="lg" href="./booklet/">
               Read 6-Chapter Executive Whitepaper →
             </Button>

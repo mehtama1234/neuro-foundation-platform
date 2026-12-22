@@ -265,6 +265,9 @@ export function App() {
                     <a href="./deck/">12-Slide Investor &amp; Product Deck ↗</a>
                   </li>
                   <li>
+                    <a href="./architecture-deck/">8-Slide Architecture &amp; System Design Deck ↗</a>
+                  </li>
+                  <li>
                     <a href="./booklet/">6-Chapter Executive Whitepaper ↗</a>
                   </li>
                   <li className="sub-sep mono" aria-hidden="true">
