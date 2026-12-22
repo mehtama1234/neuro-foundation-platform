@@ -153,3 +153,31 @@ def test_api_upload_guardrails_feedback_and_concurrency():
     with ThreadPoolExecutor(max_workers=8) as pool:
         codes = list(pool.map(hit, range(16)))
     assert all(c == 200 for c in codes)
+
+
+def test_api_community_leaderboard(client: TestClient) -> None:
+    r = client.get("/api/community/leaderboard")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["schema_version"] == "1.0.0"
+    assert len(body["entries"]) >= 3
+    assert body["entries"][0]["rank"] == 1
+
+
+def test_enterprise_api_key_guard(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("NEUROFLOW_API_KEY", "enterprise-secret-token")
+    h = client.get("/api/health")
+    assert h.status_code == 200
+    assert h.json()["enterprise_auth_enabled"] is True
+
+    # Missing key must return 401
+    denied = client.post("/api/infer/snirf", files={"file": ("bad.snirf", b"not-hdf5", "application/octet-stream")})
+    assert denied.status_code == 401
+
+    # Valid key passes auth guard and reaches HDF5 validation (400)
+    authed = client.post(
+        "/api/infer/snirf",
+        headers={"X-API-Key": "enterprise-secret-token"},
+        files={"file": ("bad.snirf", b"not-hdf5", "application/octet-stream")},
+    )
+    assert authed.status_code == 400

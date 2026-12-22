@@ -1,8 +1,9 @@
 [project]
 name = "neuroflow-platform"
-version = "0.1.0"
-description = "First-principles multimodal TD-fNIRS + EEG brain foundation model platform inspired by Kernel Flow / Flow2e."
+version = "1.1.0"
+description = "End-to-end multimodal TD-fNIRS + EEG brain foundation model platform, physics engine, hardened FastAPI runtime, and Signal Desk UI."
 readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.11"
 dependencies = [
     "torch>=2.2.0",
