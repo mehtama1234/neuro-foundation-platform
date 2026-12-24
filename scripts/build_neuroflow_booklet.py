@@ -9,7 +9,11 @@ Zero-drift single-source pipeline:
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_house_figures import FIGURE_CSS, hatch_defs, stability_figure, system_figure  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DASH = ROOT / "dashboard"
@@ -41,128 +45,137 @@ def build() -> None:
             f"</div>"
         )
 
+    HATCH_DEFS = hatch_defs()
+    SYSTEM_FIG = system_figure(n=1, first=False)
+    STABILITY_FIG = stability_figure(n=2)
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>NeuroFlow Platform v1.0 — Edition 52 Whitepaper Booklet</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../house-kit/fonts.css" />
+<link rel="stylesheet" href="../house-kit/tokens.css" />
+<link rel="stylesheet" href="../house-kit/fonts-ui.css" />
+<link rel="stylesheet" href="../house-kit/components.css" />
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css" />
 <style>
+  /* House style (signal-desk-ui house kit): tokens only, light and dark from the reader's setting. */
   @page {{ size: letter; margin: 0.75in 0.8in; }}
-  :root {{
-    --page: #f3ede2; --paper: #fbf7f0; --sand: #ece4d5; --line: #d9cdba;
-    --ink: #2b2622; --mute: #5a5047; --esp: #3a2e26; --rust: #9a4a22;
+  body {{ padding: 0 0 var(--s6); }}
+  .hk-appbar {{
+    position: sticky; top: 0; z-index: 10; background: var(--bar); color: var(--on-bar);
+    border-bottom: 1px solid var(--bar-line);
   }}
-  * {{ box-sizing: border-box; }}
-  body {{
-    background: var(--page); color: var(--ink);
-    font-family: 'Source Serif 4', Georgia, serif;
-    line-height: 1.58; margin: 0; padding: 32px 20px 72px;
+  .hk-appbar__in {{
+    max-width: 960px; margin: 0 auto; padding: 0 var(--gutter); min-height: var(--bar-h);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s2);
   }}
+  .hk-appbar__brand {{ font: 400 var(--t-h3)/1 var(--font-display); margin-right: auto; }}
+  .hk-appbar a, .hk-appbar button {{
+    display: inline-flex; align-items: center; min-height: var(--hit); padding: 0 var(--s1);
+    color: var(--on-bar); font: 500 var(--t-body)/1 var(--font-ui); text-decoration: underline;
+    text-decoration-color: var(--bar-line); text-underline-offset: 4px;
+    background: none; border: 0; cursor: pointer;
+  }}
+  .hk-appbar a:hover, .hk-appbar button:hover {{ text-decoration-color: var(--on-bar); }}
+  .hk-appbar :focus-visible {{ outline: 2px solid var(--on-bar); outline-offset: 2px; }}
   .book {{
-    max-width: 840px; margin: 0 auto; background: var(--paper);
+    max-width: 880px; margin: var(--s4) auto 0; background: var(--card);
     border: 1px solid var(--line); border-top: 4px solid var(--ink);
-    padding: 48px 56px;
+    padding: var(--s5) clamp(var(--gutter), 6vw, var(--s6)); box-shadow: var(--shadow-sheet);
   }}
+  @media (max-width: 700px) {{ .book {{ margin-top: 0; border-left: 0; border-right: 0; }} }}
   .eyebrow {{
-    font-family: 'IBM Plex Sans Condensed', sans-serif;
-    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute);
+    font: 500 var(--t-label)/1.5 var(--font-mono); letter-spacing: var(--track-kicker);
+    text-transform: uppercase; color: var(--mute);
   }}
-  h1 {{
-    font-family: 'Fraunces', Georgia, serif; font-size: 2.25rem; font-weight: 400;
-    line-height: 1.14; margin: 8px 0 12px; letter-spacing: -0.02em;
-  }}
-  h1 em {{ font-style: italic; color: var(--mute); }}
+  h1 {{ margin: var(--s1) 0 var(--s15); }}
+  h1 em {{ font-style: italic; color: var(--ink); }}
   .duo-box {{
-    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s2) var(--s3);
     border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink);
-    padding: 14px 0; margin: 20px 0 28px; font-size: 0.94rem;
+    padding: var(--s2) 0; margin: var(--s3) 0 var(--s4); font: 400 var(--t-body)/1.6 var(--font-read);
   }}
   .duo-tag {{
-    display: inline-block; font-family: 'IBM Plex Sans Condensed', sans-serif;
-    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; padding: 2px 7px;
-    border-radius: 3px; margin-bottom: 5px;
+    display: inline-block; font: 600 var(--t-label)/1.4 var(--font-ui); letter-spacing: .08em;
+    padding: 2px var(--s1); border-radius: 3px;
   }}
-  .duo-tag.w {{ background: var(--esp); color: var(--paper); }}
-  .duo-tag.p {{ background: var(--paper); color: var(--ink); border: 1.3px solid var(--ink); }}
-  h2 {{
-    font-family: 'Fraunces', Georgia, serif; font-size: 1.42rem; font-weight: 400;
-    border-top: 1px solid var(--line); padding-top: 20px; margin-top: 34px;
+  .duo-tag.w {{ background: var(--espresso); color: var(--on-dark); }}
+  .duo-tag.p {{ background: var(--card); color: var(--ink); border: 1.25px solid var(--ink); }}
+  h2 {{ border-top: 1px solid var(--line); padding-top: var(--s3); margin-top: var(--s5); }}
+  p {{ font-size: var(--t-read); }}
+  code {{ font-family: var(--font-mono); font-size: .9em; overflow-wrap: anywhere; }}
+  figure.plate {{
+    margin: var(--s3) 0; padding: var(--s15); border: 1px solid var(--line); background: var(--paper);
   }}
-  p {{ max-width: 68ch; font-size: 1rem; }}
-  figure {{
-    margin: 22px 0; padding: 12px; border: 1px solid var(--line); background: var(--page);
+  figure.plate img {{ width: 100%; height: auto; display: block; mix-blend-mode: multiply; }}
+  @media (prefers-color-scheme: dark) {{
+    figure.plate img {{ mix-blend-mode: normal; filter: brightness(.92); }}
   }}
-  figure img {{ width: 100%; height: auto; display: block; mix-blend-mode: multiply; }}
-  figcaption {{
-    display: flex; justify-content: space-between; gap: 12px;
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--mute);
-    border-top: 1px solid var(--line); padding-top: 7px; margin-top: 7px;
+  figure.plate figcaption {{
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s15);
+    font: 400 var(--t-label)/1.5 var(--font-mono); color: var(--mute);
+    border-top: 1px solid var(--line); padding-top: var(--s1); margin-top: var(--s1);
   }}
-  table {{
-    width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.86rem;
-  }}
-  th, td {{ padding: 9px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }}
+  .hk-scope {{ margin: var(--s4) 0; padding: var(--s3) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }}
+  table {{ width: 100%; border-collapse: collapse; margin: var(--s2) 0; font: 400 var(--t-body)/1.5 var(--font-ui); }}
+  th, td {{ padding: var(--s1) var(--s0); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }}
   th {{
-    font-family: 'IBM Plex Sans Condensed', sans-serif; font-size: 0.76rem;
-    text-transform: uppercase; letter-spacing: 0.06em; color: var(--mute);
-    border-bottom: 1.5px solid var(--ink);
+    font: 600 var(--t-label)/1.4 var(--font-ui); text-transform: uppercase; letter-spacing: .06em;
+    color: var(--mute); border-bottom: 1.5px solid var(--ink);
   }}
-  td.num {{ text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; white-space: nowrap; }}
-  .rust-focal {{ color: var(--rust); font-weight: 700; }}
-  .subcode {{ font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; color: var(--mute); }}
+  td.num {{ text-align: right; font-family: var(--font-mono); font-weight: 600; white-space: nowrap; }}
+  /* On a phone each row becomes a small stacked card, so nothing scrolls sideways. */
+  @media (max-width: 700px) {{
+    table, thead, tbody, tr, th, td {{ display: block; }}
+    thead {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }}
+    tr {{ border-bottom: 1.5px solid var(--ink); padding: var(--s1) 0; }}
+    td {{ border: 0; padding: 2px 0; }}
+    td.num {{ text-align: left; }}
+  }}
+  .rust-focal {{ color: var(--ink); font-weight: 700; }}
+  .subcode {{ font: 400 var(--t-label)/1.5 var(--font-mono); color: var(--mute); overflow-wrap: anywhere; }}
   .basis-pill {{
-    display: inline-block; font-family: 'IBM Plex Sans Condensed', sans-serif;
-    font-size: 0.72rem; padding: 2px 7px; border: 1px solid var(--ink); border-radius: 3px; white-space: nowrap;
+    display: inline-block; font: 500 var(--t-label)/1.4 var(--font-ui);
+    padding: 2px var(--s1); border: 1px solid var(--ink); border-radius: 3px;
   }}
-  .limit-col {{ font-size: 0.82rem; color: var(--mute); }}
+  .limit-col {{ color: var(--mute); }}
   .seal-row {{
-    display: flex; align-items: center; gap: 12px; padding: 10px 0;
-    border-bottom: 1px dashed var(--line); font-size: 0.9rem;
+    display: flex; align-items: center; gap: var(--s15); padding: var(--s15) 0;
+    border-bottom: 1px dashed var(--line); font: 400 var(--t-body)/1.5 var(--font-read);
   }}
   .seal-circle {{
-    flex: none; width: 42px; height: 42px; border-radius: 999px;
+    flex: none; width: 48px; height: 48px; border-radius: 999px;
     border: 1.5px dashed var(--mute); display: inline-flex; align-items: center; justify-content: center;
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.64rem; color: var(--mute);
+    font: 500 var(--t-label)/1 var(--font-mono); color: var(--mute);
+    background: var(--hatch-ground);
   }}
   .colophon {{
-    margin-top: 40px; padding-top: 14px; border-top: 2px solid var(--ink);
-    display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--mute);
-    font-family: 'IBM Plex Mono', monospace;
-  }}
-  .nav-bar {{
-    position: fixed; top: 14px; right: 16px; display: flex; gap: 8px; align-items: center;
-    background: rgba(251, 247, 240, 0.94); border: 1px solid var(--line);
-    padding: 6px 8px; border-radius: 6px; backdrop-filter: blur(6px);
-  }}
-  .nav-link {{
-    color: var(--ink); text-decoration: none; padding: 6px 10px; border-radius: 4px;
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; border: 1px solid var(--line);
-    background: var(--paper);
-  }}
-  .nav-link:hover {{ border-color: var(--ink); }}
-  .print-btn {{
-    background: var(--esp); color: var(--paper);
-    border: none; padding: 7px 12px; border-radius: 4px; cursor: pointer;
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem;
+    margin-top: var(--s5); padding-top: var(--s15); border-top: 2px solid var(--ink);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1);
+    font: 400 var(--t-label)/1.5 var(--font-mono); color: var(--mute);
   }}
   @media print {{
-    body {{ background: var(--paper); padding: 0; }}
-    .book {{ border: none; padding: 0; max-width: none; }}
-    .nav-bar {{ display: none; }}
+    .hk-appbar {{ display: none; }}
+    body {{ background: var(--card); padding: 0; }}
+    .book {{ border: none; padding: 0; max-width: none; box-shadow: none; margin: 0; }}
   }}
+{FIGURE_CSS}
 </style>
 </head>
 <body>
-  <div class="nav-bar">
-    <a class="nav-link" href="../">← Signal Desk</a>
-    <a class="nav-link" href="../deck/">12-Slide Deck ↗</a>
-    <a class="nav-link" href="neuroflow_booklet.pdf" download>Download PDF ↓</a>
-    <button class="print-btn" onclick="window.print()">[ Print ]</button>
-  </div>
-  <article class="book">
+  <header class="hk-appbar">
+    <nav class="hk-appbar__in" aria-label="NeuroFlow pages">
+      <span class="hk-appbar__brand">NeuroFlow</span>
+      <a href="../">← Signal Desk</a>
+      <a href="../deck/">12-Slide Deck ↗</a>
+      <a href="neuroflow_booklet.pdf" download>Download PDF ↓</a>
+      <button type="button" onclick="window.print()">Print</button>
+    </nav>
+  </header>
+  {HATCH_DEFS}
+  <article class="book" id="main">
     <div class="eyebrow">NeuroFlow Platform v1.1 · Single-Source Provenance Booklet · Generated {reg['generated_utc']}</div>
     <h1>An ECG for the human brain — <em>without a $3M hospital scanner</em></h1>
 
@@ -181,11 +194,12 @@ def build() -> None:
     </div>
 
     <h2>0. Why Brain Medicine Still Guesses (and the Four Physical Walls)</h2>
-    <figure>
+    <figure class="plate">
       <img src="plates/plate_02_mri_vs_wearable.jpg" alt="Plate II: $3M MRI Vault vs Wearable Optical Headband" />
       <figcaption>
         <span>PLATE II — The Access Bottleneck: $3M MRI Vault vs. Everyday Wearable Chair</span>
         <span>EDITION 52 · SINGLE-SOURCE</span>
+        <span class="hk-pill hk-label" data-hk-label>Illustrative</span>
       </figcaption>
     </figure>
     <p>
@@ -229,20 +243,24 @@ def build() -> None:
         {"".join(prov_rows)}
       </tbody>
     </table>
+    <div class="hk-scope" data-hk-scope>{STABILITY_FIG}</div>
 
     <h2>3. Measurement Physics &amp; Multimodal Architecture</h2>
-    <figure>
+    <div class="hk-scope" data-hk-scope>{SYSTEM_FIG}</div>
+    <figure class="plate">
       <img src="plates/plate_01_optical_cutaway.jpg" alt="Plate I: Optical Cortex Cutaway" />
       <figcaption>
         <span>PLATE I — Time-of-Flight Separation: Early Scalp Photons (276.3 ps) vs. Deep Cortical Light (959.7 ps)</span>
         <span>DWG NF-001 · ANALYTICAL</span>
+        <span class="hk-pill hk-label" data-hk-label>Illustrative</span>
       </figcaption>
     </figure>
-    <figure>
+    <figure class="plate">
       <img src="plates/plate_03_signal_prism.jpg" alt="Plate III: 3D MNI Signal-Separation Prism" />
       <figcaption>
         <span>PLATE III — 3D MNI Lattice: Untangling Steady Personal Trait ({by_id['trait_icc']['value']}) from Fleeting State ({reg['state_icc']})</span>
         <span>DWG NF-002 · MODEL</span>
+        <span class="hk-pill hk-label" data-hk-label>Illustrative</span>
       </figcaption>
     </figure>
 

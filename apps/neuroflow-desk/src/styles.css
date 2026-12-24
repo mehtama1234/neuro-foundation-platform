@@ -1,28 +1,24 @@
 /* Sense-to-Silicon Edition 52 ("Shown working") Design Layer for NeuroFlow Signal Desk */
 :root {
-  --s2s-page: #f4ede1;
-  --s2s-paper: #fbf8f2;
-  --s2s-sand: #ece3d3;
-  --s2s-ink: #211a16;
-  --s2s-mute: #54493f;
-  --s2s-rust: #9b4019;
-  --s2s-hair: rgba(33, 26, 22, 0.14);
-  --s2s-hair-2: rgba(33, 26, 22, 0.28);
-  --s2s-r: 6px;
+  /* House style: the old s2s token names now point at signal-desk-ui's tokens (src/tokens.css),
+     which change with data-theme (research-light / research-dark). No colour is defined here. */
+  --s2s-page: var(--page);
+  --s2s-paper: var(--paper);
+  --s2s-sand: var(--sand);
+  --s2s-ink: var(--ink);
+  --s2s-mute: var(--muted);
+  --s2s-rust: var(--rust);
+  --s2s-hair: color-mix(in srgb, var(--ink) 14%, transparent);
+  --s2s-hair-2: color-mix(in srgb, var(--ink) 28%, transparent);
+  --s2s-r: var(--radius, 6px);
   --s2s-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --s2s-sh-sheet: 0 14px 36px rgba(33, 26, 22, 0.08);
-}
-
-[data-theme='dark'] {
-  --s2s-page: #0f0b09;
-  --s2s-paper: #1a1411;
-  --s2s-sand: #241c17;
-  --s2s-ink: #f1e6d6;
-  --s2s-mute: #cdbfad;
-  --s2s-rust: #ef8a57;
-  --s2s-hair: rgba(241, 230, 214, 0.14);
-  --s2s-hair-2: rgba(241, 230, 214, 0.28);
-  --s2s-sh-sheet: 0 18px 44px rgba(0, 0, 0, 0.48);
+  --s2s-sh-sheet: var(--shadow-float);
+  /* House floor: the kit's smallest sizes (13px) are lifted to 14px on this site. */
+  --text-floor: 14px;
+  --type-eyebrow-size: 14px;
+  --type-caption-size: 14px;
+  --text-13: 14px;
+  --script-label-size: 14px;
 }
 
 body {
@@ -32,15 +28,15 @@ body {
 }
 
 /* Dark mode: 24px precision instrument grid + dark secondary buttons */
-[data-theme='dark'] body {
+[data-theme='research-dark'] body {
   background-image:
     linear-gradient(to right, rgba(241, 230, 214, 0.045) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(241, 230, 214, 0.045) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-[data-theme='dark'] .s2s-sheet button:not([data-variant='primary']),
-[data-theme='dark'] .s2s-sheet a:not([data-variant='primary']) {
+[data-theme='research-dark'] .s2s-sheet button:not([data-variant='primary']),
+[data-theme='research-dark'] .s2s-sheet a:not([data-variant='primary']) {
   background: var(--s2s-sand);
   color: var(--s2s-ink);
   border-color: var(--s2s-hair-2);
@@ -107,7 +103,7 @@ body {
   background: transparent;
   color: var(--s2s-mute);
   cursor: pointer;
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -156,7 +152,7 @@ body {
 }
 
 .s2s-sheet-eyebrow {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   color: var(--s2s-mute);
   letter-spacing: 0.02em;
   margin-bottom: 6px;
@@ -230,13 +226,13 @@ body {
 }
 
 .s2s-iso-label {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   fill: var(--s2s-ink);
 }
 
 .s2s-iso-sub {
-  font-size: 11px;
+  font-size: 14px;
   fill: var(--s2s-mute);
 }
 
@@ -247,7 +243,7 @@ body {
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px solid var(--s2s-hair);
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   color: var(--s2s-mute);
 }
 
@@ -439,7 +435,7 @@ body {
 
 .s2s-cmd-kind {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   color: var(--s2s-mute);
 }
 
@@ -449,7 +445,7 @@ body {
 }
 
 .s2s-cmd-sub {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--s2s-mute);
 }
 
@@ -497,7 +493,8 @@ body {
 
 .s2s-hero-h1 em {
   font-style: italic;
-  color: var(--s2s-rust);
+  /* House rule: the system drawing below carries the page's one rust mark, so the headline turn is italic ink. */
+  color: var(--s2s-ink);
 }
 
 .s2s-hero-lede {
@@ -577,7 +574,7 @@ body {
   background: var(--s2s-paper);
   color: var(--s2s-ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   cursor: pointer;
   transition: transform 160ms var(--s2s-ease), opacity 160ms var(--s2s-ease);
 }
@@ -654,7 +651,7 @@ body {
   display: flex;
   justify-content: space-between;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   color: var(--s2s-mute);
 }
 
@@ -675,7 +672,7 @@ body {
 }
 
 .s2s-osc-lbl {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   color: var(--s2s-mute);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -769,7 +766,7 @@ body {
 .s2s-plate-canvas {
   overflow: hidden;
   border-radius: 2px;
-  background: #f4ede1;
+  background: var(--page);
 }
 
 .s2s-plate-img {
@@ -791,7 +788,7 @@ body {
   padding-top: 8px;
   border-top: 1px solid var(--s2s-hair);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   color: var(--s2s-mute);
 }
 
@@ -902,7 +899,7 @@ body {
 
 .s2s-drawer-basis {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   padding: 4px 8px;
@@ -920,7 +917,7 @@ body {
 
 .s2s-drawer-k {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--s2s-mute);
@@ -933,7 +930,7 @@ body {
 
 .s2s-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.84rem;
+  font-size: 0.875rem;
 }
 
 .s2s-drawer-limit {
@@ -1044,13 +1041,13 @@ body {
 }
 
 .s2s-seal-state {
-  font-size: 0.66rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
 
 .s2s-seal-sub {
-  font-size: 0.56rem;
+  font-size: 0.875rem;
   letter-spacing: 0.06em;
   margin-top: 2px;
 }
@@ -1070,7 +1067,7 @@ body {
 
 .s2s-seal-foot {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   color: var(--s2s-mute);
 }
 
@@ -1118,7 +1115,7 @@ body {
     background: transparent;
     color: var(--s2s-mute);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.76rem;
+    font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
   }
@@ -1147,7 +1144,7 @@ body {
 .nf-theme-toggle {
   white-space: nowrap;
   padding: 5px 10px;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 
 
@@ -1179,7 +1176,7 @@ body {
   border: 1px solid var(--s2s-hair2);
   background: var(--s2s-page);
   color: var(--s2s-mute);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
   transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
@@ -1208,13 +1205,13 @@ body {
 
 .nf-sms-ms {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   opacity: 0.78;
 }
 
 .nf-sms-sep {
   color: var(--s2s-mute);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 
 .nf-lat-wrap {
@@ -1257,8 +1254,8 @@ body {
 }
 
 /* Sense-to-Silicon Archival Monograph Polish (v24) */
-[data-theme='light'] body,
-:root:not([data-theme='dark']) body {
+[data-theme='research-light'] body,
+:root:not([data-theme='research-dark']) body {
   background-image:
     radial-gradient(rgba(33, 26, 22, 0.035) 0.6px, transparent 0.6px);
   background-size: 18px 18px;
@@ -1285,3 +1282,20 @@ body {
   border: 1px solid var(--s2s-hair-2);
   margin-bottom: 10px;
 }
+
+/* ---- House floor (Sense to Silicon house style): text at least 14px, tap targets at least 44px. ----
+   Unlayered, so it wins over the kit's layered component rules on this page only. */
+.nf-theme-toggle { min-height: 44px; min-width: 44px; font-size: 0.875rem; }
+.s2s-cmd-kind, .s2s-cmd-sub, .s2s-sheet-eyebrow, .s2s-drawer-k, .s2s-fig-num, .s2s-fig-plate span,
+.s2s-plate-cap, .s2s-plate-cap *, .s2s-detents span, .sub-sep, .api-health,
+.sd-evm__small, .sd-evm__count, .sd-evm__hd, .sd-card__kicker, .sd-tag, .sd-reveal__side, .sd-reveal__kicker,
+.sd-reveal__title, .sd-note__title { font-size: 0.875rem; }
+.sd-card__link, .sd-evm__link { display: inline-flex; align-items: center; min-height: 44px; }
+.s2v .nav a, .s2v-skip { min-width: 44px; min-height: 44px; justify-content: center; }
+.s2v-skip { display: inline-flex; align-items: center; }
+input[type='range'].s2s-range { height: 44px; }
+
+.s2s-wafer-grid { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)) !important; }
+.s2s-die { min-width: 44px; min-height: 44px; }
+.nf-sms-btn { min-height: 44px; }
+.sd-v3__chip { min-height: 44px; }

@@ -281,22 +281,22 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
               <div>
                 <div className="s2s-drawer-k">1. CONTACT CHECK</div>
                 <div style={{ fontWeight: 700, fontSize: '1.05rem', marginTop: 4 }}>54 / 60 sensors clean</div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--s2s-mute)' }}>Heartbeat heard clearly through scalp</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--s2s-mute)' }}>Heartbeat heard clearly through scalp</div>
               </div>
               <div>
                 <div className="s2s-drawer-k">2. DEEP LIGHT SHARE</div>
                 <div style={{ fontWeight: 700, fontSize: '1.05rem', marginTop: 4, color: 'var(--s2s-rust)' }}>74% cerebral cortex</div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--s2s-mute)' }}>Late photons @ 957 ps isolated</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--s2s-mute)' }}>Late photons @ 957 ps isolated</div>
               </div>
               <div>
                 <div className="s2s-drawer-k">3. AI LATENCY</div>
                 <div style={{ fontWeight: 700, fontSize: '1.05rem', marginTop: 4 }}>42 ms on CPU</div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--s2s-mute)' }}>6× faster than 3.76 Hz headset rate</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--s2s-mute)' }}>6× faster than 3.76 Hz headset rate</div>
               </div>
               <div>
                 <div className="s2s-drawer-k">4. OUTPUT SCORE</div>
                 <div style={{ fontWeight: 700, fontSize: '1.05rem', marginTop: 4 }}>Trait 32d + State 32d</div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--s2s-mute)' }}>Steady baseline split from passing mood</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--s2s-mute)' }}>Steady baseline split from passing mood</div>
               </div>
             </div>
           )}
@@ -371,7 +371,7 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
             <div>
               <span className="s2s-drawer-k">First Buyers &amp; Key Milestone</span>
               <div style={{ marginTop: 4, fontWeight: 600, fontSize: '0.88rem', color: 'var(--s2s-rust)' }}>{activeH.buyer}</div>
-              <div style={{ marginTop: 6, fontSize: '0.86rem', color: 'var(--s2s-mute)', lineHeight: 1.5 }}>{activeH.milestone}</div>
+              <div style={{ marginTop: 6, fontSize: '0.875rem', color: 'var(--s2s-mute)', lineHeight: 1.5 }}>{activeH.milestone}</div>
             </div>
           </div>
         </Card>
@@ -494,7 +494,7 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
                 background: 'var(--s2s-sand)',
                 padding: '10px 12px',
                 borderRadius: 5,
-                fontSize: '0.76rem',
+                fontSize: '0.875rem',
                 overflowX: 'auto',
                 margin: 0,
               }}
@@ -506,7 +506,7 @@ curl -H "X-API-Key: $NEUROFLOW_API_KEY" http://localhost:8008/api/health`}
           </Card>
 
           <Card kicker="OPEN COMMUNITY BENCHMARK LEADERBOARD" title="Verify Our Numbers or Submit Your Own Model">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem', marginBottom: 12 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem', marginBottom: 12 }}>
               <thead>
                 <tr style={{ borderBottom: '1.5px solid var(--s2s-ink)', textAlign: 'left' }}>
                   <th style={{ padding: '6px 4px' }}>#</th>
@@ -522,7 +522,7 @@ curl -H "X-API-Key: $NEUROFLOW_API_KEY" http://localhost:8008/api/health`}
                     </td>
                     <td style={{ padding: '7px 4px' }}>
                       <div style={{ fontWeight: 600 }}>{row.model}</div>
-                      <div style={{ fontSize: '0.74rem', color: 'var(--s2s-mute)' }}>{row.dataset} · {row.license}</div>
+                      <div style={{ fontSize: '0.875rem', color: 'var(--s2s-mute)' }}>{row.dataset} · {row.license}</div>
                     </td>
                     <td style={{ padding: '7px 4px', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}>
                       {row.metric}

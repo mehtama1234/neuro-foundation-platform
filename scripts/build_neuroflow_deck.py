@@ -13,6 +13,11 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import house_deck_shell as shell  # noqa: E402
+from build_house_figures import stability_values  # noqa: E402
 
 RUST = "#9a4a22"
 ESP = "#3a2e26"
@@ -418,22 +423,30 @@ def stage_slide_5() -> str:
     h: list[str] = []
     h.append(t(0, 18, "REAL HUMAN KERNEL FLOW 2 RECORDINGS · 60 CORTICAL CHANNELS (2.23 GB)", 15, MUTE, 600, ls=2))
 
-    # Left: 10 x 6 sensor grid (calm espresso + sand; ONLY the focal verified cluster uses subtle warm highlight)
-    h.append('<g transform="translate(0,38)">')
-    for r in range(6):
-        for c in range(10):
-            in_focus = r < 3 and c < 5
-            col = ESP if in_focus else SAND
-            h.append(f'<rect x="{c*62}" y="{r*54}" width="54" height="46" rx="5" fill="{col}" stroke="{LINE if not in_focus else ESP}" stroke-width="1"/>')
-            h.append(t(c * 62 + 27, r * 54 + 28, f"C{r*10+c+1:02d}", 13, PAPER if in_focus else MUTE, 600, "middle"))
-    h.append(f'<rect x="-4" y="-4" width="310" height="162" rx="6" fill="none" stroke="{INK}" stroke-width="2.4"/>')
-    h.append(f'<line x1="306" y1="76" x2="344" y2="76" stroke="{INK}" stroke-width="2.2"/>')
-    h.append(f'<rect x="344" y="48" width="276" height="56" rx="8" fill="{PAPER}" stroke="{INK}" stroke-width="1.8"/>')
-    h.append(t(362, 72, "60 / 60 sensors pass cardiac QC", 16, INK, 600))
-    h.append(t(362, 92, "Welch 0.8–1.8 Hz heartbeat check", 14, MUTE))
+    # Left: a hand-made, to-scale chart of repeat-visit stability on the 2 real people (values read from
+    # dashboard/ds006545_*.json by build_house_figures.stability_values), then the sensor check in words.
+    sv = stability_values()
+    h.append('<g transform="translate(0,40)">')
+    x0, bw = 0, 520
+    for tk in (0, 0.5, 1):
+        xx = x0 + bw * tk
+        h.append(f'<line x1="{xx:.0f}" y1="0" x2="{xx:.0f}" y2="206" stroke="{LINE}" stroke-width="1.5"/>')
+        h.append(t(xx, 228, f"{tk:g}", 14, MUTE, 500, "start" if tk == 0 else "middle"))
+    for i, (name, val, focus) in enumerate(sv["bars"]):
+        yy = i * 70
+        h.append(t(x0, yy + 18, name, 17, INK, 600))
+        if focus:
+            h.append(f'<rect x="{x0}" y="{yy + 28}" width="{bw * val:.0f}" height="26" fill="url(#hatch-rust)" stroke="{RUST}" stroke-width="2"/>')
+        else:
+            h.append(f'<rect x="{x0}" y="{yy + 28}" width="{bw * val:.0f}" height="26" fill="{ESP}"/>')
+        h.append(t(x0 + bw * val + 10, yy + 48, f"{val:.3f}", 17, RUST if focus else INK, 600))
+    h.append(f'<rect x="{x0 + 520}" y="240" width="100" height="28" rx="14" fill="{PAPER}" stroke="{INK}" stroke-width="1.3"/>')
+    h.append(t(x0 + 570, 259, "Measured", 14, INK, 600, "middle"))
+    h.append(t(x0, 262, f"Repeat-visit stability · {sv['n_subjects']} people, {sv['visits']} visits each", 15, MUTE, 500))
+    h.append(f'<rect x="0" y="286" width="420" height="56" rx="8" fill="{PAPER}" stroke="{INK}" stroke-width="1.8"/>')
+    h.append(t(18, 310, "60 / 60 sensors pass cardiac QC", 16, INK, 600))
+    h.append(t(18, 330, "Welch 0.8–1.8 Hz heartbeat check", 14, MUTE))
     h.append("</g>")
-    h.append(t(0, 392, "OpenNeuro ds005927 (394.7 MB, 3 tasks) + ds006545 (1.84 GB, 5,400–8,340 raw channels).", 16, MUTE))
-
     # Right: Solid checkmarks (verified) vs Dashed open circles (not run yet) — exact Slide 4 pattern!
     items = [
         (True, "Real scaling law holds (ds005927)", "loss drops monotonically 1.245 → 0.980 → 0.963 → 0.925"),
@@ -450,7 +463,7 @@ def stage_slide_5() -> str:
         else:
             h.append(f'<circle cx="716" cy="{yy}" r="18" fill="none" stroke="{MISS}" stroke-width="2.4" stroke-dasharray="5 4"/>')
         h.append(t(752, yy - 2, title, 21, INK if done else MUTE, 600))
-        h.append(t(752, yy + 22, sub, 16, RUST if i == 2 else MUTE))
+        h.append(t(752, yy + 22, sub, 16, MUTE))
 
     return f'<svg width="1456" height="426" viewBox="0 0 1456 426"><g {F}>' + "".join(h) + "</g></svg>"
 
@@ -848,79 +861,17 @@ SLIDES = [
 ]
 
 
-HTML_HEAD = """<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeuroFlow Platform — Hand-Crafted Illustrated Deck (Sense-to-Silicon Style)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
+SLIDE_CSS = r"""
+.slide *{box-sizing:border-box;margin:0}
+.slide{
   --page:#f3ede2; --paper:#fbf7f0; --sand:#ece4d5; --line:#d9cdba;
   --ink:#2b2622; --mute:#5a5047; --miss:#8f7d69; --esp:#3a2e26;
   --rust:#9a4a22; --peach:#e3b98f; --psoft:#f5e6d3;
-}
-*{box-sizing:border-box;margin:0}
-body{
-  background:#1c1612;
-  font-family:'Source Serif 4',Georgia,serif;
-  color:var(--ink);
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  padding:16px 0 36px;
-}
-.topbar{
-  width:min(1600px,96vw);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:12px;
-  font:500 13px 'IBM Plex Sans Condensed',sans-serif;
-  letter-spacing:.06em;
-  color:#d9cdba;
-}
-.topbar .dots{display:flex;gap:5px}
-.topbar .dot{
-  width:26px;height:24px;border-radius:4px;
-  border:1px solid rgba(243,237,226,.24);
-  background:transparent;color:#c7b8a3;
-  font:600 12px 'IBM Plex Sans Condensed',sans-serif;
-  cursor:pointer;
-}
-.topbar .dot.on{background:var(--rust);border-color:var(--rust);color:var(--paper)}
-.topbar .btns button{
-  background:transparent;color:var(--paper);
-  border:1px solid rgba(243,237,226,.28);
-  padding:5px 12px;border-radius:4px;cursor:pointer;
-  font:500 13px 'IBM Plex Sans Condensed',sans-serif;
-  letter-spacing:.05em;margin-left:6px;
-}
-.topbar .btns button:hover{border-color:var(--paper);background:rgba(243,237,226,.08)}
-
-.viewport{
-  width:100%;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-}
-.slide-wrap{
-  display:none;
-  transform-origin:top center;
-}
-.slide-wrap.active{display:block}
-body.scroll-all .slide-wrap{display:block;margin-bottom:28px}
-
-.slide{
+  color:var(--ink); font-family:'Source Serif 4',Georgia,serif; box-sizing:border-box;
   width:1600px;height:900px;
   background:var(--page);
   position:relative;overflow:hidden;
   padding:42px 72px 0;
-  box-shadow:0 20px 56px rgba(0,0,0,.42);
 }
 .spine{display:flex;align-items:center;gap:0;height:44px;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
 .spine .brand{font:600 14px 'IBM Plex Sans Condensed',sans-serif;letter-spacing:.16em;margin-right:auto}
@@ -959,18 +910,11 @@ section.has-badge .q, section.has-badge .a, section.has-badge .why{max-width:129
 }
 .src .nx{color:var(--ink);font-weight:600;letter-spacing:.04em}
 
-@page { size: 1600px 900px; margin: 0; }
-@media print {
-  body{background:var(--page);padding:0;display:block}
-  .topbar{display:none}
-  .slide-wrap{display:block !important;transform:none !important;height:900px !important;margin:0 !important;page-break-after:always;break-after:page}
-  .slide{box-shadow:none}
-}
-</style>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute">
+"""
+
+SVG_DEFS = """<svg width="0" height="0" style="position:absolute">
  <defs>
+  <pattern id="hatch-rust" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f6e9dc"/><line x1="0" y1="0" x2="0" y2="7" stroke="#9a4a22" stroke-width="2"/></pattern>
   <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fbf7f0"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b9a78f" stroke-width="2.4"/></pattern>
   <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#3a2e26" stroke-width="1.9"/></marker>
 
@@ -994,84 +938,16 @@ section.has-badge .q, section.has-badge .a, section.has-badge .why{max-width:129
  </defs>
 </svg>
 
-<div class="topbar">
-  <div style="display:flex;align-items:center;gap:12px;">
-    <a href="../" style="color:#f3ede2;text-decoration:none;border:1px solid #6b5c4e;padding:4px 10px;border-radius:4px;font-size:12px;letter-spacing:.04em;">← Signal Desk</a>
-    <a href="../booklet/" style="color:#e3b98f;text-decoration:none;font-size:12px;letter-spacing:.04em;">Whitepaper Booklet ↗</a>
-    <span id="counter">SLIDE 01 / 08 · NeuroFlow Platform (Hand-Crafted SVG Edition)</span>
-  </div>
-  <div class="dots" id="dots"></div>
-  <div class="btns">
-    <button onclick="go(-1)">‹ Prev</button>
-    <button onclick="go(1)">Next ›</button>
-    <button onclick="toggleScroll()" id="scrollBtn">All Slides</button>
-    <a href="neuroflow_deck.pdf" download style="color:#f3ede2;text-decoration:none;border:1px solid #9a4a22;background:#9a4a22;padding:5px 10px;border-radius:4px;font-size:12px;">Download PDF ↓</a>
-    <button onclick="window.print()">Print</button>
-  </div>
-</div>
-
-<div class="viewport" id="viewport">
 """
 
-HTML_FOOT = """</div>
-<script>
-const wraps = Array.from(document.querySelectorAll('.slide-wrap'));
-const dotsEl = document.getElementById('dots');
-let cur = 0;
+HTML_HEAD = (
+    shell.head("NeuroFlow Platform — Hand-Crafted Illustrated Deck (Sense-to-Silicon Style)", SLIDE_CSS)
+    + SVG_DEFS
+    + shell.bar([("../", "← Signal Desk"), ("../booklet/", "Whitepaper Booklet ↗")],
+                "SLIDE 01 / 12 · NeuroFlow Platform (Hand-Crafted SVG Edition)", "neuroflow_deck.pdf", heading="NeuroFlow Platform — Hand-Crafted Illustrated Deck")
+)
 
-wraps.forEach((_, i) => {
-  const b = document.createElement('button');
-  b.className = 'dot' + (i === 0 ? ' on' : '');
-  b.textContent = String(i + 1).padStart(2, '0');
-  b.onclick = () => show(i);
-  dotsEl.appendChild(b);
-});
-
-function rescale() {
-  const availW = Math.min(window.innerWidth - 32, 1600);
-  const availH = window.innerHeight - 86;
-  const isAll = document.body.classList.contains('scroll-all');
-  const s = isAll ? Math.min(1, availW / 1600) : Math.min(1, availW / 1600, availH / 900);
-  wraps.forEach(w => {
-    w.style.transform = `scale(${s})`;
-    w.style.height = `${Math.round(900 * s)}px`;
-    w.style.width = `${Math.round(1600 * s)}px`;
-  });
-}
-
-function show(idx) {
-  cur = (idx + wraps.length) % wraps.length;
-  wraps.forEach((w, i) => w.classList.toggle('active', i === cur));
-  Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('on', i === cur));
-  document.getElementById('counter').textContent =
-    `SLIDE ${String(cur + 1).padStart(2, '0')} / ${String(wraps.length).padStart(2, '0')} · NeuroFlow Platform (Hand-Crafted SVG Edition)`;
-  rescale();
-}
-function go(d) { show(cur + d); }
-function toggleScroll() {
-  document.body.classList.toggle('scroll-all');
-  document.getElementById('scrollBtn').textContent =
-    document.body.classList.contains('scroll-all') ? 'Single Slide' : 'All Slides';
-  rescale();
-}
-
-const params = new URLSearchParams(window.location.search);
-if (params.has('slide')) {
-  const n = parseInt(params.get('slide'), 10);
-  if (!Number.isNaN(n) && n >= 1 && n <= wraps.length) cur = n - 1;
-}
-show(cur);
-window.addEventListener('resize', rescale);
-window.addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); }
-  if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-  if (e.key === 'Home') show(0);
-  if (e.key === 'End') show(wraps.length - 1);
-});
-</script>
-</body>
-</html>
-"""
+HTML_FOOT = shell.foot("NeuroFlow Platform (Hand-Crafted SVG Edition)", extra_keys=True)
 
 
 def build() -> None:

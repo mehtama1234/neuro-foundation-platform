@@ -9,6 +9,8 @@ import { OpticalWindowPlate } from './OpticalWindowPlate';
 import { PhotonPulseHero } from './PhotonPulseHero';
 import { TrialTimelinePlate } from './TrialTimelinePlate';
 import { WorktoolsRibbon } from './WorktoolsRibbon';
+import { HATCH_DEFS, SYSTEM_FIGURE } from '../house/figures';
+import '../house/figures.css';
 
 export type RoomId = 'story' | 'mechanism' | 'control' | 'decision';
 
@@ -107,6 +109,12 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
             </ButtonRow>
           </div>
         </aside>
+      </section>
+
+      {/* House-style system drawing, generated at build time by scripts/build_house_figures.py (one rust mark: the AI layer). */}
+      <section className="nf-section nf-house" data-hk-scope aria-label="Five layers, from the headset to the web browser">
+        <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: HATCH_DEFS }} />
+        <div dangerouslySetInnerHTML={{ __html: SYSTEM_FIGURE }} />
       </section>
 
       {/* Architectural 4-Tile Platform Worktools & Live Artifacts Dock */}

@@ -231,18 +231,18 @@ export function HeadsetCutawaySVG() {
             background: 'var(--s2s-paper)',
           }}
         >
-          <div style={{ fontSize: '0.72rem', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', color: 'var(--s2s-mute)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
+          <div style={{ fontSize: '0.875rem', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', color: 'var(--s2s-mute)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
             {layer.code}
           </div>
           <h4 style={{ margin: '6px 0 8px', fontSize: '1.12rem', fontWeight: 700, color: 'var(--s2s-ink)' }}>
             {layer.name}
           </h4>
-          <div style={{ fontSize: '0.84rem', color: 'var(--s2s-mute)', marginBottom: 14 }}>
+          <div style={{ fontSize: '0.875rem', color: 'var(--s2s-mute)', marginBottom: 14 }}>
             {layer.spec}
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderTop: '1px solid var(--s2s-line)', borderBottom: '1px solid var(--s2s-line)', padding: '10px 0', marginBottom: 12 }}>
-            <span style={{ fontSize: '0.84rem', color: 'var(--s2s-mute)' }}>Key Hardware Parameter</span>
+            <span style={{ fontSize: '0.875rem', color: 'var(--s2s-mute)' }}>Key Hardware Parameter</span>
             <span style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontWeight: 700, fontSize: '0.95rem', color: 'var(--s2s-rust)' }}>
               {layer.metric}
             </span>

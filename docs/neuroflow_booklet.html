@@ -4,122 +4,147 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>NeuroFlow Platform v1.0 — Edition 52 Whitepaper Booklet</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../house-kit/fonts.css" />
+<link rel="stylesheet" href="../house-kit/tokens.css" />
+<link rel="stylesheet" href="../house-kit/fonts-ui.css" />
+<link rel="stylesheet" href="../house-kit/components.css" />
+<link rel="stylesheet" href="../house-kit/drawkit/drawkit.css" />
 <style>
+  /* House style (signal-desk-ui house kit): tokens only, light and dark from the reader's setting. */
   @page { size: letter; margin: 0.75in 0.8in; }
-  :root {
-    --page: #f3ede2; --paper: #fbf7f0; --sand: #ece4d5; --line: #d9cdba;
-    --ink: #2b2622; --mute: #5a5047; --esp: #3a2e26; --rust: #9a4a22;
+  body { padding: 0 0 var(--s6); }
+  .hk-appbar {
+    position: sticky; top: 0; z-index: 10; background: var(--bar); color: var(--on-bar);
+    border-bottom: 1px solid var(--bar-line);
   }
-  * { box-sizing: border-box; }
-  body {
-    background: var(--page); color: var(--ink);
-    font-family: 'Source Serif 4', Georgia, serif;
-    line-height: 1.58; margin: 0; padding: 32px 20px 72px;
+  .hk-appbar__in {
+    max-width: 960px; margin: 0 auto; padding: 0 var(--gutter); min-height: var(--bar-h);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s2);
   }
+  .hk-appbar__brand { font: 400 var(--t-h3)/1 var(--font-display); margin-right: auto; }
+  .hk-appbar a, .hk-appbar button {
+    display: inline-flex; align-items: center; min-height: var(--hit); padding: 0 var(--s1);
+    color: var(--on-bar); font: 500 var(--t-body)/1 var(--font-ui); text-decoration: underline;
+    text-decoration-color: var(--bar-line); text-underline-offset: 4px;
+    background: none; border: 0; cursor: pointer;
+  }
+  .hk-appbar a:hover, .hk-appbar button:hover { text-decoration-color: var(--on-bar); }
+  .hk-appbar :focus-visible { outline: 2px solid var(--on-bar); outline-offset: 2px; }
   .book {
-    max-width: 840px; margin: 0 auto; background: var(--paper);
+    max-width: 880px; margin: var(--s4) auto 0; background: var(--card);
     border: 1px solid var(--line); border-top: 4px solid var(--ink);
-    padding: 48px 56px;
+    padding: var(--s5) clamp(var(--gutter), 6vw, var(--s6)); box-shadow: var(--shadow-sheet);
   }
+  @media (max-width: 700px) { .book { margin-top: 0; border-left: 0; border-right: 0; } }
   .eyebrow {
-    font-family: 'IBM Plex Sans Condensed', sans-serif;
-    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute);
+    font: 500 var(--t-label)/1.5 var(--font-mono); letter-spacing: var(--track-kicker);
+    text-transform: uppercase; color: var(--mute);
   }
-  h1 {
-    font-family: 'Fraunces', Georgia, serif; font-size: 2.25rem; font-weight: 400;
-    line-height: 1.14; margin: 8px 0 12px; letter-spacing: -0.02em;
-  }
-  h1 em { font-style: italic; color: var(--mute); }
+  h1 { margin: var(--s1) 0 var(--s15); }
+  h1 em { font-style: italic; color: var(--ink); }
   .duo-box {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s2) var(--s3);
     border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink);
-    padding: 14px 0; margin: 20px 0 28px; font-size: 0.94rem;
+    padding: var(--s2) 0; margin: var(--s3) 0 var(--s4); font: 400 var(--t-body)/1.6 var(--font-read);
   }
   .duo-tag {
-    display: inline-block; font-family: 'IBM Plex Sans Condensed', sans-serif;
-    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; padding: 2px 7px;
-    border-radius: 3px; margin-bottom: 5px;
+    display: inline-block; font: 600 var(--t-label)/1.4 var(--font-ui); letter-spacing: .08em;
+    padding: 2px var(--s1); border-radius: 3px;
   }
-  .duo-tag.w { background: var(--esp); color: var(--paper); }
-  .duo-tag.p { background: var(--paper); color: var(--ink); border: 1.3px solid var(--ink); }
-  h2 {
-    font-family: 'Fraunces', Georgia, serif; font-size: 1.42rem; font-weight: 400;
-    border-top: 1px solid var(--line); padding-top: 20px; margin-top: 34px;
+  .duo-tag.w { background: var(--espresso); color: var(--on-dark); }
+  .duo-tag.p { background: var(--card); color: var(--ink); border: 1.25px solid var(--ink); }
+  h2 { border-top: 1px solid var(--line); padding-top: var(--s3); margin-top: var(--s5); }
+  p { font-size: var(--t-read); }
+  code { font-family: var(--font-mono); font-size: .9em; overflow-wrap: anywhere; }
+  figure.plate {
+    margin: var(--s3) 0; padding: var(--s15); border: 1px solid var(--line); background: var(--paper);
   }
-  p { max-width: 68ch; font-size: 1rem; }
-  figure {
-    margin: 22px 0; padding: 12px; border: 1px solid var(--line); background: var(--page);
+  figure.plate img { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
+  @media (prefers-color-scheme: dark) {
+    figure.plate img { mix-blend-mode: normal; filter: brightness(.92); }
   }
-  figure img { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
-  figcaption {
-    display: flex; justify-content: space-between; gap: 12px;
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--mute);
-    border-top: 1px solid var(--line); padding-top: 7px; margin-top: 7px;
+  figure.plate figcaption {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s15);
+    font: 400 var(--t-label)/1.5 var(--font-mono); color: var(--mute);
+    border-top: 1px solid var(--line); padding-top: var(--s1); margin-top: var(--s1);
   }
-  table {
-    width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.86rem;
-  }
-  th, td { padding: 9px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .hk-scope { margin: var(--s4) 0; padding: var(--s3) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; margin: var(--s2) 0; font: 400 var(--t-body)/1.5 var(--font-ui); }
+  th, td { padding: var(--s1) var(--s0); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   th {
-    font-family: 'IBM Plex Sans Condensed', sans-serif; font-size: 0.76rem;
-    text-transform: uppercase; letter-spacing: 0.06em; color: var(--mute);
-    border-bottom: 1.5px solid var(--ink);
+    font: 600 var(--t-label)/1.4 var(--font-ui); text-transform: uppercase; letter-spacing: .06em;
+    color: var(--mute); border-bottom: 1.5px solid var(--ink);
   }
-  td.num { text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; white-space: nowrap; }
-  .rust-focal { color: var(--rust); font-weight: 700; }
-  .subcode { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; color: var(--mute); }
+  td.num { text-align: right; font-family: var(--font-mono); font-weight: 600; white-space: nowrap; }
+  /* On a phone each row becomes a small stacked card, so nothing scrolls sideways. */
+  @media (max-width: 700px) {
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    tr { border-bottom: 1.5px solid var(--ink); padding: var(--s1) 0; }
+    td { border: 0; padding: 2px 0; }
+    td.num { text-align: left; }
+  }
+  .rust-focal { color: var(--ink); font-weight: 700; }
+  .subcode { font: 400 var(--t-label)/1.5 var(--font-mono); color: var(--mute); overflow-wrap: anywhere; }
   .basis-pill {
-    display: inline-block; font-family: 'IBM Plex Sans Condensed', sans-serif;
-    font-size: 0.72rem; padding: 2px 7px; border: 1px solid var(--ink); border-radius: 3px; white-space: nowrap;
+    display: inline-block; font: 500 var(--t-label)/1.4 var(--font-ui);
+    padding: 2px var(--s1); border: 1px solid var(--ink); border-radius: 3px;
   }
-  .limit-col { font-size: 0.82rem; color: var(--mute); }
+  .limit-col { color: var(--mute); }
   .seal-row {
-    display: flex; align-items: center; gap: 12px; padding: 10px 0;
-    border-bottom: 1px dashed var(--line); font-size: 0.9rem;
+    display: flex; align-items: center; gap: var(--s15); padding: var(--s15) 0;
+    border-bottom: 1px dashed var(--line); font: 400 var(--t-body)/1.5 var(--font-read);
   }
   .seal-circle {
-    flex: none; width: 42px; height: 42px; border-radius: 999px;
+    flex: none; width: 48px; height: 48px; border-radius: 999px;
     border: 1.5px dashed var(--mute); display: inline-flex; align-items: center; justify-content: center;
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.64rem; color: var(--mute);
+    font: 500 var(--t-label)/1 var(--font-mono); color: var(--mute);
+    background: var(--hatch-ground);
   }
   .colophon {
-    margin-top: 40px; padding-top: 14px; border-top: 2px solid var(--ink);
-    display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--mute);
-    font-family: 'IBM Plex Mono', monospace;
-  }
-  .nav-bar {
-    position: fixed; top: 14px; right: 16px; display: flex; gap: 8px; align-items: center;
-    background: rgba(251, 247, 240, 0.94); border: 1px solid var(--line);
-    padding: 6px 8px; border-radius: 6px; backdrop-filter: blur(6px);
-  }
-  .nav-link {
-    color: var(--ink); text-decoration: none; padding: 6px 10px; border-radius: 4px;
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; border: 1px solid var(--line);
-    background: var(--paper);
-  }
-  .nav-link:hover { border-color: var(--ink); }
-  .print-btn {
-    background: var(--esp); color: var(--paper);
-    border: none; padding: 7px 12px; border-radius: 4px; cursor: pointer;
-    font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem;
+    margin-top: var(--s5); padding-top: var(--s15); border-top: 2px solid var(--ink);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1);
+    font: 400 var(--t-label)/1.5 var(--font-mono); color: var(--mute);
   }
   @media print {
-    body { background: var(--paper); padding: 0; }
-    .book { border: none; padding: 0; max-width: none; }
-    .nav-bar { display: none; }
+    .hk-appbar { display: none; }
+    body { background: var(--card); padding: 0; }
+    .book { border: none; padding: 0; max-width: none; box-shadow: none; margin: 0; }
   }
+
+.hk-bars{list-style:none;margin:0;padding:0;display:grid;gap:var(--s15)}
+.hk-bars li{display:grid;gap:var(--s0)}
+.hk-bars__name{font:500 var(--t-body)/1.35 var(--font-ui);color:var(--ink)}
+.hk-bars__row{display:grid;grid-template-columns:1fr 4.5em;align-items:center;gap:var(--s1)}
+.hk-bars__track{display:block;width:100%;height:28px;border-left:1.25px solid var(--ink);border-right:1px dashed var(--line-strong)}
+.hk-bars__q{fill:var(--line)}
+.hk-bars__bar{fill:var(--ink)}
+.hk-bars__bar--focus{fill:url(#dk-focus);stroke:var(--rust);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.hk-bars__v{font:600 var(--t-body)/1 var(--font-mono);color:var(--ink)}
+.hk-bars__v--focus{color:var(--rust)}
+.hk-bars__ticks{display:flex;justify-content:space-between;font:400 var(--t-label)/1 var(--font-mono);color:var(--mute)}
+.hk-bars__ticks i{font-style:normal}
+/* On a phone the callouts would overlap: show the part list as a numbered key under the drawing instead. */
+@media (max-width:700px){
+  .hk-drawn--key .hk-cos,.hk-drawn--key .dk .co-l,.hk-drawn--key .dk .co-d{display:none}
+  .hk-drawn--key .hk-sr{position:static;width:auto;height:auto;margin:var(--s15) 0 0;padding:0 0 0 var(--s3);overflow:visible;clip:auto;white-space:normal;
+    font:400 var(--t-body)/1.5 var(--font-ui);color:var(--ink)}
+}
+
 </style>
 </head>
 <body>
-  <div class="nav-bar">
-    <a class="nav-link" href="../">← Signal Desk</a>
-    <a class="nav-link" href="../deck/">12-Slide Deck ↗</a>
-    <a class="nav-link" href="neuroflow_booklet.pdf" download>Download PDF ↓</a>
-    <button class="print-btn" onclick="window.print()">[ Print ]</button>
-  </div>
-  <article class="book">
+  <header class="hk-appbar">
+    <nav class="hk-appbar__in" aria-label="NeuroFlow pages">
+      <span class="hk-appbar__brand">NeuroFlow</span>
+      <a href="../">← Signal Desk</a>
+      <a href="../deck/">12-Slide Deck ↗</a>
+      <a href="neuroflow_booklet.pdf" download>Download PDF ↓</a>
+      <button type="button" onclick="window.print()">Print</button>
+    </nav>
+  </header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg>
+  <article class="book" id="main">
     <div class="eyebrow">NeuroFlow Platform v1.1 · Single-Source Provenance Booklet · Generated 2026-12-13T00:34:05Z</div>
     <h1>An ECG for the human brain — <em>without a $3M hospital scanner</em></h1>
 
@@ -138,11 +163,12 @@
     </div>
 
     <h2>0. Why Brain Medicine Still Guesses (and the Four Physical Walls)</h2>
-    <figure>
+    <figure class="plate">
       <img src="plates/plate_02_mri_vs_wearable.jpg" alt="Plate II: $3M MRI Vault vs Wearable Optical Headband" />
       <figcaption>
         <span>PLATE II — The Access Bottleneck: $3M MRI Vault vs. Everyday Wearable Chair</span>
         <span>EDITION 52 · SINGLE-SOURCE</span>
+        <span class="hk-pill hk-label" data-hk-label>Illustrative</span>
       </figcaption>
     </figure>
     <p>
@@ -186,20 +212,24 @@
         <tr><td><strong>Repeat-visit stability (model score, 0–1)</strong><br/><span class='subcode'>Shrout–Fleiss ICC(2,1) · Trait Subspace</span></td><td class='num'>0.997</td><td><span class='basis-pill'>Simulated benchmark</span></td><td class='limit-col'>Does not prove multi-hospital clinical diagnostic accuracy on patients with psychiatric illness.</td></tr><tr><td><strong>Repeat-visit stability after tuning on the same 2 people (Flow 2)</strong><br/><span class='subcode'>Held-out Tail P75 ICC(2,1) · OpenNeuro ds006545 · tuned</span></td><td class='num'>0.981</td><td><span class='basis-pill'>Tuned on the same 2 people</span></td><td class='limit-col'>Not a population result: tuned and scored on the same 2 people. Stability on new people is not yet measured.</td></tr><tr><td><strong>Decoding 3 real human tasks (chance = 0.333)</strong><br/><span class='subcode'>Frozen-Backbone Macro-F1 · OpenNeuro ds005927</span></td><td class='num'>0.513</td><td><span class='basis-pill'>Measured on real humans</span></td><td class='limit-col'>Limited to 3 controlled lab tasks on a single Kernel Flow 2 headset; real-world ambulatory tasks are untested.</td></tr><tr><td><strong>Both sensors together vs. one sensor alone</strong><br/><span class='subcode'>3-Way Modality Ablation · EEG + TD-fNIRS + HRF InfoNCE</span></td><td class='num'>0.995 vs 0.228</td><td><span class='basis-pill'>Simulated ablation</span></td><td class='limit-col'>Full paired EEG+TD-fNIRS clinical cohorts at 1,000+ subjects are not yet publicly available.</td></tr><tr><td><strong>Deep brain light arrival vs. shallow skin light</strong><br/><span class='subcode'>Semi-Infinite EBC Diffusion Green's Function · m₁ (ps)</span></td><td class='num'>959.7 ps vs 276.3 ps</td><td><span class='basis-pill'>Analytical physics</span></td><td class='limit-col'>Assumes homogeneous semi-infinite slab; layered Monte Carlo skull geometry varies across individuals.</td></tr><tr><td><strong>Modeled Phase II/III brain-drug trial savings</strong><br/><span class='subcode'>Two-Sample Power Model · d_eff = d_true · √ICC · enrich(AUC)</span></td><td class='num'>$17.7M (-71.1% N)</td><td><span class='basis-pill'>Planning estimate</span></td><td class='limit-col'>Assumes 0.85 stability, which has no source. At the measured median 0.268 the model gives $1.45M and the saving disappears below 0.253. FDA endpoint qualification and site recruitment overhead are not yet tested.</td></tr><tr><td><strong>Real paired EEG + fNIRS zero-shot alignment (ds004514)</strong><br/><span class='subcode'>OpenNeuro ds004514 · 10-20 MNI + SNIRF Zero-Shot Cosine</span></td><td class='num'>0.977</td><td><span class='basis-pill'>Measured on real humans</span></td><td class='limit-col'>Single-subject zero-shot check; full multi-subject EEG+fNIRS training requires the complete dataset.</td></tr>
       </tbody>
     </table>
+    <div class="hk-scope" data-hk-scope><figure class="hk-figure hk-chartfig" role="group" aria-label="Repeat-visit stability on 2 real people, on a scale from 0 to 1: Raw headset readings 0.307; NeuroFlow, no tuning 0.656; NeuroFlow, tuned on the same 2 people 0.981"><ol class="hk-bars"><li><span class="hk-bars__name">Raw headset readings</span><span class="hk-bars__row"><svg class="hk-bars__track" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="hk-bars__q" x="25" y="0" width="0.4" height="10"/><rect class="hk-bars__q" x="50" y="0" width="0.4" height="10"/><rect class="hk-bars__q" x="75" y="0" width="0.4" height="10"/><rect class="hk-bars__bar" x="0" y="1" width="30.7" height="8"/></svg><b class="hk-bars__v">0.307</b></span></li><li><span class="hk-bars__name">NeuroFlow, no tuning</span><span class="hk-bars__row"><svg class="hk-bars__track" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="hk-bars__q" x="25" y="0" width="0.4" height="10"/><rect class="hk-bars__q" x="50" y="0" width="0.4" height="10"/><rect class="hk-bars__q" x="75" y="0" width="0.4" height="10"/><rect class="hk-bars__bar" x="0" y="1" width="65.6" height="8"/></svg><b class="hk-bars__v">0.656</b></span></li><li><span class="hk-bars__name">NeuroFlow, tuned on the same 2 people</span><span class="hk-bars__row"><svg class="hk-bars__track" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="hk-bars__q" x="25" y="0" width="0.4" height="10"/><rect class="hk-bars__q" x="50" y="0" width="0.4" height="10"/><rect class="hk-bars__q" x="75" y="0" width="0.4" height="10"/><rect class="hk-bars__bar hk-bars__bar--focus" x="0" y="1" width="98.1" height="8"/></svg><b class="hk-bars__v hk-bars__v--focus">0.981</b></span></li><li class="hk-bars__scale" aria-hidden="true"><span></span><span class="hk-bars__row"><span class="hk-bars__ticks"><i>0</i><i>0.5</i><i>1</i></span><b class="hk-bars__v"></b></span></li></ol><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 2</b><span class="hk-figplate__t">Same score on a second visit? 2 people, 2 visits each. The tuned score was tuned on the same 2 people.</span><span class="hk-pill hk-label" data-hk-label>Measured</span></figcaption></figure></div>
 
     <h2>3. Measurement Physics &amp; Multimodal Architecture</h2>
-    <figure>
+    <div class="hk-scope" data-hk-scope><figure class="hk-figure hk-drawn hk-drawn--key" data-hk-loupe><div class="hk-stage" style="--ar:1.775"><svg class="dk" viewBox="-252.82 -165.00 676.26 381.00" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Five layers from the headset to the web browser, with the AI layer in focus; the hospital trial is not run"><title>Five layers from the headset to the web browser, with the AI layer in focus; the hospital trial is not run</title><polygon class="sh" points="0.0,18.0 116.9,85.5 26.0,138.0 -90.9,70.5"/><polygon class="ft e" points="0.0,-30.0 155.9,60.0 -90.9,202.5 -246.8,112.5"/><polygon class="fl e" points="-246.8,120.0 -90.9,210.0 -90.9,202.5 -246.8,112.5"/><polygon class="fr e" points="155.9,67.5 -90.9,210.0 -90.9,202.5 155.9,60.0"/><polygon class="side-h" points="-246.8,120.0 -90.9,210.0 -90.9,202.5 -246.8,112.5"/><path class="gl" d="M26.0 -15.0L-220.8 127.5M52.0 0.0L-194.9 142.5M77.9 15.0L-168.9 157.5M103.9 30.0L-142.9 172.5M129.9 45.0L-116.9 187.5M-26.0 -15.0L129.9 75.0M-52.0 0.0L103.9 90.0M-77.9 15.0L77.9 105.0M-103.9 30.0L52.0 120.0M-129.9 45.0L26.0 135.0M-155.9 60.0L0.0 150.0M-181.9 75.0L-26.0 165.0M-207.8 90.0L-52.0 180.0M-233.8 105.0L-77.9 195.0"/><path class="dash" d="M-90.9 37.5L-90.9 -99.0"/><path class="dash" d="M26.0 105.0L26.0 -31.5"/><path class="dash" d="M116.9 52.5L116.9 -84.0"/><g data-sp="layer 1: Headset Ingest"><polygon class="ft e" points="0.0,-15.0 116.9,52.5 26.0,105.0 -90.9,37.5"/><polygon class="fl e" points="-90.9,45.0 26.0,112.5 26.0,105.0 -90.9,37.5"/><polygon class="fr e" points="116.9,60.0 26.0,112.5 26.0,105.0 116.9,52.5"/></g><g data-sp="layer 1: Headset Ingest"><polygon class="ln-fill" points="0.0,-0.0 90.9,52.5 26.0,90.0 -65.0,37.5"/></g><g data-sp="layer 2: Physics Cleanup"><polygon class="ft e" points="0.0,-51.0 116.9,16.5 26.0,69.0 -90.9,1.5"/><polygon class="fl e" points="-90.9,9.0 26.0,76.5 26.0,69.0 -90.9,1.5"/><polygon class="fr e" points="116.9,24.0 26.0,76.5 26.0,69.0 116.9,16.5"/></g><g data-sp="layer 2: Physics Cleanup"><polygon class="ln-fill" points="0.0,-36.0 90.9,16.5 26.0,54.0 -65.0,1.5"/></g><g data-sp="hospital trial (not run)"><g data-state="notrun"><polygon class="tex" points="-123.4,78.8 -58.5,116.2 -123.4,153.8 -188.4,116.2"/><path class="ghost" d="M-123.4 78.8L-58.5 116.2M-58.5 116.2L-123.4 153.8M-123.4 153.8L-188.4 116.2M-188.4 116.2L-123.4 78.8M-123.4 33.8L-58.5 71.2M-58.5 71.2L-123.4 108.8M-123.4 108.8L-188.4 71.2M-188.4 71.2L-123.4 33.8M-123.4 78.8L-123.4 33.8M-58.5 116.2L-58.5 71.2M-123.4 153.8L-123.4 108.8M-188.4 116.2L-188.4 71.2"/></g></g><g data-sp="layer 3: 3D Brain AI"><g class="focus"><polygon class="ft e" points="0.0,-87.0 116.9,-19.5 26.0,33.0 -90.9,-34.5"/><polygon class="fl e" points="-90.9,-27.0 26.0,40.5 26.0,33.0 -90.9,-34.5"/><polygon class="fr e" points="116.9,-12.0 26.0,40.5 26.0,33.0 116.9,-19.5"/></g></g><g data-sp="layer 3: 3D Brain AI"><polygon class="ln-fill" points="0.0,-72.0 90.9,-19.5 26.0,18.0 -65.0,-34.5"/></g><g data-sp="layer 4: Safe Web API"><polygon class="ft e" points="0.0,-123.0 116.9,-55.5 26.0,-3.0 -90.9,-70.5"/><polygon class="fl e" points="-90.9,-63.0 26.0,4.5 26.0,-3.0 -90.9,-70.5"/><polygon class="fr e" points="116.9,-48.0 26.0,4.5 26.0,-3.0 116.9,-55.5"/></g><g data-sp="layer 4: Safe Web API"><polygon class="ln-fill" points="0.0,-108.0 90.9,-55.5 26.0,-18.0 -65.0,-70.5"/></g><g data-sp="layer 5: Signal Desk UI"><polygon class="ft e" points="0.0,-159.0 116.9,-91.5 26.0,-39.0 -90.9,-106.5"/><polygon class="fl e" points="-90.9,-99.0 26.0,-31.5 26.0,-39.0 -90.9,-106.5"/><polygon class="fr e" points="116.9,-84.0 26.0,-31.5 26.0,-39.0 116.9,-91.5"/></g><g data-sp="layer 5: Signal Desk UI"><polygon class="ln-fill" points="0.0,-144.0 90.9,-91.5 26.0,-54.0 -65.0,-106.5"/></g><path class="co-l" d="M71.4 82.5L117.4 74.5"/><circle class="co-d" cx="71.4" cy="82.5" r="2.6"/><path class="co-l" d="M71.4 46.5L117.4 38.5"/><circle class="co-d" cx="71.4" cy="46.5" r="2.6"/><path class="co-l co-f" d="M71.4 10.5L117.4 2.5"/><circle class="co-d co-f" cx="71.4" cy="10.5" r="2.6"/><path class="co-l" d="M71.4 -25.5L117.4 -33.5"/><circle class="co-d" cx="71.4" cy="-25.5" r="2.6"/><path class="co-l" d="M71.4 -61.5L117.4 -69.5"/><circle class="co-d" cx="71.4" cy="-61.5" r="2.6"/><path class="co-l" d="M-90.9 112.5L-50.9 138.5"/><circle class="co-d" cx="-90.9" cy="112.5" r="2.6"/></svg><div class="hk-cos" aria-hidden="true"><span class="hk-co" data-side="right" style="--x:54.75%;--y:62.86%"><span class="hk-co__k" aria-hidden="true">1</span><b>Headset Ingest</b><span class="hk-co__v">reads live frames at 3.76 Hz</span></span><span class="hk-co" data-side="right" style="--x:54.75%;--y:53.41%"><span class="hk-co__k" aria-hidden="true">2</span><b>Physics Cleanup</b><span class="hk-co__v">splits brain light from heartbeat</span></span><span class="hk-co" data-side="right" data-state="focus" style="--x:54.75%;--y:43.96%"><span class="hk-co__k" aria-hidden="true">3</span><b>3D Brain AI</b><span class="hk-co__v">scores in 42 ms</span></span><span class="hk-co" data-side="right" style="--x:54.75%;--y:34.51%"><span class="hk-co__k" aria-hidden="true">4</span><b>Safe Web API</b><span class="hk-co__v">checks file size and API key</span></span><span class="hk-co" data-side="right" style="--x:54.75%;--y:25.07%"><span class="hk-co__k" aria-hidden="true">5</span><b>Signal Desk UI</b><span class="hk-co__v">charts, decks and booklet</span></span><span class="hk-co" data-side="right" data-state="notrun" style="--x:29.85%;--y:79.66%"><span class="hk-co__k" aria-hidden="true">H</span><b>Hospital trial</b><span class="hk-co__v">Not run</span></span></div></div><ul class="hk-sr"><li>1: Headset Ingest, reads live frames at 3.76 Hz</li><li>2: Physics Cleanup, splits brain light from heartbeat</li><li>3: 3D Brain AI, scores in 42 ms</li><li>4: Safe Web API, checks file size and API key</li><li>5: Signal Desk UI, charts, decks and booklet</li><li>H: Hospital trial, Not run</li></ul><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 1</b><span class="hk-figplate__t">Five layers, each with one job. The hospital trial has not been run.</span><span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption></figure></div>
+    <figure class="plate">
       <img src="plates/plate_01_optical_cutaway.jpg" alt="Plate I: Optical Cortex Cutaway" />
       <figcaption>
         <span>PLATE I — Time-of-Flight Separation: Early Scalp Photons (276.3 ps) vs. Deep Cortical Light (959.7 ps)</span>
         <span>DWG NF-001 · ANALYTICAL</span>
+        <span class="hk-pill hk-label" data-hk-label>Illustrative</span>
       </figcaption>
     </figure>
-    <figure>
+    <figure class="plate">
       <img src="plates/plate_03_signal_prism.jpg" alt="Plate III: 3D MNI Signal-Separation Prism" />
       <figcaption>
         <span>PLATE III — 3D MNI Lattice: Untangling Steady Personal Trait (0.997) from Fleeting State (0.036)</span>
         <span>DWG NF-002 · MODEL</span>
+        <span class="hk-pill hk-label" data-hk-label>Illustrative</span>
       </figcaption>
     </figure>
 

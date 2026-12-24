@@ -91,7 +91,10 @@ function useApiHealth() {
 export function App() {
   const [route, setRoute] = useState<Route>(parseHash);
   const [lastRoom, setLastRoom] = useState<RoomId>('story');
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  // Follow the reader's light or dark setting until they pick one with the theme switch.
+  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
+    typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+  );
   const [mode, setMode] = useState<LanguageMode>('plain');
   const [cmdOpen, setCmdOpen] = useState(false);
   const [fbOpen, setFbOpen] = useState(false);
@@ -109,7 +112,8 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
+    // The kit's own theme names, so signal-desk-ui's light and dark tokens drive every colour.
+    document.documentElement.dataset.theme = theme === 'dark' ? 'research-dark' : 'research-light';
   }, [theme]);
 
   useEffect(() => {

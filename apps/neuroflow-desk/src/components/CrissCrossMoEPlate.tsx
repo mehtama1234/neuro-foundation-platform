@@ -233,11 +233,11 @@ export function CrissCrossMoEPlate() {
         <div>
           <span className="s2s-drawer-k">{info.badge}</span>
           <div style={{ marginTop: 3, fontWeight: 700, fontSize: '0.92rem' }}>{info.title}</div>
-          <div style={{ marginTop: 4, fontSize: '0.86rem', color: 'var(--s2s-ink)' }}>{info.plain}</div>
+          <div style={{ marginTop: 4, fontSize: '0.875rem', color: 'var(--s2s-ink)' }}>{info.plain}</div>
         </div>
         <div>
           <span className="s2s-drawer-k">Engineering Detail · {info.weight}</span>
-          <div style={{ marginTop: 4, fontSize: '0.86rem', color: 'var(--s2s-mute)' }}>{info.tech}</div>
+          <div style={{ marginTop: 4, fontSize: '0.875rem', color: 'var(--s2s-mute)' }}>{info.tech}</div>
         </div>
       </div>
     </Card>
