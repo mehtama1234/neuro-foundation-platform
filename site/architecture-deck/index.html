@@ -4,48 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NeuroFlow Platform — Architecture &amp; System Design Deck (Plain English)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/fonts-sd.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/fonts-ui.css">
 <style>
-:root{
-  --page:#f3ede2; --paper:#fbf7f0; --sand:#ece4d5; --line:#d9cdba;
-  --ink:#2b2622; --mute:#5a5047; --esp:#3a2e26; --rust:#9a4a22;
-}
-*{box-sizing:border-box;margin:0}
-body{
-  background:#231e1a; color:var(--ink);
-  font-family:'Source Serif 4',Georgia,serif;
-  -webkit-font-smoothing:antialiased;
-  min-height:100vh; display:flex; flex-direction:column; align-items:center;
-}
-.topbar{
-  position:sticky; top:0; z-index:40; width:100%;
-  background:#1b1714; color:#e6ded2; border-bottom:1px solid #352d27;
-  padding:10px 24px; display:flex; align-items:center; justify-content:space-between; gap:14px;
-  font-family:'IBM Plex Sans Condensed',sans-serif; font-size:13px; letter-spacing:.05em;
-}
-.topbar .dots{display:flex;gap:6px;flex-wrap:wrap}
-.topbar .dot{
-  width:26px;height:26px;border-radius:4px;border:1px solid #4a3f37;
-  background:transparent;color:#d6cbbd;cursor:pointer;font:inherit;font-size:12px;
-}
-.topbar .dot.on{background:var(--rust);border-color:var(--rust);color:#fbf7f0;font-weight:600}
-.topbar .btns{display:flex;gap:8px;align-items:center}
-.topbar button{
-  background:#2d2621;color:#f3ede2;border:1px solid #4a3f37;border-radius:4px;
-  padding:5px 12px;cursor:pointer;font:inherit;
-}
-.viewport{
-  flex:1; width:100%; display:flex; flex-direction:column; align-items:center;
-  padding:20px 16px 40px; gap:24px;
-}
-.slide-wrap{display:none; transform-origin:top center;}
+
+body{margin:0;background:var(--paper);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:clip}
+.dk-bar{position:sticky;top:0;z-index:40;width:100%;background:var(--bar);color:var(--on-bar);border-bottom:1px solid var(--bar-line)}
+.dk-bar__in{max-width:1600px;margin:0 auto;padding:var(--s1) var(--gutter);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s2)}
+.dk-bar__nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s1)}
+.dk-bar__brand{font:400 var(--t-h3)/1 var(--font-display);margin-right:var(--s1)}
+.dk-bar a,.dk-bar button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--hit);min-width:var(--hit);padding:0 var(--s15);
+  font:500 var(--t-label)/1 var(--font-ui);color:var(--on-bar);border-radius:var(--r);cursor:pointer}
+.dk-bar a{text-decoration:underline;text-decoration-color:var(--bar-line);text-underline-offset:4px}
+.dk-bar a:hover{text-decoration-color:var(--on-bar)}
+.dk-bar button{background:transparent;border:1px solid var(--bar-line)}
+.dk-bar button:hover{border-color:var(--on-bar-mute)}
+.dk-bar :focus-visible{outline:2px solid var(--on-bar);outline-offset:2px}
+.dk-bar__count{font:500 var(--t-label)/1.4 var(--font-mono);color:var(--on-bar-mute);letter-spacing:.04em;flex:1 1 200px;min-width:0}
+.dk-bar .dots{display:flex;flex-wrap:wrap;gap:var(--s0)}
+.dk-bar .dot{padding:0;font-family:var(--font-mono)}
+.dk-bar .dot.on{background:var(--on-bar);color:var(--bar);border-color:var(--on-bar)}
+.dk-bar .btns{display:flex;flex-wrap:wrap;gap:var(--s1);align-items:center}
+@media (max-width:1679px){.dk-bar .dots{display:none}}
+.viewport{width:100%;display:flex;flex-direction:column;align-items:center;gap:var(--s3);padding:var(--s3) var(--gutter) var(--s5)}
+.slide-wrap{display:none;overflow:hidden;box-shadow:var(--shadow-sheet)}
 .slide-wrap.active{display:block}
 body.scroll-all .slide-wrap{display:block}
+.slide-wrap>.slide{transform-origin:top left}
+@media (max-width:700px){.dk-note{display:block}}
+.dk-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.dk-note{display:none;max-width:62ch;margin:0;font:400 var(--t-body)/1.5 var(--font-ui);color:var(--mute);text-align:center}
+@media print{
+  @page{size:1600px 900px;margin:0}
+  body{background:#fff;display:block}
+  .dk-bar,.dk-note{display:none}
+  .viewport{padding:0;gap:0;display:block}
+  .slide-wrap{display:block !important;width:1600px !important;height:900px !important;overflow:visible;box-shadow:none;page-break-after:always;break-after:page}
+  .slide-wrap>.slide{transform:none !important}
+}
+
+
+.slide *{box-sizing:border-box;margin:0}
 .slide{
+  --page:#f3ede2; --paper:#fbf7f0; --sand:#ece4d5; --line:#d9cdba;
+  --ink:#2b2622; --mute:#5a5047; --esp:#3a2e26; --rust:#9a4a22;
+  color:var(--ink); font-family:'Source Serif 4',Georgia,serif; box-sizing:border-box;
   width:1600px; height:900px; background:var(--paper);
   padding:32px 72px 24px; display:flex; flex-direction:column;
-  box-shadow:0 24px 64px rgba(0,0,0,.45); position:relative; overflow:hidden;
+  position:relative; overflow:hidden;
 }
 .spine{
   display:flex; align-items:center; gap:10px;
@@ -89,34 +97,27 @@ body.scroll-all .slide-wrap{display:block}
   margin-top:8px; font-family:'IBM Plex Sans Condensed',sans-serif; font-size:12.5px; color:#8f7d69;
 }
 .src .nx{color:var(--esp); font-weight:600}
-@media print{
-  @page{size:1600px 900px; margin:0}
-  body{background:var(--paper)}
-  .topbar{display:none}
-  .viewport{padding:0; gap:0}
-  .slide-wrap{display:block !important; transform:none !important; width:1600px !important; height:900px !important; page-break-after:always}
-  .slide{box-shadow:none}
-}
+
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div style="display:flex;align-items:center;gap:12px;">
-    <a href="../" style="color:#f3ede2;text-decoration:none;border:1px solid #6b5c4e;padding:4px 10px;border-radius:4px;font-size:12px;">← Signal Desk</a>
-    <a href="../deck/" style="color:#e3b98f;text-decoration:none;font-size:12px;">12-Slide Investor Deck ↗</a>
-    <a href="../booklet/" style="color:#e3b98f;text-decoration:none;font-size:12px;">Whitepaper ↗</a>
-    <span id="counter">SLIDE 01 / 08 · Architecture &amp; System Design Deck</span>
-  </div>
-  <div class="dots" id="dots"></div>
+<header class="dk-bar">
+<div class="dk-bar__in">
+  <nav class="dk-bar__nav" aria-label="NeuroFlow pages"><span class="dk-bar__brand">NeuroFlow</span><a href="../">← Signal Desk</a><a href="../deck/">12-Slide Investor Deck ↗</a><a href="../booklet/">Whitepaper ↗</a></nav>
+  <span id="counter" class="dk-bar__count" aria-live="polite">SLIDE 01 / 08 · Architecture &amp; System Design Deck</span>
+  <div class="dots" id="dots" role="group" aria-label="Go to slide"></div>
   <div class="btns">
-    <button onclick="go(-1)">‹ Prev</button>
-    <button onclick="go(1)">Next ›</button>
-    <button onclick="toggleScroll()" id="scrollBtn">All Slides</button>
-    <a href="neuroflow_architecture_deck.pdf" download style="color:#f3ede2;text-decoration:none;border:1px solid #9a4a22;background:#9a4a22;padding:5px 10px;border-radius:4px;font-size:12px;">Download PDF ↓</a>
-    <button onclick="window.print()">Print</button>
+    <button type="button" onclick="go(-1)">‹ Prev</button>
+    <button type="button" onclick="go(1)">Next ›</button>
+    <button type="button" onclick="toggleScroll()" id="scrollBtn">All Slides</button>
+    <a href="neuroflow_architecture_deck.pdf" download>Download PDF ↓</a>
+    <button type="button" onclick="window.print()">Print</button>
   </div>
 </div>
-<div class="viewport">
+</header>
+<main class="viewport" id="viewport">
+<h1 class="dk-sr">NeuroFlow Platform — Architecture &amp; System Design Deck</h1>
+<p class="dk-note">On a phone the slides shrink to fit; the PDF keeps them full size.</p>
 <div class="slide-wrap active">
 <section class="slide">
   <div class="spine"><span class="brand">NEUROFLOW ARCHITECTURE</span><span class="step on">01 System Map</span><span class="sep"></span><span class="step">02 Ring Buffer</span><span class="sep"></span><span class="step">03 Quality Gate</span><span class="sep"></span><span class="step">04 3D Grid</span><span class="sep"></span><span class="step">05 Fast AI</span><span class="sep"></span><span class="step">06 Trait/State</span><span class="sep"></span><span class="step">07 One Ledger</span><span class="sep"></span><span class="step">08 Scale Out</span></div>
@@ -205,35 +206,42 @@ body.scroll-all .slide-wrap{display:block}
   <div class="src"><span>scripts/train_distributed.py · configs/scale_100k_h100.yaml · docs/CLINICAL_PROTOCOL_SAP.md</span><span>8 / 8</span></div>
 </section>
 </div>
-</div>
+</main>
 <script>
 const wraps = Array.from(document.querySelectorAll('.slide-wrap'));
 const dotsEl = document.getElementById('dots');
 let cur = 0;
 wraps.forEach((_, i) => {
   const b = document.createElement('button');
+  b.type = 'button';
   b.className = 'dot' + (i === 0 ? ' on' : '');
   b.textContent = String(i + 1).padStart(2, '0');
+  b.setAttribute('aria-label', 'Slide ' + (i + 1));
   b.onclick = () => show(i);
   dotsEl.appendChild(b);
 });
 function rescale() {
-  const availW = Math.min(window.innerWidth - 32, 1600);
-  const availH = window.innerHeight - 86;
+  const vp = document.getElementById('viewport');
+  const cs = getComputedStyle(vp);
+  const availW = Math.min(vp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), 1600);
+  const barH = document.querySelector('.dk-bar').offsetHeight;
+  const note = document.querySelector('.dk-note');
+  const noteH = note && note.offsetHeight ? note.offsetHeight + parseFloat(cs.rowGap || 0) : 0;
+  const availH = Math.max(320, window.innerHeight - barH - noteH - parseFloat(cs.paddingTop) - 16);
   const isAll = document.body.classList.contains('scroll-all');
-  const s = isAll ? Math.min(1, availW / 1600) : Math.min(1, availW / 1600, availH / 900);
+  const s = isAll ? Math.min(1, availW / 1600) : Math.min(1, availW / 1600, Math.max(availW / 1600 * 0.5, availH / 900));
   wraps.forEach(w => {
-    w.style.transform = `scale(${s})`;
-    w.style.height = `${Math.round(900 * s)}px`;
-    w.style.width = `${Math.round(1600 * s)}px`;
+    w.style.width = Math.floor(1600 * s) + 'px';
+    w.style.height = Math.floor(900 * s) + 'px';
+    w.firstElementChild.style.transform = 'scale(' + s + ')';
   });
 }
 function show(idx) {
   cur = (idx + wraps.length) % wraps.length;
   wraps.forEach((w, i) => w.classList.toggle('active', i === cur));
-  Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('on', i === cur));
+  Array.from(dotsEl.children).forEach((d, i) => { d.classList.toggle('on', i === cur); d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
   document.getElementById('counter').textContent =
-    `SLIDE ${String(cur + 1).padStart(2, '0')} / ${String(wraps.length).padStart(2, '0')} · Architecture & System Design Deck`;
+    'SLIDE ' + String(cur + 1).padStart(2, '0') + ' / ' + String(wraps.length).padStart(2, '0') + ' · Architecture & System Design Deck';
   rescale();
 }
 function go(d) { show(cur + d); }

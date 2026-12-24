@@ -260,11 +260,11 @@ export function ToolchainGovernancePlate() {
             STATION {active.num} · {active.status}
           </span>
           <div style={{ marginTop: 3, fontWeight: 700, fontSize: '0.95rem' }}>{active.name}</div>
-          <div style={{ marginTop: 5, fontSize: '0.86rem', color: 'var(--s2s-ink)', lineHeight: 1.5 }}>{active.why}</div>
+          <div style={{ marginTop: 5, fontSize: '0.875rem', color: 'var(--s2s-ink)', lineHeight: 1.5 }}>{active.why}</div>
         </div>
         <div>
           <span className="s2s-drawer-k">Repo File &amp; Runnable Worktool</span>
-          <div style={{ marginTop: 4, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.8rem', color: 'var(--s2s-ink)' }}>
+          <div style={{ marginTop: 4, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.875rem', color: 'var(--s2s-ink)' }}>
             {active.path}
           </div>
           <div
@@ -274,7 +274,7 @@ export function ToolchainGovernancePlate() {
               background: 'var(--s2s-sand)',
               borderRadius: 4,
               fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-              fontSize: '0.78rem',
+              fontSize: '0.875rem',
               color: 'var(--s2s-ink)',
             }}
           >

@@ -45,7 +45,8 @@ neuro-foundation-platform/
    - **Strict One-Rust-Mark Restraint:** Reserve terracotta rust (`#9b4019` / `#9a4a22`) for **one focal element** per visual/slide.
 4. **Plain-English Clarity:**
    - Write in everyday words anyone without a neuroscience or AI background can understand. Avoid clichés and unexplained acronyms.
-5. **Signal Desk UI Chart Guards (`PictureDataError`):**
+5. **House kit (`vendor/house-kit/`):** The decks and booklet link the vendored house kit (tokens, self-hosted fonts, drawkit) from `site/house-kit/`; the app uses signal-desk-ui tokens. See `docs/house-style/README.md`. Figure evidence labels are exactly Measured, Simulated, Planning estimate, Assumed, Not known; "Illustrative" only for drawings.
+6. **Signal Desk UI Chart Guards (`PictureDataError`):**
    - `@mehtama1234/signal-desk-ui/charts` strictly validates invariants at runtime (e.g. `Dumbbell` bounds, `SankeyFlow` matching stage labels). Always verify with headless Playwright and assert `Page errors: 0`.
 
 ---
@@ -59,6 +60,7 @@ neuro-foundation-platform/
 
 ### Rebuild All Decks, Booklet & Frontend
 ```powershell
+python scripts/build_house_figures.py      # house-style figures (FIG. 1 system drawing, FIG. 2 stability chart)
 python scripts/build_neuroflow_deck.py
 python scripts/build_architecture_deck.py
 python scripts/build_neuroflow_booklet.py

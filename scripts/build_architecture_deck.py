@@ -11,6 +11,10 @@
 from __future__ import annotations
 
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import house_deck_shell as shell  # noqa: E402
 
 RUST = "#9a4a22"
 ESP = "#3a2e26"
@@ -471,54 +475,15 @@ SLIDES = [
 ]
 
 
-HTML_HEAD = """<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeuroFlow Platform — Architecture &amp; System Design Deck (Plain English)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
+SLIDE_CSS = r"""
+.slide *{box-sizing:border-box;margin:0}
+.slide{
   --page:#f3ede2; --paper:#fbf7f0; --sand:#ece4d5; --line:#d9cdba;
   --ink:#2b2622; --mute:#5a5047; --esp:#3a2e26; --rust:#9a4a22;
-}
-*{box-sizing:border-box;margin:0}
-body{
-  background:#231e1a; color:var(--ink);
-  font-family:'Source Serif 4',Georgia,serif;
-  -webkit-font-smoothing:antialiased;
-  min-height:100vh; display:flex; flex-direction:column; align-items:center;
-}
-.topbar{
-  position:sticky; top:0; z-index:40; width:100%;
-  background:#1b1714; color:#e6ded2; border-bottom:1px solid #352d27;
-  padding:10px 24px; display:flex; align-items:center; justify-content:space-between; gap:14px;
-  font-family:'IBM Plex Sans Condensed',sans-serif; font-size:13px; letter-spacing:.05em;
-}
-.topbar .dots{display:flex;gap:6px;flex-wrap:wrap}
-.topbar .dot{
-  width:26px;height:26px;border-radius:4px;border:1px solid #4a3f37;
-  background:transparent;color:#d6cbbd;cursor:pointer;font:inherit;font-size:12px;
-}
-.topbar .dot.on{background:var(--rust);border-color:var(--rust);color:#fbf7f0;font-weight:600}
-.topbar .btns{display:flex;gap:8px;align-items:center}
-.topbar button{
-  background:#2d2621;color:#f3ede2;border:1px solid #4a3f37;border-radius:4px;
-  padding:5px 12px;cursor:pointer;font:inherit;
-}
-.viewport{
-  flex:1; width:100%; display:flex; flex-direction:column; align-items:center;
-  padding:20px 16px 40px; gap:24px;
-}
-.slide-wrap{display:none; transform-origin:top center;}
-.slide-wrap.active{display:block}
-body.scroll-all .slide-wrap{display:block}
-.slide{
+  color:var(--ink); font-family:'Source Serif 4',Georgia,serif; box-sizing:border-box;
   width:1600px; height:900px; background:var(--paper);
   padding:32px 72px 24px; display:flex; flex-direction:column;
-  box-shadow:0 24px 64px rgba(0,0,0,.45); position:relative; overflow:hidden;
+  position:relative; overflow:hidden;
 }
 .spine{
   display:flex; align-items:center; gap:10px;
@@ -562,89 +527,15 @@ body.scroll-all .slide-wrap{display:block}
   margin-top:8px; font-family:'IBM Plex Sans Condensed',sans-serif; font-size:12.5px; color:#8f7d69;
 }
 .src .nx{color:var(--esp); font-weight:600}
-@media print{
-  @page{size:1600px 900px; margin:0}
-  body{background:var(--paper)}
-  .topbar{display:none}
-  .viewport{padding:0; gap:0}
-  .slide-wrap{display:block !important; transform:none !important; width:1600px !important; height:900px !important; page-break-after:always}
-  .slide{box-shadow:none}
-}
-</style>
-</head>
-<body>
-<div class="topbar">
-  <div style="display:flex;align-items:center;gap:12px;">
-    <a href="../" style="color:#f3ede2;text-decoration:none;border:1px solid #6b5c4e;padding:4px 10px;border-radius:4px;font-size:12px;">← Signal Desk</a>
-    <a href="../deck/" style="color:#e3b98f;text-decoration:none;font-size:12px;">12-Slide Investor Deck ↗</a>
-    <a href="../booklet/" style="color:#e3b98f;text-decoration:none;font-size:12px;">Whitepaper ↗</a>
-    <span id="counter">SLIDE 01 / 08 · Architecture &amp; System Design Deck</span>
-  </div>
-  <div class="dots" id="dots"></div>
-  <div class="btns">
-    <button onclick="go(-1)">‹ Prev</button>
-    <button onclick="go(1)">Next ›</button>
-    <button onclick="toggleScroll()" id="scrollBtn">All Slides</button>
-    <a href="neuroflow_architecture_deck.pdf" download style="color:#f3ede2;text-decoration:none;border:1px solid #9a4a22;background:#9a4a22;padding:5px 10px;border-radius:4px;font-size:12px;">Download PDF ↓</a>
-    <button onclick="window.print()">Print</button>
-  </div>
-</div>
-<div class="viewport">
 """
 
-HTML_FOOT = """</div>
-<script>
-const wraps = Array.from(document.querySelectorAll('.slide-wrap'));
-const dotsEl = document.getElementById('dots');
-let cur = 0;
-wraps.forEach((_, i) => {
-  const b = document.createElement('button');
-  b.className = 'dot' + (i === 0 ? ' on' : '');
-  b.textContent = String(i + 1).padStart(2, '0');
-  b.onclick = () => show(i);
-  dotsEl.appendChild(b);
-});
-function rescale() {
-  const availW = Math.min(window.innerWidth - 32, 1600);
-  const availH = window.innerHeight - 86;
-  const isAll = document.body.classList.contains('scroll-all');
-  const s = isAll ? Math.min(1, availW / 1600) : Math.min(1, availW / 1600, availH / 900);
-  wraps.forEach(w => {
-    w.style.transform = `scale(${s})`;
-    w.style.height = `${Math.round(900 * s)}px`;
-    w.style.width = `${Math.round(1600 * s)}px`;
-  });
-}
-function show(idx) {
-  cur = (idx + wraps.length) % wraps.length;
-  wraps.forEach((w, i) => w.classList.toggle('active', i === cur));
-  Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('on', i === cur));
-  document.getElementById('counter').textContent =
-    `SLIDE ${String(cur + 1).padStart(2, '0')} / ${String(wraps.length).padStart(2, '0')} · Architecture & System Design Deck`;
-  rescale();
-}
-function go(d) { show(cur + d); }
-function toggleScroll() {
-  document.body.classList.toggle('scroll-all');
-  document.getElementById('scrollBtn').textContent =
-    document.body.classList.contains('scroll-all') ? 'Single Slide' : 'All Slides';
-  rescale();
-}
-const params = new URLSearchParams(window.location.search);
-if (params.has('slide')) {
-  const n = parseInt(params.get('slide'), 10);
-  if (!Number.isNaN(n) && n >= 1 && n <= wraps.length) cur = n - 1;
-}
-show(cur);
-window.addEventListener('resize', rescale);
-window.addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); }
-  if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-});
-</script>
-</body>
-</html>
-"""
+HTML_HEAD = (
+    shell.head("NeuroFlow Platform — Architecture &amp; System Design Deck (Plain English)", SLIDE_CSS)
+    + shell.bar([("../", "← Signal Desk"), ("../deck/", "12-Slide Investor Deck ↗"), ("../booklet/", "Whitepaper ↗")],
+                "SLIDE 01 / 08 · Architecture &amp; System Design Deck", "neuroflow_architecture_deck.pdf", heading="NeuroFlow Platform — Architecture &amp; System Design Deck")
+)
+
+HTML_FOOT = shell.foot("Architecture & System Design Deck")
 
 
 def build() -> None:

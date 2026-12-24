@@ -42,14 +42,14 @@ export function WorktoolsRibbon({ onNavigate }: WorktoolsRibbonProps) {
             <circle cx="13" cy="13" r="4" fill="var(--s2s-rust)" />
             <path d="M 3 13 H 7 M 19 13 H 23 M 13 3 V 7 M 13 19 V 23" stroke="var(--s2s-ink)" strokeWidth="1.2" />
           </svg>
-          <span style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.7rem', color: 'var(--s2s-rust)', fontWeight: 700 }}>
+          <span style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.875rem', color: 'var(--s2s-rust)', fontWeight: 700 }}>
             LIVE · 3.76 Hz
           </span>
         </div>
         <div style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--s2s-ink)' }}>
           Brain Control Room →
         </div>
-        <div style={{ fontSize: '0.8rem', color: 'var(--s2s-mute)', lineHeight: 1.45 }}>
+        <div style={{ fontSize: '0.875rem', color: 'var(--s2s-mute)', lineHeight: 1.45 }}>
           60-sensor heartbeat sieve, cortical topomap, 3D MNI atlas &amp; .snirf dropzone.
         </div>
       </button>
@@ -77,14 +77,14 @@ export function WorktoolsRibbon({ onNavigate }: WorktoolsRibbonProps) {
             <rect x="16" y="5" width="7" height="16" rx="1.5" fill="var(--s2s-sand)" stroke="var(--s2s-ink)" strokeWidth="1.3" />
             <path d="M 10 9 L 16 17 M 10 17 L 16 9" stroke="var(--s2s-ink)" strokeWidth="1.3" />
           </svg>
-          <span style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.7rem', color: 'var(--s2s-mute)', fontWeight: 600 }}>
+          <span style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.875rem', color: 'var(--s2s-mute)', fontWeight: 600 }}>
             OPENNEURO PROOF
           </span>
         </div>
         <div style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--s2s-ink)' }}>
           Mechanism &amp; Benchmarks →
         </div>
-        <div style={{ fontSize: '0.8rem', color: 'var(--s2s-mute)', lineHeight: 1.45 }}>
+        <div style={{ fontSize: '0.875rem', color: 'var(--s2s-mute)', lineHeight: 1.45 }}>
           3D exploded AI chain, Sankey funnel, cortical chord &amp; multimodal ablations.
         </div>
       </button>
@@ -112,14 +112,14 @@ export function WorktoolsRibbon({ onNavigate }: WorktoolsRibbonProps) {
             <line x1="4" y1="22" x2="22" y2="22" stroke="var(--s2s-mute)" strokeWidth="1.2" />
             <circle cx="22" cy="7" r="2.2" fill="var(--s2s-ink)" />
           </svg>
-          <span style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.7rem', color: 'var(--s2s-mute)', fontWeight: 600 }}>
+          <span style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.875rem', color: 'var(--s2s-mute)', fontWeight: 600 }}>
             ROI · 0/4 SEALS
           </span>
         </div>
         <div style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--s2s-ink)' }}>
           Trial Calculator &amp; Toolchain →
         </div>
-        <div style={{ fontSize: '0.8rem', color: 'var(--s2s-mute)', lineHeight: 1.45 }}>
+        <div style={{ fontSize: '0.875rem', color: 'var(--s2s-mute)', lineHeight: 1.45 }}>
           Phase II/III enrichment math, sensitivity heatgrid, VzHOP fan &amp; FDA sign-off gate.
         </div>
       </button>
@@ -147,14 +147,14 @@ export function WorktoolsRibbon({ onNavigate }: WorktoolsRibbonProps) {
             <line x1="8" y1="22" x2="18" y2="22" stroke="var(--s2s-ink)" strokeWidth="1.4" />
             <line x1="13" y1="19" x2="13" y2="22" stroke="var(--s2s-ink)" strokeWidth="1.4" />
           </svg>
-          <span style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.7rem', color: 'var(--s2s-mute)', fontWeight: 600 }}>
+          <span style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.875rem', color: 'var(--s2s-mute)', fontWeight: 600 }}>
             12 SLIDES · PDF
           </span>
         </div>
         <div style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--s2s-ink)' }}>
           Investor Deck &amp; Whitepaper ↗
         </div>
-        <div style={{ fontSize: '0.8rem', color: 'var(--s2s-mute)', lineHeight: 1.45 }}>
+        <div style={{ fontSize: '0.875rem', color: 'var(--s2s-mute)', lineHeight: 1.45 }}>
           Hand-crafted 12-slide SVG briefing deck &amp; 6-chapter executive whitepaper PDF.
         </div>
       </a>

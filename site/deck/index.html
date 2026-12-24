@@ -4,73 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NeuroFlow Platform — Hand-Crafted Illustrated Deck (Sense-to-Silicon Style)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/fonts-sd.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="../house-kit/fonts-ui.css">
 <style>
-:root{
+
+body{margin:0;background:var(--paper);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:clip}
+.dk-bar{position:sticky;top:0;z-index:40;width:100%;background:var(--bar);color:var(--on-bar);border-bottom:1px solid var(--bar-line)}
+.dk-bar__in{max-width:1600px;margin:0 auto;padding:var(--s1) var(--gutter);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s2)}
+.dk-bar__nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s1)}
+.dk-bar__brand{font:400 var(--t-h3)/1 var(--font-display);margin-right:var(--s1)}
+.dk-bar a,.dk-bar button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--hit);min-width:var(--hit);padding:0 var(--s15);
+  font:500 var(--t-label)/1 var(--font-ui);color:var(--on-bar);border-radius:var(--r);cursor:pointer}
+.dk-bar a{text-decoration:underline;text-decoration-color:var(--bar-line);text-underline-offset:4px}
+.dk-bar a:hover{text-decoration-color:var(--on-bar)}
+.dk-bar button{background:transparent;border:1px solid var(--bar-line)}
+.dk-bar button:hover{border-color:var(--on-bar-mute)}
+.dk-bar :focus-visible{outline:2px solid var(--on-bar);outline-offset:2px}
+.dk-bar__count{font:500 var(--t-label)/1.4 var(--font-mono);color:var(--on-bar-mute);letter-spacing:.04em;flex:1 1 200px;min-width:0}
+.dk-bar .dots{display:flex;flex-wrap:wrap;gap:var(--s0)}
+.dk-bar .dot{padding:0;font-family:var(--font-mono)}
+.dk-bar .dot.on{background:var(--on-bar);color:var(--bar);border-color:var(--on-bar)}
+.dk-bar .btns{display:flex;flex-wrap:wrap;gap:var(--s1);align-items:center}
+@media (max-width:1679px){.dk-bar .dots{display:none}}
+.viewport{width:100%;display:flex;flex-direction:column;align-items:center;gap:var(--s3);padding:var(--s3) var(--gutter) var(--s5)}
+.slide-wrap{display:none;overflow:hidden;box-shadow:var(--shadow-sheet)}
+.slide-wrap.active{display:block}
+body.scroll-all .slide-wrap{display:block}
+.slide-wrap>.slide{transform-origin:top left}
+@media (max-width:700px){.dk-note{display:block}}
+.dk-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.dk-note{display:none;max-width:62ch;margin:0;font:400 var(--t-body)/1.5 var(--font-ui);color:var(--mute);text-align:center}
+@media print{
+  @page{size:1600px 900px;margin:0}
+  body{background:#fff;display:block}
+  .dk-bar,.dk-note{display:none}
+  .viewport{padding:0;gap:0;display:block}
+  .slide-wrap{display:block !important;width:1600px !important;height:900px !important;overflow:visible;box-shadow:none;page-break-after:always;break-after:page}
+  .slide-wrap>.slide{transform:none !important}
+}
+
+
+.slide *{box-sizing:border-box;margin:0}
+.slide{
   --page:#f3ede2; --paper:#fbf7f0; --sand:#ece4d5; --line:#d9cdba;
   --ink:#2b2622; --mute:#5a5047; --miss:#8f7d69; --esp:#3a2e26;
   --rust:#9a4a22; --peach:#e3b98f; --psoft:#f5e6d3;
-}
-*{box-sizing:border-box;margin:0}
-body{
-  background:#1c1612;
-  font-family:'Source Serif 4',Georgia,serif;
-  color:var(--ink);
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  padding:16px 0 36px;
-}
-.topbar{
-  width:min(1600px,96vw);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:12px;
-  font:500 13px 'IBM Plex Sans Condensed',sans-serif;
-  letter-spacing:.06em;
-  color:#d9cdba;
-}
-.topbar .dots{display:flex;gap:5px}
-.topbar .dot{
-  width:26px;height:24px;border-radius:4px;
-  border:1px solid rgba(243,237,226,.24);
-  background:transparent;color:#c7b8a3;
-  font:600 12px 'IBM Plex Sans Condensed',sans-serif;
-  cursor:pointer;
-}
-.topbar .dot.on{background:var(--rust);border-color:var(--rust);color:var(--paper)}
-.topbar .btns button{
-  background:transparent;color:var(--paper);
-  border:1px solid rgba(243,237,226,.28);
-  padding:5px 12px;border-radius:4px;cursor:pointer;
-  font:500 13px 'IBM Plex Sans Condensed',sans-serif;
-  letter-spacing:.05em;margin-left:6px;
-}
-.topbar .btns button:hover{border-color:var(--paper);background:rgba(243,237,226,.08)}
-
-.viewport{
-  width:100%;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-}
-.slide-wrap{
-  display:none;
-  transform-origin:top center;
-}
-.slide-wrap.active{display:block}
-body.scroll-all .slide-wrap{display:block;margin-bottom:28px}
-
-.slide{
+  color:var(--ink); font-family:'Source Serif 4',Georgia,serif; box-sizing:border-box;
   width:1600px;height:900px;
   background:var(--page);
   position:relative;overflow:hidden;
   padding:42px 72px 0;
-  box-shadow:0 20px 56px rgba(0,0,0,.42);
 }
 .spine{display:flex;align-items:center;gap:0;height:44px;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
 .spine .brand{font:600 14px 'IBM Plex Sans Condensed',sans-serif;letter-spacing:.16em;margin-right:auto}
@@ -109,18 +94,13 @@ section.has-badge .q, section.has-badge .a, section.has-badge .why{max-width:129
 }
 .src .nx{color:var(--ink);font-weight:600;letter-spacing:.04em}
 
-@page { size: 1600px 900px; margin: 0; }
-@media print {
-  body{background:var(--page);padding:0;display:block}
-  .topbar{display:none}
-  .slide-wrap{display:block !important;transform:none !important;height:900px !important;margin:0 !important;page-break-after:always;break-after:page}
-  .slide{box-shadow:none}
-}
+
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
  <defs>
+  <pattern id="hatch-rust" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f6e9dc"/><line x1="0" y1="0" x2="0" y2="7" stroke="#9a4a22" stroke-width="2"/></pattern>
   <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fbf7f0"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b9a78f" stroke-width="2.4"/></pattern>
   <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#3a2e26" stroke-width="1.9"/></marker>
 
@@ -144,23 +124,23 @@ section.has-badge .q, section.has-badge .a, section.has-badge .why{max-width:129
  </defs>
 </svg>
 
-<div class="topbar">
-  <div style="display:flex;align-items:center;gap:12px;">
-    <a href="../" style="color:#f3ede2;text-decoration:none;border:1px solid #6b5c4e;padding:4px 10px;border-radius:4px;font-size:12px;letter-spacing:.04em;">← Signal Desk</a>
-    <a href="../booklet/" style="color:#e3b98f;text-decoration:none;font-size:12px;letter-spacing:.04em;">Whitepaper Booklet ↗</a>
-    <span id="counter">SLIDE 01 / 08 · NeuroFlow Platform (Hand-Crafted SVG Edition)</span>
-  </div>
-  <div class="dots" id="dots"></div>
+<header class="dk-bar">
+<div class="dk-bar__in">
+  <nav class="dk-bar__nav" aria-label="NeuroFlow pages"><span class="dk-bar__brand">NeuroFlow</span><a href="../">← Signal Desk</a><a href="../booklet/">Whitepaper Booklet ↗</a></nav>
+  <span id="counter" class="dk-bar__count" aria-live="polite">SLIDE 01 / 12 · NeuroFlow Platform (Hand-Crafted SVG Edition)</span>
+  <div class="dots" id="dots" role="group" aria-label="Go to slide"></div>
   <div class="btns">
-    <button onclick="go(-1)">‹ Prev</button>
-    <button onclick="go(1)">Next ›</button>
-    <button onclick="toggleScroll()" id="scrollBtn">All Slides</button>
-    <a href="neuroflow_deck.pdf" download style="color:#f3ede2;text-decoration:none;border:1px solid #9a4a22;background:#9a4a22;padding:5px 10px;border-radius:4px;font-size:12px;">Download PDF ↓</a>
-    <button onclick="window.print()">Print</button>
+    <button type="button" onclick="go(-1)">‹ Prev</button>
+    <button type="button" onclick="go(1)">Next ›</button>
+    <button type="button" onclick="toggleScroll()" id="scrollBtn">All Slides</button>
+    <a href="neuroflow_deck.pdf" download>Download PDF ↓</a>
+    <button type="button" onclick="window.print()">Print</button>
   </div>
 </div>
-
-<div class="viewport" id="viewport">
+</header>
+<main class="viewport" id="viewport">
+<h1 class="dk-sr">NeuroFlow Platform — Hand-Crafted Illustrated Deck</h1>
+<p class="dk-note">On a phone the slides shrink to fit; the PDF keeps them full size.</p>
 <div class="slide-wrap active">
 <section class="slide">
   <div class="spine"><span class="brand">NEUROFLOW PLATFORM</span><span class="step on"><svg><use href="#i-head"/></svg>Problem</span><span class="sep"></span><span class="step"><svg><use href="#i-light"/></svg>Light</span><span class="sep"></span><span class="step"><svg><use href="#i-ai"/></svg>The AI</span><span class="sep"></span><span class="step"><svg><use href="#i-stable"/></svg>Stability</span><span class="sep"></span><span class="step"><svg><use href="#i-human"/></svg>Humans</span><span class="sep"></span><span class="step"><svg><use href="#i-fusion"/></svg>Fusion</span><span class="sep"></span><span class="step"><svg><use href="#i-pay"/></svg>Payback</span><span class="sep"></span><span class="step"><svg><use href="#i-ladder"/></svg>Proof</span><span class="sep"></span><span class="step"><svg><use href="#i-head"/></svg>Landscape</span><span class="sep"></span><span class="step"><svg><use href="#i-pay"/></svg>3–5 Yrs</span><span class="sep"></span><span class="step"><svg><use href="#i-fusion"/></svg>Buyers</span><span class="sep"></span><span class="step"><svg><use href="#i-ladder"/></svg>Scale</span></div>
@@ -216,7 +196,7 @@ section.has-badge .q, section.has-badge .a, section.has-badge .why{max-width:129
   <div class="q">Does NeuroFlow actually work on real human headset recordings yet?</div>
   <div class="a">Yes on 2.23 GB of real Kernel Flow 2 data — lowering error monotonically and reaching 0.981 multi-visit stability.</div>
   <div class="why"><b>WHY IT MATTERS</b><span>Synthetic demos fool teams; real human hair, motion, and heartbeat are where brain AI models usually break.</span></div>
-  <div class="stage"><svg width="1456" height="426" viewBox="0 0 1456 426"><g font-family="IBM Plex Sans Condensed"><text x="0" y="18" font-size="15" fill="#5a5047" font-weight="600" letter-spacing="2">REAL HUMAN KERNEL FLOW 2 RECORDINGS · 60 CORTICAL CHANNELS (2.23 GB)</text><g transform="translate(0,38)"><rect x="0" y="0" width="54" height="46" rx="5" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="27" y="28" font-size="13" fill="#fbf7f0" font-weight="600" text-anchor="middle">C01</text><rect x="62" y="0" width="54" height="46" rx="5" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="89" y="28" font-size="13" fill="#fbf7f0" font-weight="600" text-anchor="middle">C02</text><rect x="124" y="0" width="54" height="46" rx="5" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="151" y="28" font-size="13" fill="#fbf7f0" font-weight="600" text-anchor="middle">C03</text><rect x="186" y="0" width="54" height="46" rx="5" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="213" y="28" font-size="13" fill="#fbf7f0" font-weight="600" text-anchor="middle">C04</text><rect x="248" y="0" width="54" height="46" rx="5" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="275" y="28" font-size="13" fill="#fbf7f0" font-weight="600" text-anchor="middle">C05</text><rect x="310" y="0" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="337" y="28" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C06</text><rect x="372" y="0" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="399" y="28" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C07</text><rect x="434" y="0" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="461" y="28" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C08</text><rect x="496" y="0" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="523" y="28" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C09</text><rect x="558" y="0" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="585" y="28" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C10</text><rect x="0" y="54" width="54" height="46" rx="5" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="27" y="82" font-size="13" fill="#fbf7f0" font-weight="600" text-anchor="middle">C11</text><rect x="62" y="54" width="54" height="46" rx="5" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="89" y="82" font-size="13" fill="#fbf7f0" font-weight="600" text-anchor="middle">C12</text><rect x="124" y="54" width="54" height="46" rx="5" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="151" y="82" font-size="13" fill="#fbf7f0" font-weight="600" text-anchor="middle">C13</text><rect x="186" y="54" width="54" height="46" rx="5" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="213" y="82" font-size="13" fill="#fbf7f0" font-weight="600" text-anchor="middle">C14</text><rect x="248" y="54" width="54" height="46" rx="5" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="275" y="82" font-size="13" fill="#fbf7f0" font-weight="600" text-anchor="middle">C15</text><rect x="310" y="54" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="337" y="82" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C16</text><rect x="372" y="54" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="399" y="82" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C17</text><rect x="434" y="54" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="461" y="82" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C18</text><rect x="496" y="54" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="523" y="82" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C19</text><rect x="558" y="54" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="585" y="82" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C20</text><rect x="0" y="108" width="54" height="46" rx="5" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="27" y="136" font-size="13" fill="#fbf7f0" font-weight="600" text-anchor="middle">C21</text><rect x="62" y="108" width="54" height="46" rx="5" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="89" y="136" font-size="13" fill="#fbf7f0" font-weight="600" text-anchor="middle">C22</text><rect x="124" y="108" width="54" height="46" rx="5" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="151" y="136" font-size="13" fill="#fbf7f0" font-weight="600" text-anchor="middle">C23</text><rect x="186" y="108" width="54" height="46" rx="5" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="213" y="136" font-size="13" fill="#fbf7f0" font-weight="600" text-anchor="middle">C24</text><rect x="248" y="108" width="54" height="46" rx="5" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="275" y="136" font-size="13" fill="#fbf7f0" font-weight="600" text-anchor="middle">C25</text><rect x="310" y="108" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="337" y="136" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C26</text><rect x="372" y="108" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="399" y="136" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C27</text><rect x="434" y="108" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="461" y="136" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C28</text><rect x="496" y="108" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="523" y="136" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C29</text><rect x="558" y="108" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="585" y="136" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C30</text><rect x="0" y="162" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="27" y="190" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C31</text><rect x="62" y="162" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="89" y="190" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C32</text><rect x="124" y="162" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="151" y="190" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C33</text><rect x="186" y="162" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="213" y="190" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C34</text><rect x="248" y="162" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="275" y="190" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C35</text><rect x="310" y="162" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="337" y="190" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C36</text><rect x="372" y="162" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="399" y="190" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C37</text><rect x="434" y="162" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="461" y="190" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C38</text><rect x="496" y="162" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="523" y="190" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C39</text><rect x="558" y="162" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="585" y="190" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C40</text><rect x="0" y="216" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="27" y="244" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C41</text><rect x="62" y="216" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="89" y="244" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C42</text><rect x="124" y="216" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="151" y="244" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C43</text><rect x="186" y="216" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="213" y="244" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C44</text><rect x="248" y="216" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="275" y="244" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C45</text><rect x="310" y="216" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="337" y="244" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C46</text><rect x="372" y="216" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="399" y="244" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C47</text><rect x="434" y="216" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="461" y="244" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C48</text><rect x="496" y="216" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="523" y="244" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C49</text><rect x="558" y="216" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="585" y="244" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C50</text><rect x="0" y="270" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="27" y="298" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C51</text><rect x="62" y="270" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="89" y="298" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C52</text><rect x="124" y="270" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="151" y="298" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C53</text><rect x="186" y="270" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="213" y="298" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C54</text><rect x="248" y="270" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="275" y="298" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C55</text><rect x="310" y="270" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="337" y="298" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C56</text><rect x="372" y="270" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="399" y="298" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C57</text><rect x="434" y="270" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="461" y="298" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C58</text><rect x="496" y="270" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="523" y="298" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C59</text><rect x="558" y="270" width="54" height="46" rx="5" fill="#ece4d5" stroke="#d9cdba" stroke-width="1"/><text x="585" y="298" font-size="13" fill="#5a5047" font-weight="600" text-anchor="middle">C60</text><rect x="-4" y="-4" width="310" height="162" rx="6" fill="none" stroke="#2b2622" stroke-width="2.4"/><line x1="306" y1="76" x2="344" y2="76" stroke="#2b2622" stroke-width="2.2"/><rect x="344" y="48" width="276" height="56" rx="8" fill="#fbf7f0" stroke="#2b2622" stroke-width="1.8"/><text x="362" y="72" font-size="16" fill="#2b2622" font-weight="600">60 / 60 sensors pass cardiac QC</text><text x="362" y="92" font-size="14" fill="#5a5047">Welch 0.8–1.8 Hz heartbeat check</text></g><text x="0" y="392" font-size="16" fill="#5a5047">OpenNeuro ds005927 (394.7 MB, 3 tasks) + ds006545 (1.84 GB, 5,400–8,340 raw channels).</text><circle cx="716" cy="48" r="18" fill="#3a2e26"/><path d="M708 48 l6 6 l11 -13" fill="none" stroke="#fbf7f0" stroke-width="3.2" stroke-linecap="round"/><text x="752" y="46" font-size="21" fill="#2b2622" font-weight="600">Real scaling law holds (ds005927)</text><text x="752" y="70" font-size="16" fill="#5a5047">loss drops monotonically 1.245 → 0.980 → 0.963 → 0.925</text><circle cx="716" cy="124" r="18" fill="#3a2e26"/><path d="M708 124 l6 6 l11 -13" fill="none" stroke="#fbf7f0" stroke-width="3.2" stroke-linecap="round"/><text x="752" y="122" font-size="21" fill="#2b2622" font-weight="600">Decodes 3 unseen human tasks</text><text x="752" y="146" font-size="16" fill="#5a5047">50.0% accuracy / 0.566 Macro-F1 (chance = 33.3%)</text><circle cx="716" cy="200" r="18" fill="#3a2e26"/><path d="M708 200 l6 6 l11 -13" fill="none" stroke="#fbf7f0" stroke-width="3.2" stroke-linecap="round"/><text x="752" y="198" font-size="21" fill="#2b2622" font-weight="600">Multi-visit human reliability (ds006545)</text><text x="752" y="222" font-size="16" fill="#9a4a22">held-out tail P75 ICC rises 0.307 raw → 0.656 → 0.981</text><circle cx="716" cy="276" r="18" fill="none" stroke="#8f7d69" stroke-width="2.4" stroke-dasharray="5 4"/><text x="752" y="274" font-size="21" fill="#5a5047" font-weight="600">Multi-hospital FDA clinical trial</text><text x="752" y="298" font-size="16" fill="#5a5047">not run yet — requires prospective clinical cohort</text><circle cx="716" cy="352" r="18" fill="none" stroke="#8f7d69" stroke-width="2.4" stroke-dasharray="5 4"/><text x="752" y="350" font-size="21" fill="#5a5047" font-weight="600">100,000-hour multimodal scaling ceiling</text><text x="752" y="374" font-size="16" fill="#5a5047">not measured yet — public corpus is 1,955 hours</text></g></svg></div>
+  <div class="stage"><svg width="1456" height="426" viewBox="0 0 1456 426"><g font-family="IBM Plex Sans Condensed"><text x="0" y="18" font-size="15" fill="#5a5047" font-weight="600" letter-spacing="2">REAL HUMAN KERNEL FLOW 2 RECORDINGS · 60 CORTICAL CHANNELS (2.23 GB)</text><g transform="translate(0,40)"><line x1="0" y1="0" x2="0" y2="206" stroke="#d9cdba" stroke-width="1.5"/><text x="0" y="228" font-size="14" fill="#5a5047" font-weight="500" text-anchor="start">0</text><line x1="260" y1="0" x2="260" y2="206" stroke="#d9cdba" stroke-width="1.5"/><text x="260.0" y="228" font-size="14" fill="#5a5047" font-weight="500" text-anchor="middle">0.5</text><line x1="520" y1="0" x2="520" y2="206" stroke="#d9cdba" stroke-width="1.5"/><text x="520" y="228" font-size="14" fill="#5a5047" font-weight="500" text-anchor="middle">1</text><text x="0" y="18" font-size="17" fill="#2b2622" font-weight="600">Raw headset readings</text><rect x="0" y="28" width="160" height="26" fill="#3a2e26"/><text x="169.64" y="48" font-size="17" fill="#2b2622" font-weight="600">0.307</text><text x="0" y="88" font-size="17" fill="#2b2622" font-weight="600">NeuroFlow, no tuning</text><rect x="0" y="98" width="341" height="26" fill="#3a2e26"/><text x="351.12" y="118" font-size="17" fill="#2b2622" font-weight="600">0.656</text><text x="0" y="158" font-size="17" fill="#2b2622" font-weight="600">NeuroFlow, tuned on the same 2 people</text><rect x="0" y="168" width="510" height="26" fill="url(#hatch-rust)" stroke="#9a4a22" stroke-width="2"/><text x="520.12" y="188" font-size="17" fill="#9a4a22" font-weight="600">0.981</text><rect x="520" y="240" width="100" height="28" rx="14" fill="#fbf7f0" stroke="#2b2622" stroke-width="1.3"/><text x="570" y="259" font-size="14" fill="#2b2622" font-weight="600" text-anchor="middle">Measured</text><text x="0" y="262" font-size="15" fill="#5a5047" font-weight="500">Repeat-visit stability · 2 people, 2 visits each</text><rect x="0" y="286" width="420" height="56" rx="8" fill="#fbf7f0" stroke="#2b2622" stroke-width="1.8"/><text x="18" y="310" font-size="16" fill="#2b2622" font-weight="600">60 / 60 sensors pass cardiac QC</text><text x="18" y="330" font-size="14" fill="#5a5047">Welch 0.8–1.8 Hz heartbeat check</text></g><circle cx="716" cy="48" r="18" fill="#3a2e26"/><path d="M708 48 l6 6 l11 -13" fill="none" stroke="#fbf7f0" stroke-width="3.2" stroke-linecap="round"/><text x="752" y="46" font-size="21" fill="#2b2622" font-weight="600">Real scaling law holds (ds005927)</text><text x="752" y="70" font-size="16" fill="#5a5047">loss drops monotonically 1.245 → 0.980 → 0.963 → 0.925</text><circle cx="716" cy="124" r="18" fill="#3a2e26"/><path d="M708 124 l6 6 l11 -13" fill="none" stroke="#fbf7f0" stroke-width="3.2" stroke-linecap="round"/><text x="752" y="122" font-size="21" fill="#2b2622" font-weight="600">Decodes 3 unseen human tasks</text><text x="752" y="146" font-size="16" fill="#5a5047">50.0% accuracy / 0.566 Macro-F1 (chance = 33.3%)</text><circle cx="716" cy="200" r="18" fill="#3a2e26"/><path d="M708 200 l6 6 l11 -13" fill="none" stroke="#fbf7f0" stroke-width="3.2" stroke-linecap="round"/><text x="752" y="198" font-size="21" fill="#2b2622" font-weight="600">Multi-visit human reliability (ds006545)</text><text x="752" y="222" font-size="16" fill="#5a5047">held-out tail P75 ICC rises 0.307 raw → 0.656 → 0.981</text><circle cx="716" cy="276" r="18" fill="none" stroke="#8f7d69" stroke-width="2.4" stroke-dasharray="5 4"/><text x="752" y="274" font-size="21" fill="#5a5047" font-weight="600">Multi-hospital FDA clinical trial</text><text x="752" y="298" font-size="16" fill="#5a5047">not run yet — requires prospective clinical cohort</text><circle cx="716" cy="352" r="18" fill="none" stroke="#8f7d69" stroke-width="2.4" stroke-dasharray="5 4"/><text x="752" y="350" font-size="21" fill="#5a5047" font-weight="600">100,000-hour multimodal scaling ceiling</text><text x="752" y="374" font-size="16" fill="#5a5047">not measured yet — public corpus is 1,955 hours</text></g></svg></div>
   <div class="duo"><div class="w"><b class="k">WILL IT WORK?</b><span>Strictly held-out chronological 25% tails: 0.566 Macro-F1 across 3 tasks (ds005927) and 0.981 P75 ICC (ds006545).</span></div><div class="p"><b class="k">WILL IT PAY?</b><span>Proves the physics and AI hold up on real human optical moments before spending on a multi-site hospital trial.</span></div></div>
   <div class="src"><span>OpenNeuro ds005927 (394.7 MB) &amp; ds006545 (1.84 GB) · checkpoints/neuroflow_v02_flow2.pt</span><span class="nx">Next → Fusion</span><span>5 / 12</span></div>
 </section>
@@ -305,38 +285,42 @@ section.has-badge .q, section.has-badge .a, section.has-badge .why{max-width:129
   <div class="src"><span>github.com/mehtama1234/neuro-foundation-platform · mehtama1234.github.io/neuro-foundation-platform/</span><span>12 / 12</span></div>
 </section>
 </div>
-</div>
+</main>
 <script>
 const wraps = Array.from(document.querySelectorAll('.slide-wrap'));
 const dotsEl = document.getElementById('dots');
 let cur = 0;
-
 wraps.forEach((_, i) => {
   const b = document.createElement('button');
+  b.type = 'button';
   b.className = 'dot' + (i === 0 ? ' on' : '');
   b.textContent = String(i + 1).padStart(2, '0');
+  b.setAttribute('aria-label', 'Slide ' + (i + 1));
   b.onclick = () => show(i);
   dotsEl.appendChild(b);
 });
-
 function rescale() {
-  const availW = Math.min(window.innerWidth - 32, 1600);
-  const availH = window.innerHeight - 86;
+  const vp = document.getElementById('viewport');
+  const cs = getComputedStyle(vp);
+  const availW = Math.min(vp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), 1600);
+  const barH = document.querySelector('.dk-bar').offsetHeight;
+  const note = document.querySelector('.dk-note');
+  const noteH = note && note.offsetHeight ? note.offsetHeight + parseFloat(cs.rowGap || 0) : 0;
+  const availH = Math.max(320, window.innerHeight - barH - noteH - parseFloat(cs.paddingTop) - 16);
   const isAll = document.body.classList.contains('scroll-all');
-  const s = isAll ? Math.min(1, availW / 1600) : Math.min(1, availW / 1600, availH / 900);
+  const s = isAll ? Math.min(1, availW / 1600) : Math.min(1, availW / 1600, Math.max(availW / 1600 * 0.5, availH / 900));
   wraps.forEach(w => {
-    w.style.transform = `scale(${s})`;
-    w.style.height = `${Math.round(900 * s)}px`;
-    w.style.width = `${Math.round(1600 * s)}px`;
+    w.style.width = Math.floor(1600 * s) + 'px';
+    w.style.height = Math.floor(900 * s) + 'px';
+    w.firstElementChild.style.transform = 'scale(' + s + ')';
   });
 }
-
 function show(idx) {
   cur = (idx + wraps.length) % wraps.length;
   wraps.forEach((w, i) => w.classList.toggle('active', i === cur));
-  Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('on', i === cur));
+  Array.from(dotsEl.children).forEach((d, i) => { d.classList.toggle('on', i === cur); d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
   document.getElementById('counter').textContent =
-    `SLIDE ${String(cur + 1).padStart(2, '0')} / ${String(wraps.length).padStart(2, '0')} · NeuroFlow Platform (Hand-Crafted SVG Edition)`;
+    'SLIDE ' + String(cur + 1).padStart(2, '0') + ' / ' + String(wraps.length).padStart(2, '0') + ' · NeuroFlow Platform (Hand-Crafted SVG Edition)';
   rescale();
 }
 function go(d) { show(cur + d); }
@@ -346,7 +330,6 @@ function toggleScroll() {
     document.body.classList.contains('scroll-all') ? 'Single Slide' : 'All Slides';
   rescale();
 }
-
 const params = new URLSearchParams(window.location.search);
 if (params.has('slide')) {
   const n = parseInt(params.get('slide'), 10);

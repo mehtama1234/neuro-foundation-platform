@@ -52,6 +52,10 @@ def main() -> None:
     if (root / "docs" / "plates").exists():
         shutil.copytree(root / "docs" / "plates", booklet_dir / "plates")
 
+    # /house-kit/* -> the vendored house kit (tokens, self-hosted fonts, drawing styles) linked by the decks and booklet
+    shutil.copytree(root / "vendor" / "house-kit", site_dir / "house-kit",
+                    ignore=shutil.ignore_patterns("*.py", "__pycache__", "README.md"))
+
     # Add .nojekyll so GitHub Pages serves everything cleanly
     (site_dir / ".nojekyll").write_text("", encoding="utf-8")
     print(f"Assembled unified public site -> {site_dir}")
