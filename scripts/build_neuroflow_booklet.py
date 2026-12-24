@@ -30,7 +30,7 @@ def build() -> None:
             f"<tr>"
             f"<td><strong>{e['plain_label']}</strong><br/><span class='subcode'>{e['technical_code']}</span></td>"
             f"<td class='num'>{e['value']}</td>"
-            f"<td><span class='basis-pill'>{e['evidence_basis']}</span></td>"
+            f"<td><span class='basis-pill'>{e['evidence_label']}</span><br/><span class='subcode'>{e['evidence_basis']}</span></td>"
             f"<td class='limit-col'>{e['what_this_does_not_show']}</td>"
             f"</tr>"
         )
@@ -237,7 +237,7 @@ def build() -> None:
     </p>
     <table>
       <thead>
-        <tr><th>Measurement</th><th class="num">Value</th><th>Basis</th><th>What this does not show</th></tr>
+        <tr><th>Measurement</th><th class="num">Value</th><th>Evidence</th><th>What this does not show</th></tr>
       </thead>
       <tbody>
         {"".join(prov_rows)}

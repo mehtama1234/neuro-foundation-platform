@@ -37,7 +37,7 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
   const n6545 = DS6545.n_subjects;
   const tunedP75 = provById('real_flow2_icc')?.value ?? '—';
   const eegOnlyAuc = MULTIMODAL_ABLATION.variants.find((v) => v.mode === 'eeg_only')?.mci_roc_auc;
-  const basisFor = (id: string) => provById(id)?.evidence_basis;
+  const basisFor = (id: string) => provById(id)?.evidence_label;
   const labelFor = (id: string, fallback: string) => {
     const e = provById(id);
     if (!e) return fallback;

@@ -6,6 +6,7 @@ export interface ProvenanceEntry {
   value: string;
   baseline: string;
   evidence_basis: string;
+  evidence_label: 'Measured' | 'Simulated' | 'Planning estimate' | 'Assumed' | 'Not known';
   dataset: string;
   source_script: string;
   formula: string;
@@ -22,7 +23,7 @@ export interface SpecialistGate {
 
 export const PROVENANCE_REGISTRY = {
   "schema_version": "1.0.0",
-  "generated_utc": "2026-12-13T00:34:05Z",
+  "generated_utc": "2026-12-24T10:25:33Z",
   "state_icc": 0.036,
   "entries": [
     {
@@ -35,7 +36,8 @@ export const PROVENANCE_REGISTRY = {
       "dataset": "Subject-disjoint synthetic multimodal (18 train / 6 unseen test)",
       "source_script": "scripts/run_end_to_end_demo.py",
       "formula": "ICC(2,1) = (BMS - EMS) / (BMS + (k-1)EMS + k(JMS-EMS)/n)",
-      "what_this_does_not_show": "Does not prove multi-hospital clinical diagnostic accuracy on patients with psychiatric illness."
+      "what_this_does_not_show": "Does not prove multi-hospital clinical diagnostic accuracy on patients with psychiatric illness.",
+      "evidence_label": "Simulated"
     },
     {
       "id": "real_flow2_icc",
@@ -47,7 +49,8 @@ export const PROVENANCE_REGISTRY = {
       "dataset": "OpenNeuro ds006545 (n = 2 people \u00d7 2 visits, 1.84 GB)",
       "source_script": "scripts/train_ds006545_longitudinal.py",
       "formula": "Tuned on the first 75% of each recording, scored on the held-out final 25% of the same people; median ICC = 0.974",
-      "what_this_does_not_show": "Not a population result: tuned and scored on the same 2 people. Stability on new people is not yet measured."
+      "what_this_does_not_show": "Not a population result: tuned and scored on the same 2 people. Stability on new people is not yet measured.",
+      "evidence_label": "Measured"
     },
     {
       "id": "real_task_f1",
@@ -59,7 +62,8 @@ export const PROVENANCE_REGISTRY = {
       "dataset": "OpenNeuro ds005927 (394.7 MB; breath-hold, finger-tapping, auditory)",
       "source_script": "scripts/run_scaling_laws.py",
       "formula": "Linear probe on frozen NeuroFlow-FM embeddings, 75/25 chronological block split",
-      "what_this_does_not_show": "Limited to 3 controlled lab tasks on a single Kernel Flow 2 headset; real-world ambulatory tasks are untested."
+      "what_this_does_not_show": "Limited to 3 controlled lab tasks on a single Kernel Flow 2 headset; real-world ambulatory tasks are untested.",
+      "evidence_label": "Measured"
     },
     {
       "id": "multimodal_ablation",
@@ -71,7 +75,8 @@ export const PROVENANCE_REGISTRY = {
       "dataset": "Strict subject-disjoint multimodal ablation (18/6 split) \u00b7 Brain-Age MAE 11.05 yrs",
       "source_script": "scripts/run_multimodal_ablation.py",
       "formula": "HRF-lagged (+1 patch / ~4\u20136 s) cross-modal InfoNCE + Trait SupCon",
-      "what_this_does_not_show": "Full paired EEG+TD-fNIRS clinical cohorts at 1,000+ subjects are not yet publicly available."
+      "what_this_does_not_show": "Full paired EEG+TD-fNIRS clinical cohorts at 1,000+ subjects are not yet publicly available.",
+      "evidence_label": "Simulated"
     },
     {
       "id": "dtof_depth",
@@ -83,7 +88,8 @@ export const PROVENANCE_REGISTRY = {
       "dataset": "Ban et al. (2022) PMC8765296 analytical reference + <150 ps IRF convolution",
       "source_script": "src/neuroflow/physics/dtof.py",
       "formula": "m\u2081 = \u222b t \u00b7 DTOF(t) dt / \u222b DTOF(t) dt at \u03c1 = 30 mm vs 10 mm",
-      "what_this_does_not_show": "Assumes homogeneous semi-infinite slab; layered Monte Carlo skull geometry varies across individuals."
+      "what_this_does_not_show": "Assumes homogeneous semi-infinite slab; layered Monte Carlo skull geometry varies across individuals.",
+      "evidence_label": "Simulated"
     },
     {
       "id": "trial_savings",
@@ -95,7 +101,8 @@ export const PROVENANCE_REGISTRY = {
       "dataset": "CNS Phase II/III power model ($65k/patient, $1.2k/wearable scan, 80% power)",
       "source_script": "src/neuroflow/clinical/trial_simulator.py",
       "formula": "N_arm = 2 \u00b7 ((z_\u03b1/2 + z_\u03b2) / d_eff)\u00b2",
-      "what_this_does_not_show": "Assumes 0.85 stability, which has no source. At the measured median 0.268 the model gives $1.45M and the saving disappears below 0.253. FDA endpoint qualification and site recruitment overhead are not yet tested."
+      "what_this_does_not_show": "Assumes 0.85 stability, which has no source. At the measured median 0.268 the model gives $1.45M and the saving disappears below 0.253. FDA endpoint qualification and site recruitment overhead are not yet tested.",
+      "evidence_label": "Planning estimate"
     },
     {
       "id": "ds004514_real_mm",
@@ -107,7 +114,8 @@ export const PROVENANCE_REGISTRY = {
       "dataset": "OpenNeuro ds004514 simultaneous EEG + fNIRS (sub-01)",
       "source_script": "scripts/run_ds004514_multimodal.py",
       "formula": "Zero-shot NeuroFlow-FM Trait cosine consistency across held-out real SNIRF windows + MNI 10-20 alignment",
-      "what_this_does_not_show": "Single-subject zero-shot check; full multi-subject EEG+fNIRS training requires the complete dataset."
+      "what_this_does_not_show": "Single-subject zero-shot check; full multi-subject EEG+fNIRS training requires the complete dataset.",
+      "evidence_label": "Measured"
     }
   ],
   "specialists": [

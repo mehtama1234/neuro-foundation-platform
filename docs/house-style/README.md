@@ -1,6 +1,6 @@
 # House style: what changed and why
 
-The public pages now use the Sense to Silicon house kit from `signal-desk-ui`.
+The public pages now use the house kit from `signal-desk-ui`.
 The words, numbers and research content are unchanged.
 
 ## What people see
@@ -53,9 +53,25 @@ Built by `scripts/build_house_figures.py` (vendored drawkit, no outside requests
 Evidence labels for figures are exactly: Measured, Simulated, Planning estimate, Assumed, Not known.
 "Illustrative" is used only for drawings, including the three booklet plates.
 
+## Evidence labels in the registry
+
+`scripts/build_provenance_registry.py` gives every entry an `evidence_label` beside its `evidence_basis`.
+The basis words stay as written; pages show the label and keep the basis as a note.
+Where a basis sits between two labels it takes the lower one.
+
+| Basis | Label |
+|---|---|
+| Measured on real humans | Measured |
+| Tuned on the same 2 people | Measured (real recordings; the basis words keep the caveat) |
+| Simulated benchmark, Simulated ablation | Simulated |
+| Analytical physics | Simulated (a model calculation, not a reading from a person) |
+| Planning estimate | Planning estimate |
+| Anything else (for example "Unverified") | Not known |
+
 ## How to rebuild
 
 ```
+python scripts/build_provenance_registry.py
 python scripts/build_house_figures.py      # writes apps/neuroflow-desk/src/house/figures.{ts,css}
 python scripts/build_neuroflow_deck.py
 python scripts/build_architecture_deck.py
@@ -64,10 +80,11 @@ cd apps/neuroflow-desk && npm run build && cd ../..
 python scripts/build_public_site.py        # also copies vendor/house-kit to site/house-kit
 ```
 
+The PDFs are printed by Chromium from the served site (`site/`), with the self-hosted fonts loaded and print media on;
+deck pages use the slides' own 1600 x 900 page size, and the booklet prints on Letter.
+
 ## Known gaps
 
-- The PDFs (`*.pdf`) were not regenerated; they still show the old frame. The slide pages themselves are unchanged apart from slide 5.
 - Text inside the scaled slides and inside drawings is drawn at slide size, so on a phone it is small. The PDF keeps it full size.
-- The registry's own basis words ("Simulated benchmark", "Tuned on the same 2 people") are data, so they were left as they are, not mapped to the five labels.
 - A few existing sentences run past 25 words (kit words guard). They are existing copy and were not rewritten.
 - The repo has no banned-terms list yet, so the kit's terms guard was not run.
