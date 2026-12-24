@@ -86,7 +86,7 @@ const LEADERBOARD = [
 
 /**
  * Plain-English Field Guide, State of the Art, 3-5 Year Outlook, Commercial Map & Community Hub.
- * Written in everyday language — zero jargon, zero clichés, strict Sense-to-Silicon editorial polish.
+ * Written in everyday language — zero jargon, zero clichés, strict editorial polish.
  */
 export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
   const [horizon, setHorizon] = useState<HorizonId>('y12');
@@ -95,12 +95,12 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
 
   return (
     <div className="nf-stack">
-      <header className="s2s-hero-header">
-        <div className="s2s-sheet-eyebrow">Plain-English Field Guide · Zero Jargon · Complete Industry Map</div>
-        <h1 className="s2s-hero-h1">
+      <header className="guide-hero-header">
+        <div className="guide-sheet-eyebrow">Plain-English Field Guide · Zero Jargon · Complete Industry Map</div>
+        <h1 className="guide-hero-h1">
           Why brain medicine still guesses — <em>and what changes in the next 5 years</em>
         </h1>
-        <p className="s2s-hero-lede">
+        <p className="guide-hero-lede">
           You do not need a neuroscience or AI background to read this page. In six short sections, we explain
           the problem being solved, why it has been so stubbornly hard, how others try to solve it today, what
           our open platform actually does, where the field is headed over the next 3 to 5 years, and who pays for it.
@@ -125,18 +125,18 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
 
       {/* SECTION 1: THE PROBLEM & WHY IT IS HARD */}
       <section className="nf-section">
-        <div className="s2s-sec-head">
-          <span className="s2s-sec-num">01</span>
+        <div className="guide-sec-head">
+          <span className="guide-sec-num">01</span>
           <div>
-            <div className="s2s-sheet-eyebrow">The Problem &amp; The Four Walls</div>
-            <h2 className="s2s-sec-title">Heart doctors have a 5-minute ECG. Brain doctors still have a clipboard.</h2>
+            <div className="guide-sheet-eyebrow">The Problem &amp; The Four Walls</div>
+            <h2 className="guide-sec-title">Heart doctors have a 5-minute ECG. Brain doctors still have a clipboard.</h2>
           </div>
         </div>
 
         <div className="nf-findings-grid">
           <Card kicker="THE REAL-WORLD PROBLEM" title="Eight weeks of trial and error for depression &amp; memory care">
             <div className="nf-wall-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--s2s-rust)" strokeWidth="1.9">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--guide-rust)" strokeWidth="1.9">
                 <path d="M3 12h4l2.5-6 4 12 2.5-6H21" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
@@ -149,7 +149,7 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
           </Card>
           <Card kicker="WALL 1 · THE SKULL &amp; HAIR" title="Bone and dark or curly hair block ordinary sensors">
             <div className="nf-wall-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--s2s-ink)" strokeWidth="1.8">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--guide-ink)" strokeWidth="1.8">
                 <path d="M4 18c2-5 6-8 8-8s6 3 8 8" strokeLinecap="round" />
                 <path d="M7 7c1.5-2 3.5-3 5-3s3.5 1 5 3" strokeDasharray="3 2" />
               </svg>
@@ -161,7 +161,7 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
           </Card>
           <Card kicker="WALL 2 · THE $3 MILLION VAULT" title="Hospital MRI scanners cannot scale to everyday care">
             <div className="nf-wall-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--s2s-ink)" strokeWidth="1.8">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--guide-ink)" strokeWidth="1.8">
                 <circle cx="12" cy="12" r="8" />
                 <circle cx="12" cy="12" r="3.5" />
                 <line x1="4" y1="20" x2="20" y2="20" />
@@ -174,7 +174,7 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
           </Card>
           <Card kicker="WALL 3 &amp; 4 · MOOD NOISE &amp; DIFFERENT HEADSETS" title="Coffee changes a scan, and AI breaks on new hardware">
             <div className="nf-wall-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--s2s-ink)" strokeWidth="1.8">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--guide-ink)" strokeWidth="1.8">
                 <path d="M3 16q4-8 8 0t10-4" strokeLinecap="round" />
                 <line x1="3" y1="8" x2="21" y2="8" strokeDasharray="3 3" />
               </svg>
@@ -189,11 +189,11 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
 
       {/* SECTION 2: STATE OF THE ART COMPARISON */}
       <section className="nf-section">
-        <div className="s2s-sec-head">
-          <span className="s2s-sec-num">02</span>
+        <div className="guide-sec-head">
+          <span className="guide-sec-num">02</span>
           <div>
-            <div className="s2s-sheet-eyebrow">State of the Art · How People Solve This Today</div>
-            <h2 className="s2s-sec-title">Every existing brain tool forces a painful trade-off</h2>
+            <div className="guide-sheet-eyebrow">State of the Art · How People Solve This Today</div>
+            <h2 className="guide-sec-title">Every existing brain tool forces a painful trade-off</h2>
           </div>
         </div>
 
@@ -206,7 +206,7 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
               <thead>
-                <tr style={{ borderBottom: '2px solid var(--s2s-ink)', textAlign: 'left' }}>
+                <tr style={{ borderBottom: '2px solid var(--guide-ink)', textAlign: 'left' }}>
                   <th style={{ padding: '10px 8px' }}>Approach</th>
                   <th style={{ padding: '10px 8px' }}>Cost &amp; Setting</th>
                   <th style={{ padding: '10px 8px' }}>Setup Time</th>
@@ -219,17 +219,17 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
                   <tr
                     key={r.tech}
                     style={{
-                      borderBottom: '1px solid var(--s2s-line)',
+                      borderBottom: '1px solid var(--guide-line)',
                       background: r.ours ? 'rgba(154,74,34,0.08)' : 'transparent',
                     }}
                   >
-                    <td style={{ padding: '11px 8px', fontWeight: 700, color: r.ours ? 'var(--s2s-rust)' : 'var(--s2s-ink)' }}>
+                    <td style={{ padding: '11px 8px', fontWeight: 700, color: r.ours ? 'var(--guide-rust)' : 'var(--guide-ink)' }}>
                       {r.tech}
                     </td>
                     <td style={{ padding: '11px 8px' }}>{r.cost}</td>
                     <td style={{ padding: '11px 8px' }}>{r.setup}</td>
                     <td style={{ padding: '11px 8px' }}>{r.depth}</td>
-                    <td style={{ padding: '11px 8px', color: 'var(--s2s-mute)' }}>{r.limit}</td>
+                    <td style={{ padding: '11px 8px', color: 'var(--guide-mute)' }}>{r.limit}</td>
                   </tr>
                 ))}
               </tbody>
@@ -240,11 +240,11 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
 
       {/* SECTION 3: OUR SOLUTION + 1-CLICK TRY A REAL SCAN */}
       <section className="nf-section">
-        <div className="s2s-sec-head">
-          <span className="s2s-sec-num">03</span>
+        <div className="guide-sec-head">
+          <span className="guide-sec-num">03</span>
           <div>
-            <div className="s2s-sheet-eyebrow">What NeuroFlow Built · Plain-English Walkthrough</div>
-            <h2 className="s2s-sec-title">Four steps from raw headset light to a steady brain score</h2>
+            <div className="guide-sheet-eyebrow">What NeuroFlow Built · Plain-English Walkthrough</div>
+            <h2 className="guide-sec-title">Four steps from raw headset light to a steady brain score</h2>
           </div>
         </div>
 
@@ -252,7 +252,7 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
           kicker="INTERACTIVE SAMPLE · NO HEADSET NEEDED"
           title="Try a Real Human Recording in One Click (OpenNeuro Kernel Flow 2)"
         >
-          <p style={{ fontSize: '0.92rem', color: 'var(--s2s-mute)', marginTop: 0 }}>
+          <p style={{ fontSize: '0.92rem', color: 'var(--guide-mute)', marginTop: 0 }}>
             New to brain imaging? Click below to run our 4-step pipeline on a real public human scan
             (<code>ds005927</code>) — checking scalp contact via heartbeat, separating deep brain light from skin
             noise, mapping sensors into 3D brain space, and computing a steady personal score in 42 milliseconds.
@@ -272,31 +272,31 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
                 gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
                 gap: 12,
                 padding: '14px 16px',
-                background: 'var(--s2s-sand)',
-                border: '1px solid var(--s2s-line)',
-                borderLeft: '3px solid var(--s2s-rust)',
+                background: 'var(--guide-sand)',
+                border: '1px solid var(--guide-line)',
+                borderLeft: '3px solid var(--guide-rust)',
                 borderRadius: 6,
               }}
             >
               <div>
-                <div className="s2s-drawer-k">1. CONTACT CHECK</div>
+                <div className="guide-drawer-k">1. CONTACT CHECK</div>
                 <div style={{ fontWeight: 700, fontSize: '1.05rem', marginTop: 4 }}>54 / 60 sensors clean</div>
-                <div style={{ fontSize: '0.875rem', color: 'var(--s2s-mute)' }}>Heartbeat heard clearly through scalp</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--guide-mute)' }}>Heartbeat heard clearly through scalp</div>
               </div>
               <div>
-                <div className="s2s-drawer-k">2. DEEP LIGHT SHARE</div>
-                <div style={{ fontWeight: 700, fontSize: '1.05rem', marginTop: 4, color: 'var(--s2s-rust)' }}>74% cerebral cortex</div>
-                <div style={{ fontSize: '0.875rem', color: 'var(--s2s-mute)' }}>Late photons @ 957 ps isolated</div>
+                <div className="guide-drawer-k">2. DEEP LIGHT SHARE</div>
+                <div style={{ fontWeight: 700, fontSize: '1.05rem', marginTop: 4, color: 'var(--guide-rust)' }}>74% cerebral cortex</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--guide-mute)' }}>Late photons @ 957 ps isolated</div>
               </div>
               <div>
-                <div className="s2s-drawer-k">3. AI LATENCY</div>
+                <div className="guide-drawer-k">3. AI LATENCY</div>
                 <div style={{ fontWeight: 700, fontSize: '1.05rem', marginTop: 4 }}>42 ms on CPU</div>
-                <div style={{ fontSize: '0.875rem', color: 'var(--s2s-mute)' }}>6× faster than 3.76 Hz headset rate</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--guide-mute)' }}>6× faster than 3.76 Hz headset rate</div>
               </div>
               <div>
-                <div className="s2s-drawer-k">4. OUTPUT SCORE</div>
+                <div className="guide-drawer-k">4. OUTPUT SCORE</div>
                 <div style={{ fontWeight: 700, fontSize: '1.05rem', marginTop: 4 }}>Trait 32d + State 32d</div>
-                <div style={{ fontSize: '0.875rem', color: 'var(--s2s-mute)' }}>Steady baseline split from passing mood</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--guide-mute)' }}>Steady baseline split from passing mood</div>
               </div>
             </div>
           )}
@@ -305,11 +305,11 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
 
       {/* SECTION 4: WHERE THE FIELD IS HEADED (NEXT 3-5 YEARS) */}
       <section className="nf-section">
-        <div className="s2s-sec-head">
-          <span className="s2s-sec-num">04</span>
+        <div className="guide-sec-head">
+          <span className="guide-sec-num">04</span>
           <div>
-            <div className="s2s-sheet-eyebrow">Where the Field Is Headed · The Next 3 to 5 Years</div>
-            <h2 className="s2s-sec-title">From drug-trial rescue to routine clinic brain checkups</h2>
+            <div className="guide-sheet-eyebrow">Where the Field Is Headed · The Next 3 to 5 Years</div>
+            <h2 className="guide-sec-title">From drug-trial rescue to routine clinic brain checkups</h2>
           </div>
         </div>
 
@@ -334,7 +334,7 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
 
           {/* Bespoke 3-stage horizon timeline SVG */}
           <svg viewBox="0 0 760 112" style={{ width: '100%', height: 'auto', display: 'block', marginBottom: 14 }}>
-            <line x1="70" y1="44" x2="690" y2="44" stroke="var(--s2s-line)" strokeWidth="3" />
+            <line x1="70" y1="44" x2="690" y2="44" stroke="var(--guide-line)" strokeWidth="3" />
             {([
               { id: 'y12' as HorizonId, x: 110, label: 'YEARS 1–2', sub: 'Drug-Trial Screening' },
               { id: 'y23' as HorizonId, x: 380, label: 'YEARS 2–3', sub: 'TMS & Memory Clinics' },
@@ -347,14 +347,14 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
                     cx={n.x}
                     cy="44"
                     r={on ? 15 : 10}
-                    fill={on ? 'var(--s2s-rust)' : 'var(--s2s-paper)'}
-                    stroke={on ? 'var(--s2s-rust)' : 'var(--s2s-ink)'}
+                    fill={on ? 'var(--guide-rust)' : 'var(--guide-paper)'}
+                    stroke={on ? 'var(--guide-rust)' : 'var(--guide-ink)'}
                     strokeWidth="2.2"
                   />
-                  <text x={n.x} y="80" textAnchor="middle" fontSize="11" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill={on ? 'var(--s2s-rust)' : 'var(--s2s-ink)'}>
+                  <text x={n.x} y="80" textAnchor="middle" fontSize="11" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill={on ? 'var(--guide-rust)' : 'var(--guide-ink)'}>
                     {n.label}
                   </text>
-                  <text x={n.x} y="97" textAnchor="middle" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-mute)">
+                  <text x={n.x} y="97" textAnchor="middle" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-mute)">
                     {n.sub}
                   </text>
                 </g>
@@ -364,14 +364,14 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
 
           <div className="nf-lat-detail">
             <div>
-              <span className="s2s-drawer-k">{activeH.span}</span>
+              <span className="guide-drawer-k">{activeH.span}</span>
               <div style={{ marginTop: 4, fontWeight: 700, fontSize: '1rem' }}>{activeH.title}</div>
               <div style={{ marginTop: 6, fontSize: '0.88rem', lineHeight: 1.55 }}>{activeH.everyday}</div>
             </div>
             <div>
-              <span className="s2s-drawer-k">First Buyers &amp; Key Milestone</span>
-              <div style={{ marginTop: 4, fontWeight: 600, fontSize: '0.88rem', color: 'var(--s2s-rust)' }}>{activeH.buyer}</div>
-              <div style={{ marginTop: 6, fontSize: '0.875rem', color: 'var(--s2s-mute)', lineHeight: 1.5 }}>{activeH.milestone}</div>
+              <span className="guide-drawer-k">First Buyers &amp; Key Milestone</span>
+              <div style={{ marginTop: 4, fontWeight: 600, fontSize: '0.88rem', color: 'var(--guide-rust)' }}>{activeH.buyer}</div>
+              <div style={{ marginTop: 6, fontSize: '0.875rem', color: 'var(--guide-mute)', lineHeight: 1.5 }}>{activeH.milestone}</div>
             </div>
           </div>
         </Card>
@@ -379,11 +379,11 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
 
       {/* SECTION 5: COMMERCIAL OPPORTUNITIES & BUYERS */}
       <section className="nf-section">
-        <div className="s2s-sec-head">
-          <span className="s2s-sec-num">05</span>
+        <div className="guide-sec-head">
+          <span className="guide-sec-num">05</span>
           <div>
-            <div className="s2s-sheet-eyebrow">Commercial Opportunities · Who Pays &amp; Why</div>
-            <h2 className="s2s-sec-title">Four concrete business models — ordered from fastest ROI to widest scale</h2>
+            <div className="guide-sheet-eyebrow">Commercial Opportunities · Who Pays &amp; Why</div>
+            <h2 className="guide-sec-title">Four concrete business models — ordered from fastest ROI to widest scale</h2>
           </div>
         </div>
 
@@ -398,14 +398,14 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
             aria-label="Diagram showing how one shared NeuroFlow 3D MNI AI core powers Pharma CROs, Specialty Clinics, Headset OEMs, and a Privacy-Safe Benchmark Network"
           >
             {/* Left Core Hub */}
-            <rect x="16" y="34" width="186" height="108" rx="10" fill="var(--s2s-ink)" />
-            <text x="109" y="72" textAnchor="middle" fontSize="10" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-sand)" fontWeight="600">
+            <rect x="16" y="34" width="186" height="108" rx="10" fill="var(--guide-ink)" />
+            <text x="109" y="72" textAnchor="middle" fontSize="10" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-sand)" fontWeight="600">
               SHARED AI ENGINE
             </text>
-            <text x="109" y="96" textAnchor="middle" fontSize="13" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-paper)" fontWeight="700">
+            <text x="109" y="96" textAnchor="middle" fontSize="13" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-paper)" fontWeight="700">
               NeuroFlow-FM
             </text>
-            <text x="109" y="116" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-sand)">
+            <text x="109" y="116" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-sand)">
               42 ms CPU · 3D MNI
             </text>
 
@@ -422,7 +422,7 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
                   <path
                     d={`M 202 88 C 242 88, 246 ${cy}, 286 ${cy}`}
                     fill="none"
-                    stroke={b.focal ? 'var(--s2s-rust)' : 'var(--s2s-ink)'}
+                    stroke={b.focal ? 'var(--guide-rust)' : 'var(--guide-ink)'}
                     strokeWidth={b.focal ? 2.4 : 1.3}
                     strokeDasharray={b.focal ? undefined : '4 3'}
                   />
@@ -432,17 +432,17 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
                     width="458"
                     height="30"
                     rx="5"
-                    fill={b.focal ? 'rgba(154,74,34,0.12)' : 'var(--s2s-sand)'}
-                    stroke={b.focal ? 'var(--s2s-rust)' : 'var(--s2s-line)'}
+                    fill={b.focal ? 'rgba(154,74,34,0.12)' : 'var(--guide-sand)'}
+                    stroke={b.focal ? 'var(--guide-rust)' : 'var(--guide-line)'}
                     strokeWidth={b.focal ? 1.8 : 1.1}
                   />
-                  <text x="298" y={b.y + 19} fontSize="10" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill={b.focal ? 'var(--s2s-rust)' : 'var(--s2s-mute)'}>
+                  <text x="298" y={b.y + 19} fontSize="10" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill={b.focal ? 'var(--guide-rust)' : 'var(--guide-mute)'}>
                     {b.k}
                   </text>
-                  <text x="458" y={b.y + 19} fontSize="11" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill="var(--s2s-ink)">
+                  <text x="458" y={b.y + 19} fontSize="11" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill="var(--guide-ink)">
                     {b.name}
                   </text>
-                  <text x="732" y={b.y + 19} textAnchor="end" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill={b.focal ? 'var(--s2s-rust)' : 'var(--s2s-mute)'}>
+                  <text x="732" y={b.y + 19} textAnchor="end" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill={b.focal ? 'var(--guide-rust)' : 'var(--guide-mute)'}>
                     {b.val}
                   </text>
                 </g>
@@ -473,11 +473,11 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
 
       {/* SECTION 6: ENTERPRISE READINESS & OPEN COMMUNITY HUB */}
       <section className="nf-section">
-        <div className="s2s-sec-head">
-          <span className="s2s-sec-num">06</span>
+        <div className="guide-sec-head">
+          <span className="guide-sec-num">06</span>
           <div>
-            <div className="s2s-sheet-eyebrow">Enterprise Readiness &amp; Open Community Hub</div>
-            <h2 className="s2s-sec-title">Built for hospital security teams and open-source researchers alike</h2>
+            <div className="guide-sheet-eyebrow">Enterprise Readiness &amp; Open Community Hub</div>
+            <h2 className="guide-sec-title">Built for hospital security teams and open-source researchers alike</h2>
           </div>
         </div>
 
@@ -491,7 +491,7 @@ export function FieldGuideRoom({ onNavigate }: FieldGuideRoomProps) {
             </ul>
             <pre
               style={{
-                background: 'var(--s2s-sand)',
+                background: 'var(--guide-sand)',
                 padding: '10px 12px',
                 borderRadius: 5,
                 fontSize: '0.875rem',
@@ -508,7 +508,7 @@ curl -H "X-API-Key: $NEUROFLOW_API_KEY" http://localhost:8008/api/health`}
           <Card kicker="OPEN COMMUNITY BENCHMARK LEADERBOARD" title="Verify Our Numbers or Submit Your Own Model">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem', marginBottom: 12 }}>
               <thead>
-                <tr style={{ borderBottom: '1.5px solid var(--s2s-ink)', textAlign: 'left' }}>
+                <tr style={{ borderBottom: '1.5px solid var(--guide-ink)', textAlign: 'left' }}>
                   <th style={{ padding: '6px 4px' }}>#</th>
                   <th style={{ padding: '6px 4px' }}>Model</th>
                   <th style={{ padding: '6px 4px' }}>Verified Score</th>
@@ -516,13 +516,13 @@ curl -H "X-API-Key: $NEUROFLOW_API_KEY" http://localhost:8008/api/health`}
               </thead>
               <tbody>
                 {LEADERBOARD.map((row) => (
-                  <tr key={row.rank} style={{ borderBottom: '1px solid var(--s2s-line)' }}>
+                  <tr key={row.rank} style={{ borderBottom: '1px solid var(--guide-line)' }}>
                     <td style={{ padding: '7px 4px', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontWeight: 700 }}>
                       {row.rank}
                     </td>
                     <td style={{ padding: '7px 4px' }}>
                       <div style={{ fontWeight: 600 }}>{row.model}</div>
-                      <div style={{ fontSize: '0.875rem', color: 'var(--s2s-mute)' }}>{row.dataset} · {row.license}</div>
+                      <div style={{ fontSize: '0.875rem', color: 'var(--guide-mute)' }}>{row.dataset} · {row.license}</div>
                     </td>
                     <td style={{ padding: '7px 4px', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}>
                       {row.metric}

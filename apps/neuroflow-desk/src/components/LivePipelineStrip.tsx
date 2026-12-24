@@ -61,7 +61,7 @@ const TOTAL_MS = STAGES.reduce((acc, s) => acc + s.ms, 0);
 
 /**
  * Room 3 Real-Time Streaming State Strip & 265 ms Frame Budget Bar.
- * Follows Sense-to-Silicon one-rust-mark discipline: only the focal AI compute stage (42 ms) uses rust.
+ * Follows drawing-set one-rust-mark discipline: only the focal AI compute stage (42 ms) uses rust.
  */
 export function LivePipelineStrip() {
   const [activeIdx, setActiveIdx] = useState<number>(4);
@@ -113,7 +113,7 @@ export function LivePipelineStrip() {
 
         <svg viewBox="0 0 720 68" className="nf-lat-svg" role="img" aria-label="Stacked millisecond latency budget bar">
           {/* Background scale track */}
-          <rect x="0" y="18" width="720" height="28" rx="4" fill="var(--s2s-sand)" />
+          <rect x="0" y="18" width="720" height="28" rx="4" fill="var(--guide-sand)" />
           {(() => {
             let cursor = 0;
             const scale = 720 / 300; // 0 -> 300 ms scale
@@ -122,9 +122,9 @@ export function LivePipelineStrip() {
               const w = Math.max(4, st.ms * scale - 2);
               cursor += st.ms;
               const fill = st.focal
-                ? 'var(--s2s-rust)'
+                ? 'var(--guide-rust)'
                 : idx === activeIdx
-                  ? 'var(--s2s-ink)'
+                  ? 'var(--guide-ink)'
                   : idx % 2 === 0
                     ? '#4a3f37'
                     : '#7b6d60';
@@ -138,7 +138,7 @@ export function LivePipelineStrip() {
                     rx="3"
                     fill={fill}
                     opacity={idx === activeIdx ? 1 : 0.78}
-                    stroke={idx === activeIdx ? 'var(--s2s-ink)' : 'none'}
+                    stroke={idx === activeIdx ? 'var(--guide-ink)' : 'none'}
                     strokeWidth={idx === activeIdx ? 2 : 0}
                   />
                   {w > 34 && (
@@ -165,7 +165,7 @@ export function LivePipelineStrip() {
             y1="8"
             x2={(SLA_MS / 300) * 720}
             y2="56"
-            stroke="var(--s2s-ink)"
+            stroke="var(--guide-ink)"
             strokeWidth="1.8"
             strokeDasharray="4 3"
           />
@@ -175,29 +175,29 @@ export function LivePipelineStrip() {
             textAnchor="end"
             fontSize="11"
             fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-            fill="var(--s2s-ink)"
+            fill="var(--guide-ink)"
             fontWeight="600"
           >
             SLA 265 ms (3.76 Hz)
           </text>
-          <text x="0" y="62" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-mute)">
+          <text x="0" y="62" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-mute)">
             0 ms
           </text>
-          <text x={(TOTAL_MS / 300) * 720} y="62" textAnchor="middle" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-ink)" fontWeight="600">
+          <text x={(TOTAL_MS / 300) * 720} y="62" textAnchor="middle" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-ink)" fontWeight="600">
             {TOTAL_MS} ms total
           </text>
-          <text x="720" y="62" textAnchor="end" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-mute)">
+          <text x="720" y="62" textAnchor="end" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-mute)">
             300 ms
           </text>
         </svg>
 
         <div className="nf-lat-detail">
           <div>
-            <span className="s2s-drawer-k">Transition trigger</span>
-            <div className="s2s-mono" style={{ marginTop: 2 }}>{active.trigger}</div>
+            <span className="guide-drawer-k">Transition trigger</span>
+            <div className="guide-mono" style={{ marginTop: 2 }}>{active.trigger}</div>
           </div>
           <div>
-            <span className="s2s-drawer-k">What happens at this stage</span>
+            <span className="guide-drawer-k">What happens at this stage</span>
             <div style={{ marginTop: 2, fontSize: '0.9rem' }}>{active.detail}</div>
           </div>
         </div>

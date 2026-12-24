@@ -99,11 +99,11 @@ export function CrissCrossMoEPlate() {
         aria-label="NeuroFlow-FM Criss-Cross 3D Attention and Top-2 Sparse Mixture of Experts diagram"
       >
         {/* Stage 1: 3D MNI Patch Tokens */}
-        <rect x="16" y="42" width="136" height="164" rx="8" fill="var(--s2s-sand)" stroke="var(--s2s-ink)" strokeWidth="1.3" />
-        <text x="84" y="66" textAnchor="middle" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill="var(--s2s-ink)">
+        <rect x="16" y="42" width="136" height="164" rx="8" fill="var(--guide-sand)" stroke="var(--guide-ink)" strokeWidth="1.3" />
+        <text x="84" y="66" textAnchor="middle" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill="var(--guide-ink)">
           3D MNI TOKENS
         </text>
-        <text x="84" y="82" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-mute)">
+        <text x="84" y="82" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-mute)">
           60 nodes × time
         </text>
         {/* Token grid */}
@@ -116,50 +116,50 @@ export function CrissCrossMoEPlate() {
               width="18"
               height="14"
               rx="2.5"
-              fill={r === 1 && c === 2 ? 'var(--s2s-rust)' : 'var(--s2s-paper)'}
-              stroke="var(--s2s-ink)"
+              fill={r === 1 && c === 2 ? 'var(--guide-rust)' : 'var(--guide-paper)'}
+              stroke="var(--guide-ink)"
               strokeWidth="0.9"
             />
           )),
         )}
-        <text x="84" y="196" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-mute)">
+        <text x="84" y="196" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-mute)">
           Spatial × Temporal
         </text>
 
         {/* Connector 1 -> 2 */}
-        <line x1="152" y1="124" x2="188" y2="124" stroke="var(--s2s-ink)" strokeWidth="1.5" />
+        <line x1="152" y1="124" x2="188" y2="124" stroke="var(--guide-ink)" strokeWidth="1.5" />
 
         {/* Stage 2: Criss-Cross Attention */}
-        <rect x="188" y="54" width="132" height="140" rx="8" fill="var(--s2s-paper)" stroke="var(--s2s-ink)" strokeWidth="1.4" />
-        <text x="254" y="78" textAnchor="middle" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill="var(--s2s-ink)">
+        <rect x="188" y="54" width="132" height="140" rx="8" fill="var(--guide-paper)" stroke="var(--guide-ink)" strokeWidth="1.4" />
+        <text x="254" y="78" textAnchor="middle" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill="var(--guide-ink)">
           CRISS-CROSS
         </text>
-        <text x="254" y="93" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-mute)">
+        <text x="254" y="93" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-mute)">
           Axial Attention
         </text>
         {/* Cross diagram */}
-        <line x1="214" y1="136" x2="294" y2="136" stroke="var(--s2s-ink)" strokeWidth="1.8" />
-        <line x1="254" y1="106" x2="254" y2="166" stroke="var(--s2s-ink)" strokeWidth="1.8" strokeDasharray="4 3" />
-        <circle cx="254" cy="136" r="5.5" fill="var(--s2s-ink)" />
-        <text x="254" y="182" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-mute)">
+        <line x1="214" y1="136" x2="294" y2="136" stroke="var(--guide-ink)" strokeWidth="1.8" />
+        <line x1="254" y1="106" x2="254" y2="166" stroke="var(--guide-ink)" strokeWidth="1.8" strokeDasharray="4 3" />
+        <circle cx="254" cy="136" r="5.5" fill="var(--guide-ink)" />
+        <text x="254" y="182" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-mute)">
           Time ↔ Space axes
         </text>
 
         {/* Connector 2 -> 3 */}
-        <line x1="320" y1="124" x2="356" y2="124" stroke="var(--s2s-ink)" strokeWidth="1.5" />
+        <line x1="320" y1="124" x2="356" y2="124" stroke="var(--guide-ink)" strokeWidth="1.5" />
 
         {/* Stage 3: Sparse Top-2 Router */}
         <g style={{ cursor: 'pointer' }} onClick={() => setSelected('router')}>
           <polygon
             points="400,74 446,124 400,174 354,124"
-            fill={is('router') ? 'rgba(154,74,34,0.14)' : 'var(--s2s-sand)'}
-            stroke={is('router') ? 'var(--s2s-rust)' : 'var(--s2s-ink)'}
+            fill={is('router') ? 'rgba(154,74,34,0.14)' : 'var(--guide-sand)'}
+            stroke={is('router') ? 'var(--guide-rust)' : 'var(--guide-ink)'}
             strokeWidth={is('router') ? 2.3 : 1.4}
           />
-          <text x="400" y="120" textAnchor="middle" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill={is('router') ? 'var(--s2s-rust)' : 'var(--s2s-ink)'}>
+          <text x="400" y="120" textAnchor="middle" fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill={is('router') ? 'var(--guide-rust)' : 'var(--guide-ink)'}>
             TOP-2
           </text>
-          <text x="400" y="135" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-mute)">
+          <text x="400" y="135" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-mute)">
             ROUTER
           </text>
         </g>
@@ -179,7 +179,7 @@ export function CrissCrossMoEPlate() {
               <path
                 d={`M 446 124 C 474 124, 476 ${cy}, 506 ${cy}`}
                 fill="none"
-                stroke={sel ? 'var(--s2s-rust)' : ex.lit ? 'var(--s2s-ink)' : 'var(--s2s-mute)'}
+                stroke={sel ? 'var(--guide-rust)' : ex.lit ? 'var(--guide-ink)' : 'var(--guide-mute)'}
                 strokeWidth={sel ? 2.6 : ex.lit ? 1.8 : 1}
                 strokeDasharray={ex.lit ? undefined : '4 4'}
                 opacity={ex.lit || sel ? 1 : 0.45}
@@ -191,22 +191,22 @@ export function CrissCrossMoEPlate() {
                 width="148"
                 height="44"
                 rx="6"
-                fill={sel ? 'rgba(154,74,34,0.14)' : ex.lit ? 'var(--s2s-paper)' : 'var(--s2s-sand)'}
-                stroke={sel ? 'var(--s2s-rust)' : ex.lit ? 'var(--s2s-ink)' : 'var(--s2s-mute)'}
+                fill={sel ? 'rgba(154,74,34,0.14)' : ex.lit ? 'var(--guide-paper)' : 'var(--guide-sand)'}
+                stroke={sel ? 'var(--guide-rust)' : ex.lit ? 'var(--guide-ink)' : 'var(--guide-mute)'}
                 strokeWidth={sel ? 2.2 : ex.lit ? 1.3 : 1}
                 strokeDasharray={ex.lit || sel ? undefined : '4 3'}
               />
-              <text x="518" y={ex.y + 19} fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill={sel ? 'var(--s2s-rust)' : 'var(--s2s-ink)'}>
+              <text x="518" y={ex.y + 19} fontSize="10.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill={sel ? 'var(--guide-rust)' : 'var(--guide-ink)'}>
                 {ex.label}
               </text>
-              <text x="518" y={ex.y + 34} fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-mute)">
+              <text x="518" y={ex.y + 34} fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-mute)">
                 gate w = {ex.w} {ex.lit ? '· ACTIVE' : '· idle'}
               </text>
               {/* Route curve to output (690, 124) */}
               <path
                 d={`M 654 ${cy} C 674 ${cy}, 674 124, 690 124`}
                 fill="none"
-                stroke={sel ? 'var(--s2s-rust)' : ex.lit ? 'var(--s2s-ink)' : 'var(--s2s-mute)'}
+                stroke={sel ? 'var(--guide-rust)' : ex.lit ? 'var(--guide-ink)' : 'var(--guide-mute)'}
                 strokeWidth={sel ? 2.2 : ex.lit ? 1.5 : 0.9}
                 strokeDasharray={ex.lit ? undefined : '4 4'}
                 opacity={ex.lit || sel ? 1 : 0.35}
@@ -216,28 +216,28 @@ export function CrissCrossMoEPlate() {
         })}
 
         {/* Stage 5: Dual Orthogonal Outputs */}
-        <rect x="690" y="78" width="58" height="92" rx="6" fill="var(--s2s-ink)" />
-        <text x="719" y="114" textAnchor="middle" fontSize="10" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill="var(--s2s-paper)">
+        <rect x="690" y="78" width="58" height="92" rx="6" fill="var(--guide-ink)" />
+        <text x="719" y="114" textAnchor="middle" fontSize="10" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill="var(--guide-paper)">
           TRAIT
         </text>
-        <text x="719" y="128" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-sand)">
+        <text x="719" y="128" textAnchor="middle" fontSize="9" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-sand)">
           32d
         </text>
-        <line x1="700" y1="136" x2="738" y2="136" stroke="var(--s2s-mute)" strokeWidth="0.9" />
-        <text x="719" y="152" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-sand)">
+        <line x1="700" y1="136" x2="738" y2="136" stroke="var(--guide-mute)" strokeWidth="0.9" />
+        <text x="719" y="152" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-sand)">
           STATE
         </text>
       </svg>
 
       <div className="nf-lat-detail" style={{ marginTop: 12 }}>
         <div>
-          <span className="s2s-drawer-k">{info.badge}</span>
+          <span className="guide-drawer-k">{info.badge}</span>
           <div style={{ marginTop: 3, fontWeight: 700, fontSize: '0.92rem' }}>{info.title}</div>
-          <div style={{ marginTop: 4, fontSize: '0.875rem', color: 'var(--s2s-ink)' }}>{info.plain}</div>
+          <div style={{ marginTop: 4, fontSize: '0.875rem', color: 'var(--guide-ink)' }}>{info.plain}</div>
         </div>
         <div>
-          <span className="s2s-drawer-k">Engineering Detail · {info.weight}</span>
-          <div style={{ marginTop: 4, fontSize: '0.875rem', color: 'var(--s2s-mute)' }}>{info.tech}</div>
+          <span className="guide-drawer-k">Engineering Detail · {info.weight}</span>
+          <div style={{ marginTop: 4, fontSize: '0.875rem', color: 'var(--guide-mute)' }}>{info.tech}</div>
         </div>
       </div>
     </Card>

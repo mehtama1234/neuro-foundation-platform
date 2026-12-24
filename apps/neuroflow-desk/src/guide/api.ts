@@ -1,5 +1,5 @@
 // Thin client for the NeuroFlow FastAPI backend (src/neuroflow/api/server.py).
-// Every number the S2S screens show comes through here; nothing is invented client-side.
+// Every number the Guide screens show comes through here; nothing is invented client-side.
 
 export class ApiError extends Error {
   status: number;

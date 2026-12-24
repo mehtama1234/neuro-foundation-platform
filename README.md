@@ -8,7 +8,7 @@
 - **6-Chapter Executive Whitepaper (+ PDF):** [https://mehtama1234.github.io/neuro-foundation-platform/booklet/](https://mehtama1234.github.io/neuro-foundation-platform/booklet/)
 - **Agent-Ready Operating Guide:** [`AGENTS.md`](AGENTS.md)
 
-> Inspired by the measurement physics of **Kernel Flow / Flow 2e** (picosecond Time-Domain fNIRS + active dry EEG) and 2024–2026 brain foundation architectures (**CBraMod**, **Brain-OF**, **LaBraM**, **NeurIPT**, and the 67-dataset MNI corpus `arXiv:2610.40277`). Built with `@mehtama1234/signal-desk-ui` (`v0.5.0`) and Sense-to-Silicon editorial standards.
+> Inspired by the measurement physics of **Kernel Flow / Flow 2e** (picosecond Time-Domain fNIRS + active dry EEG) and 2024–2026 brain foundation architectures (**CBraMod**, **Brain-OF**, **LaBraM**, **NeurIPT**, and the 67-dataset MNI corpus `arXiv:2610.40277`). Built with `@mehtama1234/signal-desk-ui` (`v0.5.0`) and editorial standards.
 
 ---
 

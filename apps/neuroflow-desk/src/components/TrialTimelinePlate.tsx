@@ -74,35 +74,35 @@ export function TrialTimelinePlate() {
         aria-label="Comparison of today's blind trial-and-error timeline versus objective wearable brain biomarker timeline"
       >
         {/* Top Track: Today (dashed muted taupe) */}
-        <text x="16" y="24" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-mute)" fontWeight="600">
+        <text x="16" y="24" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-mute)" fontWeight="600">
           {lens === 'patient' ? 'TODAY · SUBJECTIVE CHECKLISTS (BLIND WAIT)' : 'TODAY · UNSTRATIFIED QUESTIONNAIRE TRIAL (390 PATIENTS)'}
         </text>
-        <line x1="76" y1="62" x2="652" y2="62" stroke="var(--s2s-mute)" strokeWidth="2" strokeDasharray="6 5" />
+        <line x1="76" y1="62" x2="652" y2="62" stroke="var(--guide-mute)" strokeWidth="2" strokeDasharray="6 5" />
         {topNodes.map((n) => (
           <g key={n.t}>
-            <circle cx={n.x} cy="62" r="10" fill="var(--s2s-paper)" stroke="var(--s2s-mute)" strokeWidth="2" />
-            <text x={n.x} y="44" textAnchor="middle" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-mute)" fontWeight="600">
+            <circle cx={n.x} cy="62" r="10" fill="var(--guide-paper)" stroke="var(--guide-mute)" strokeWidth="2" />
+            <text x={n.x} y="44" textAnchor="middle" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-mute)" fontWeight="600">
               {n.t}
             </text>
-            <text x={n.x} y="92" textAnchor="middle" fontSize="11.5" fill="var(--s2s-mute)">
+            <text x={n.x} y="92" textAnchor="middle" fontSize="11.5" fill="var(--guide-mute)">
               {n.sub}
             </text>
           </g>
         ))}
 
         {/* Divider */}
-        <line x1="16" y1="118" x2="712" y2="118" stroke="var(--s2s-hair)" />
+        <line x1="16" y1="118" x2="712" y2="118" stroke="var(--guide-hair)" />
 
         {/* Bottom Track: With Objective Biomarkers (solid espresso + ONE rust focal milestone) */}
-        <text x="16" y="146" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-ink)" fontWeight="600">
+        <text x="16" y="146" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-ink)" fontWeight="600">
           {lens === 'patient'
             ? 'WITH WEARABLE CORTICAL BIOMARKER · EARLY OBJECTIVE CHECK (TARGET)'
             : 'WITH NEUROFLOW BIOMARKER ENRICHMENT · 110 PATIENTS (MODELED)'}
         </text>
-        <line x1="76" y1="184" x2="364" y2="184" stroke="var(--s2s-ink)" strokeWidth="3" />
+        <line x1="76" y1="184" x2="364" y2="184" stroke="var(--guide-ink)" strokeWidth="3" />
         {/* Time-saved bracket on the right */}
-        <rect x="394" y="162" width="286" height="44" rx="6" fill="var(--s2s-sand)" stroke="var(--s2s-hair2)" strokeDasharray="4 3" />
-        <text x="537" y="189" textAnchor="middle" fontSize="12.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-ink)" fontWeight="600">
+        <rect x="394" y="162" width="286" height="44" rx="6" fill="var(--guide-sand)" stroke="var(--guide-hair2)" strokeDasharray="4 3" />
+        <text x="537" y="189" textAnchor="middle" fontSize="12.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-ink)" fontWeight="600">
           {lens === 'patient' ? '4+ weeks of blind guessing avoided' : '~12 months & $18.0M saved per trial'}
         </text>
 
@@ -112,7 +112,7 @@ export function TrialTimelinePlate() {
               cx={n.x}
               cy="184"
               r={n.focal ? 13 : 10}
-              fill={n.focal ? 'var(--s2s-rust)' : 'var(--s2s-ink)'}
+              fill={n.focal ? 'var(--guide-rust)' : 'var(--guide-ink)'}
             />
             <text
               x={n.x}
@@ -120,12 +120,12 @@ export function TrialTimelinePlate() {
               textAnchor="middle"
               fontSize="11.5"
               fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-              fill={n.focal ? 'var(--s2s-rust)' : 'var(--s2s-ink)'}
+              fill={n.focal ? 'var(--guide-rust)' : 'var(--guide-ink)'}
               fontWeight="700"
             >
               {n.t}
             </text>
-            <text x={n.x} y="218" textAnchor="middle" fontSize="12" fill={n.focal ? 'var(--s2s-rust)' : 'var(--s2s-ink)'} fontWeight={n.focal ? '600' : '400'}>
+            <text x={n.x} y="218" textAnchor="middle" fontSize="12" fill={n.focal ? 'var(--guide-rust)' : 'var(--guide-ink)'} fontWeight={n.focal ? '600' : '400'}>
               {n.sub}
             </text>
           </g>

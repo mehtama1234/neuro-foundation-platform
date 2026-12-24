@@ -15,7 +15,7 @@ export interface CommandBarProps {
 }
 
 /**
- * Sense-to-Silicon Edition 52 Native `<dialog>` Command Bar:
+ * Drawing Set Edition 52 Native `<dialog>` Command Bar:
  * Press `/` anywhere (or click `[ / Search ]`). Paper surface, 1px ink hairline,
  * zero shadow, Fraunces search line, ArrowUp/ArrowDown + Enter navigation.
  */
@@ -56,7 +56,7 @@ export function CommandBar({ open, onClose, items }: CommandBarProps) {
   return (
     <dialog
       ref={dialogRef}
-      className="s2s-cmd-dialog"
+      className="guide-cmd-dialog"
       onCancel={(e) => {
         e.preventDefault();
         onClose();
@@ -65,12 +65,12 @@ export function CommandBar({ open, onClose, items }: CommandBarProps) {
         if (e.target === dialogRef.current) onClose();
       }}
     >
-      <div className="s2s-cmd-box">
-        <div className="s2s-cmd-head">
+      <div className="guide-cmd-box">
+        <div className="guide-cmd-head">
           <input
             ref={inputRef}
             type="text"
-            className="s2s-cmd-input"
+            className="guide-cmd-input"
             placeholder="Jump to a view, benchmark, dataset, or doc…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -95,25 +95,25 @@ export function CommandBar({ open, onClose, items }: CommandBarProps) {
           </button>
         </div>
 
-        <ul className="s2s-cmd-list" role="listbox">
+        <ul className="guide-cmd-list" role="listbox">
           {filtered.length === 0 ? (
-            <li className="s2s-cmd-empty">No matching views or artifacts.</li>
+            <li className="guide-cmd-empty">No matching views or artifacts.</li>
           ) : (
             filtered.map((item, idx) => (
               <li
                 key={item.id}
                 role="option"
                 aria-selected={idx === activeIdx}
-                className={`s2s-cmd-row ${idx === activeIdx ? 'active' : ''}`}
+                className={`guide-cmd-row ${idx === activeIdx ? 'active' : ''}`}
                 onMouseEnter={() => setActiveIdx(idx)}
                 onClick={() => {
                   item.action();
                   onClose();
                 }}
               >
-                <span className="s2s-cmd-kind">{item.kind}</span>
-                <span className="s2s-cmd-title">{item.title}</span>
-                <span className="s2s-cmd-sub">{item.sub}</span>
+                <span className="guide-cmd-kind">{item.kind}</span>
+                <span className="guide-cmd-title">{item.title}</span>
+                <span className="guide-cmd-sub">{item.sub}</span>
               </li>
             ))
           )}

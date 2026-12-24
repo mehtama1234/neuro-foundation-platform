@@ -18,15 +18,15 @@ export function SpecialistSignOffGate({ mode }: SpecialistSignOffGateProps) {
   };
 
   return (
-    <section className="s2s-signoff-card" aria-label="Human specialist clinical sign-off gate">
-      <div className="s2s-signoff-head">
+    <section className="guide-signoff-card" aria-label="Human specialist clinical sign-off gate">
+      <div className="guide-signoff-head">
         <div>
-          <div className="s2s-sheet-eyebrow">
+          <div className="guide-sheet-eyebrow">
             Human Accountability · Automated checks do not replace licensed specialists
           </div>
-          <h2 className="s2s-sec-title" style={{ marginTop: 4 }}>
+          <h2 className="guide-sec-title" style={{ marginTop: 4 }}>
             Clinical Sign-Off Gate —{' '}
-            <span className="s2s-rust-focal">
+            <span className="guide-rust-focal">
               {signedIds.length} of {specialists.length} specialists signed
             </span>
           </h2>
@@ -45,36 +45,36 @@ export function SpecialistSignOffGate({ mode }: SpecialistSignOffGateProps) {
           href="https://github.com/mehtama1234/neuro-foundation-platform/blob/master/docs/CLINICAL_PROTOCOL_SAP.md"
           target="_blank"
           rel="noreferrer"
-          style={{ color: 'var(--s2s-ink)', fontWeight: 600 }}
+          style={{ color: 'var(--guide-ink)', fontWeight: 600 }}
         >
           Clinical Protocol, SAP &amp; FDA/ANSI Review Kit →
         </a>{' '}
         or click any seal to preview the stamp state (local preview only).
       </p>
 
-      <div className="s2s-signoff-grid">
+      <div className="guide-signoff-grid">
         {specialists.map((sp) => {
           const stamped = signedIds.includes(sp.id);
           return (
-            <div key={sp.id} className={`s2s-seal-tile ${stamped ? 'stamped' : ''}`}>
+            <div key={sp.id} className={`guide-seal-tile ${stamped ? 'stamped' : ''}`}>
               <button
                 type="button"
-                className={`s2s-seal-btn ${stamped ? 'stamped' : ''}`}
+                className={`guide-seal-btn ${stamped ? 'stamped' : ''}`}
                 onClick={() => toggleStamp(sp.id)}
                 aria-pressed={stamped}
                 aria-label={`${sp.role}: ${stamped ? 'Preview stamped' : 'Not yet stamped'}`}
               >
-                <span className="s2s-seal-inner">
-                  <span className="s2s-seal-state">{stamped ? 'PREVIEW' : 'WAIT'}</span>
-                  <span className="s2s-seal-sub">{stamped ? 'STAMPED' : 'OPEN'}</span>
+                <span className="guide-seal-inner">
+                  <span className="guide-seal-state">{stamped ? 'PREVIEW' : 'WAIT'}</span>
+                  <span className="guide-seal-sub">{stamped ? 'STAMPED' : 'OPEN'}</span>
                 </span>
               </button>
-              <div className="s2s-seal-copy">
-                <div className="s2s-seal-role">{sp.role}</div>
-                <p className="s2s-seal-desc">
+              <div className="guide-seal-copy">
+                <div className="guide-seal-role">{sp.role}</div>
+                <p className="guide-seal-desc">
                   {mode === 'plain' ? sp.plain_check : sp.technical_check}
                 </p>
-                <div className="s2s-seal-foot">
+                <div className="guide-seal-foot">
                   {stamped ? 'Local preview stamp · not a legal signature' : 'Not yet stamped · waiting on specialist'}
                 </div>
               </div>

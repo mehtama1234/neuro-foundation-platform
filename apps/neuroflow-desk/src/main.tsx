@@ -8,8 +8,8 @@ import '@fontsource/inter-tight/600.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import './styles.css';
-import './s2s/s2s.css';
-import './s2s/shell.css';
+import './guide/guide.css';
+import './guide/shell.css';
 import { App } from './App';
 
 createRoot(document.getElementById('root')!).render(

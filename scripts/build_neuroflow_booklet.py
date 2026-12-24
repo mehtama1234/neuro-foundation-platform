@@ -2,7 +2,7 @@
 
 Zero-drift single-source pipeline:
 - Reads verified figures from `dashboard/provenance_registry.json`
-- Applies strict Sense-to-Silicon one-rust-mark restraint & WILL IT WORK? / WILL IT PAY? executive box
+- Applies strict drawing-set one-rust-mark restraint & WILL IT WORK? / WILL IT PAY? executive box
 - Writes `docs/neuroflow_booklet.html` (ready for Letter/A4 PDF print export)
 """
 

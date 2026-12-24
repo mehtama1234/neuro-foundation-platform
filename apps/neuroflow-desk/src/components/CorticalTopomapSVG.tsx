@@ -45,24 +45,24 @@ export function CorticalTopomapSVG() {
           aria-label="Top-down anatomical head topomap showing Prefrontal, Left Motor, Right Motor, and Parietal cortical hubs"
         >
           {/* Nose triangle & ears */}
-          <path d="M164 36 L180 12 L196 36" fill="var(--s2s-sand)" stroke="var(--s2s-ink)" strokeWidth="2" strokeLinejoin="round" />
-          <ellipse cx="42" cy="182" rx="12" ry="26" fill="var(--s2s-sand)" stroke="var(--s2s-ink)" strokeWidth="1.8" />
-          <ellipse cx="318" cy="182" rx="12" ry="26" fill="var(--s2s-sand)" stroke="var(--s2s-ink)" strokeWidth="1.8" />
+          <path d="M164 36 L180 12 L196 36" fill="var(--guide-sand)" stroke="var(--guide-ink)" strokeWidth="2" strokeLinejoin="round" />
+          <ellipse cx="42" cy="182" rx="12" ry="26" fill="var(--guide-sand)" stroke="var(--guide-ink)" strokeWidth="1.8" />
+          <ellipse cx="318" cy="182" rx="12" ry="26" fill="var(--guide-sand)" stroke="var(--guide-ink)" strokeWidth="1.8" />
 
           {/* Outer head & inner cortical boundary */}
-          <ellipse cx="180" cy="182" rx="134" ry="146" fill="var(--s2s-paper)" stroke="var(--s2s-ink)" strokeWidth="2.2" />
-          <ellipse cx="180" cy="182" rx="116" ry="128" fill="var(--s2s-page)" stroke="var(--s2s-hair2)" strokeWidth="1.4" strokeDasharray="5 4" />
+          <ellipse cx="180" cy="182" rx="134" ry="146" fill="var(--guide-paper)" stroke="var(--guide-ink)" strokeWidth="2.2" />
+          <ellipse cx="180" cy="182" rx="116" ry="128" fill="var(--guide-page)" stroke="var(--guide-hair2)" strokeWidth="1.4" strokeDasharray="5 4" />
 
           {/* Midline & central sulcus reference hairlines */}
-          <line x1="180" y1="54" x2="180" y2="310" stroke="var(--s2s-hair2)" strokeDasharray="3 3" />
-          <line x1="64" y1="182" x2="296" y2="182" stroke="var(--s2s-hair2)" strokeDasharray="3 3" />
+          <line x1="180" y1="54" x2="180" y2="310" stroke="var(--guide-hair2)" strokeDasharray="3 3" />
+          <line x1="64" y1="182" x2="296" y2="182" stroke="var(--guide-hair2)" strokeDasharray="3 3" />
 
           {/* Subtle sensor constellation ring */}
           {Array.from({ length: 16 }).map((_, i) => {
             const ang = (i / 16) * Math.PI * 2;
             const sx = 180 + Math.cos(ang) * 96;
             const sy = 182 + Math.sin(ang) * 106;
-            return <circle key={i} cx={sx} cy={sy} r="3" fill="var(--s2s-hair2)" />;
+            return <circle key={i} cx={sx} cy={sy} r="3" fill="var(--guide-hair2)" />;
           })}
 
           {/* 4 Interactive Cortical Lobe Hubs (ONLY the selected lobe is rust!) */}
@@ -79,19 +79,19 @@ export function CorticalTopomapSVG() {
                   cx={lobe.cx}
                   cy={lobe.cy}
                   r={isSel ? 34 : 26}
-                  fill={isSel ? 'var(--s2s-rust)' : 'var(--s2s-sand)'}
+                  fill={isSel ? 'var(--guide-rust)' : 'var(--guide-sand)'}
                   fillOpacity={isSel ? 0.16 : 0.7}
-                  stroke={isSel ? 'var(--s2s-rust)' : 'var(--s2s-ink)'}
+                  stroke={isSel ? 'var(--guide-rust)' : 'var(--guide-ink)'}
                   strokeWidth={isSel ? 2.4 : 1.5}
                 />
-                <circle cx={lobe.cx} cy={lobe.cy} r={isSel ? 9 : 6} fill={isSel ? 'var(--s2s-rust)' : 'var(--s2s-ink)'} />
+                <circle cx={lobe.cx} cy={lobe.cy} r={isSel ? 9 : 6} fill={isSel ? 'var(--guide-rust)' : 'var(--guide-ink)'} />
                 <text
                   x={lobe.cx}
                   y={lobe.cy + 46}
                   textAnchor="middle"
                   fontSize="11"
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                  fill={isSel ? 'var(--s2s-rust)' : 'var(--s2s-ink)'}
+                  fill={isSel ? 'var(--guide-rust)' : 'var(--guide-ink)'}
                   fontWeight={isSel ? '700' : '600'}
                 >
                   {lobe.id.toUpperCase()}
@@ -115,21 +115,21 @@ export function CorticalTopomapSVG() {
             ))}
           </div>
 
-          <div className="s2s-sheet" style={{ marginTop: 0, boxShadow: 'none' }}>
-            <div className="s2s-sheet-eyebrow">3D MNI-152 Coordinate · {active.mni}</div>
-            <h3 className="s2s-sheet-title" style={{ marginBottom: 6 }}>{active.name}</h3>
+          <div className="guide-sheet" style={{ marginTop: 0, boxShadow: 'none' }}>
+            <div className="guide-sheet-eyebrow">3D MNI-152 Coordinate · {active.mni}</div>
+            <h3 className="guide-sheet-title" style={{ marginBottom: 6 }}>{active.name}</h3>
             <p className="nf-muted" style={{ marginBottom: 12 }}>{active.role}</p>
-            <div className="s2s-spec-row">
+            <div className="guide-spec-row">
               <span>Live Oxy-Hemoglobin (ΔHbO)</span>
-              <span className="s2s-spec-val s2s-rust-focal">{Number(liveHbo) >= 0 ? '+' : ''}{liveHbo} μM</span>
+              <span className="guide-spec-val guide-rust-focal">{Number(liveHbo) >= 0 ? '+' : ''}{liveHbo} μM</span>
             </div>
-            <div className="s2s-spec-row">
+            <div className="guide-spec-row">
               <span>Live Deoxy-Hemoglobin (ΔHbR)</span>
-              <span className="s2s-spec-val">{liveHbr} μM</span>
+              <span className="guide-spec-val">{liveHbr} μM</span>
             </div>
-            <div className="s2s-spec-row">
+            <div className="guide-spec-row">
               <span>Scalp Heartbeat Contact SNR</span>
-              <span className="s2s-spec-val">{active.snrDb.toFixed(2)} dB (PASS)</span>
+              <span className="guide-spec-val">{active.snrDb.toFixed(2)} dB (PASS)</span>
             </div>
           </div>
         </div>

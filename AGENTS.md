@@ -39,7 +39,7 @@ neuro-foundation-platform/
    - Regenerate via `python scripts/build_provenance_registry.py` whenever benchmark outputs change.
 2. **Honest Clinical Boundaries:**
    - Unrun prospective hospital trials, FDA clearance, and 100k-hour ceilings MUST always be drawn as **dashed/hatched open gates** — never filled bars or green checkmarks.
-3. **Sense-to-Silicon Editorial Visual Discipline:**
+3. **Editorial Visual Discipline:**
    - Warm archival paper (`#f4ede1` / `#fbf8f2`), warm sand (`#ece3d3`), espresso ink (`#211a16`), muted taupe (`#54493f`).
    - **No green** in charts or badges.
    - **Strict One-Rust-Mark Restraint:** Reserve terracotta rust (`#9b4019` / `#9a4a22`) for **one focal element** per visual/slide.

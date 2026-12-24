@@ -69,12 +69,12 @@ export function ControlRoom() {
 
   return (
     <div className="nf-stack">
-      <header className="s2s-hero-header">
-        <div className="s2s-sheet-eyebrow">Room 3 · Live Brain Control Room</div>
-        <h1 className="s2s-hero-h1">
+      <header className="guide-hero-header">
+        <div className="guide-sheet-eyebrow">Room 3 · Live Brain Control Room</div>
+        <h1 className="guide-hero-h1">
           Watch real human brain signals, <em>check sensor quality</em> &amp; run a scan
         </h1>
-        <p className="s2s-hero-lede">
+        <p className="guide-hero-lede">
           Every tile below is a real optical sensor on a human head (Kernel Flow 2). If a sensor can clearly hear
           the person’s heartbeat through the scalp, we know it has clean optical contact — hover any sensor, watch
           live oxygen waves across 4 brain regions, orbit the 3D brain, or upload a <code>.snirf</code> recording.
@@ -233,7 +233,7 @@ export function ControlRoom() {
             )}
           </div>
 
-          <div className="s2s-wafer-grid" role="grid" aria-label="Kernel Flow 2 channel cardiac SNR sieve">
+          <div className="guide-wafer-grid" role="grid" aria-label="Kernel Flow 2 channel cardiac SNR sieve">
             {channels.map((ch, idx) => {
               const lit = qcBand === 'all' || ch.band === qcBand;
               const isRust = ch.band === 'strong';
@@ -241,7 +241,7 @@ export function ControlRoom() {
                 <button
                   key={ch.id}
                   type="button"
-                  className={`s2s-die ${lit ? 'lit' : 'dim'} ${isRust ? 'rust' : ''}`}
+                  className={`guide-die ${lit ? 'lit' : 'dim'} ${isRust ? 'rust' : ''}`}
                   onMouseEnter={() => setHoveredCh(idx)}
                   onFocus={() => setHoveredCh(idx)}
                   title={`Sensor #${ch.id}: ${ch.snr} dB (${ch.band})`}
@@ -257,16 +257,16 @@ export function ControlRoom() {
         </Card>
 
         <Card kicker="Live Multi-Region Oscilloscope · Real ds005927" title="4-Channel Cortical Oxygenation Waves (ΔHbO)">
-          <div className="s2s-osc-stack">
+          <div className="guide-osc-stack">
             {oscTraces.map((tr) => (
-              <div key={tr.name} className="s2s-osc-row">
-                <span className="s2s-osc-lbl">{tr.name}</span>
-                <svg viewBox="0 0 320 40" className="s2s-osc-svg" role="img" aria-label={tr.name}>
+              <div key={tr.name} className="guide-osc-row">
+                <span className="guide-osc-lbl">{tr.name}</span>
+                <svg viewBox="0 0 320 40" className="guide-osc-svg" role="img" aria-label={tr.name}>
                   <line x1="0" y1="20" x2="320" y2="20" stroke="currentColor" strokeOpacity="0.14" strokeDasharray="3 3" />
                   <path
                     d={tr.path}
                     fill="none"
-                    stroke={tr.rust ? 'var(--s2s-rust)' : 'currentColor'}
+                    stroke={tr.rust ? 'var(--guide-rust)' : 'currentColor'}
                     strokeWidth={tr.rust ? 2.2 : 1.5}
                   />
                 </svg>

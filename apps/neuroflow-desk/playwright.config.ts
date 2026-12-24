@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Smoke tests for the S2S screens. The API is stubbed per test (e2e/smoke.spec.ts) so the
+// Smoke tests for the Guide screens. The API is stubbed per test (e2e/smoke.spec.ts) so the
 // four request states can be forced; run against a live API by hand with `npm run dev`.
 const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_PATH;
 

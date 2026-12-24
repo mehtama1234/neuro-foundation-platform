@@ -60,12 +60,12 @@ export function DataScalePlate() {
               const isFocal = i === 2 && tier === 'target';
               const fill = isPublic
                 ? tier === 'demo' && i === 0
-                  ? 'var(--s2s-rust)'
-                  : 'var(--s2s-ink)'
+                  ? 'var(--guide-rust)'
+                  : 'var(--guide-ink)'
                 : isFocal
-                  ? 'var(--s2s-rust)'
+                  ? 'var(--guide-rust)'
                   : 'url(#nf-waffle-hatch)';
-              const stroke = isPublic || isFocal ? 'var(--s2s-ink)' : '#9b8d7d';
+              const stroke = isPublic || isFocal ? 'var(--guide-ink)' : '#9b8d7d';
               return (
                 <rect
                   key={i}
@@ -84,7 +84,7 @@ export function DataScalePlate() {
               );
             })}
             {/* Tiny single-rust dot inside Square #1 representing this open demo */}
-            <circle cx="24" cy="24" r="4" fill="var(--s2s-rust)" />
+            <circle cx="24" cy="24" r="4" fill="var(--guide-rust)" />
           </svg>
         </div>
 
@@ -102,10 +102,10 @@ export function DataScalePlate() {
             ))}
           </div>
 
-          <div className="s2s-sheet" style={{ marginTop: 0, boxShadow: 'none' }}>
-            <div className="s2s-sheet-eyebrow">{info.squares}</div>
-            <h3 className="s2s-sheet-title" style={{ marginBottom: 6 }}>{info.title}</h3>
-            <div style={{ fontFamily: 'Georgia, serif', fontSize: '1.8rem', color: tier === 'target' ? 'var(--s2s-rust)' : 'var(--s2s-ink)', marginBottom: 8 }}>
+          <div className="guide-sheet" style={{ marginTop: 0, boxShadow: 'none' }}>
+            <div className="guide-sheet-eyebrow">{info.squares}</div>
+            <h3 className="guide-sheet-title" style={{ marginBottom: 6 }}>{info.title}</h3>
+            <div style={{ fontFamily: 'Georgia, serif', fontSize: '1.8rem', color: tier === 'target' ? 'var(--guide-rust)' : 'var(--guide-ink)', marginBottom: 8 }}>
               {info.hours}
             </div>
             <p className="nf-muted" style={{ margin: 0, lineHeight: 1.5 }}>{info.plain}</p>
