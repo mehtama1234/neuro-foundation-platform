@@ -1,4 +1,4 @@
-/* Sense-to-Silicon Edition 52 ("Shown working") Design Layer for NeuroFlow Signal Desk */
+/* House-style design layer ("Shown working") for NeuroFlow Signal Desk */
 :root {
   /* House style: the old s2s token names now point at signal-desk-ui's tokens (src/tokens.css),
      which change with data-theme (research-light / research-dark). No colour is defined here. */
@@ -46,7 +46,7 @@ body {
   min-height: 100vh;
 }
 
-/* Top Sense-to-Silicon Navigation & Instrument Theme Toggle */
+/* Top house-style navigation & Instrument Theme Toggle */
 .nf-mode-bar {
   position: sticky;
   top: 0;
@@ -118,7 +118,7 @@ body {
   padding: 40px 24px 96px;
 }
 
-/* Sense-to-Silicon editorial breathing room (64–88px desktop) */
+/* House-style editorial breathing room (64–88px desktop) */
 .nf-section {
   margin-top: 64px;
 }
@@ -378,7 +378,7 @@ body {
   display: none;
 }
 
-/* Native <dialog> Sense-to-Silicon Command Bar */
+/* Native <dialog> house-style command bar */
 .s2s-cmd-dialog {
   padding: 0;
   border: 1px solid var(--s2s-ink);
@@ -1253,7 +1253,7 @@ body {
   }
 }
 
-/* Sense-to-Silicon Archival Monograph Polish (v24) */
+/* House-style archival monograph polish (v24) */
 [data-theme='research-light'] body,
 :root:not([data-theme='research-dark']) body {
   background-image:
@@ -1283,7 +1283,7 @@ body {
   margin-bottom: 10px;
 }
 
-/* ---- House floor (Sense to Silicon house style): text at least 14px, tap targets at least 44px. ----
+/* ---- House floor (house style): text at least 14px, tap targets at least 44px. ----
    Unlayered, so it wins over the kit's layered component rules on this page only. */
 .nf-theme-toggle { min-height: 44px; min-width: 44px; font-size: 0.875rem; }
 .s2s-cmd-kind, .s2s-cmd-sub, .s2s-sheet-eyebrow, .s2s-drawer-k, .s2s-fig-num, .s2s-fig-plate span,

@@ -51,6 +51,27 @@ def _trial_numbers(measured_icc: float) -> dict[str, Any]:
     }
 
 
+# The five evidence labels the public pages may show, strongest first. Each registry basis maps to one of them;
+# where a basis sits between two labels, it takes the lower one, never the higher.
+EVIDENCE_LABELS = ("Measured", "Simulated", "Planning estimate", "Assumed", "Not known")
+
+
+def evidence_label(basis: str) -> str:
+    """Map a registry basis to one of the five labels. Anything unrecognised is "Not known"."""
+    b = basis.lower()
+    if b.startswith("measured on real humans"):
+        return "Measured"
+    if b.startswith("tuned on the same"):
+        # Measured on real recordings, but tuned on the same people it is scored on; the basis words keep that caveat.
+        return "Measured"
+    if b.startswith("simulated") or b == "analytical physics":
+        # Analytical physics is a model calculation, not a reading from a person, so it is not "Measured".
+        return "Simulated"
+    if b == "planning estimate":
+        return "Planning estimate"
+    return "Not known"
+
+
 def build_registry() -> dict[str, Any]:
     tel = _load("telemetry.json")
     real_b = _load("real_flow2_benchmark.json")
@@ -193,6 +214,10 @@ def build_registry() -> dict[str, Any]:
         },
     ]
 
+    for e in entries:
+        e["evidence_label"] = evidence_label(e["evidence_basis"])
+        assert e["evidence_label"] in EVIDENCE_LABELS
+
     return {
         "schema_version": "1.0.0",
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -245,6 +270,7 @@ def main() -> None:
         "  value: string;\n"
         "  baseline: string;\n"
         "  evidence_basis: string;\n"
+        "  evidence_label: 'Measured' | 'Simulated' | 'Planning estimate' | 'Assumed' | 'Not known';\n"
         "  dataset: string;\n"
         "  source_script: string;\n"
         "  formula: string;\n"

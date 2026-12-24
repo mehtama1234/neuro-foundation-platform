@@ -18,6 +18,12 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import house_deck_shell as shell  # noqa: E402
 from build_house_figures import stability_values  # noqa: E402
+import json  # noqa: E402
+
+# Task decoding on real ds005927: the same file the provenance registry reads (dashboard/real_flow2_benchmark.json).
+_BENCH = json.loads((Path(__file__).resolve().parents[1] / "dashboard" / "real_flow2_benchmark.json").read_text(encoding="utf-8"))
+REAL_F1 = f"{_BENCH['macro_f1']:.3f}"
+REAL_ACC = f"{_BENCH['accuracy_pct']:.1f}%"
 
 RUST = "#9a4a22"
 ESP = "#3a2e26"
@@ -184,7 +190,7 @@ def stage_slide_1() -> str:
     h.append(t(24, 42, "SAME BRAIN, SAME TEST", 14, PEACH, 600, ls=2))
     rows = [
         ("Repeat-visit stability", "0.981", "✓"),
-        ("Task decoding (real)", "0.566", "◎"),
+        ("Task decoding (real)", REAL_F1, "◎"),
         ("Memory-decline AUC", "1.000", "▲"),
         ("Drug trial savings", "$18M", "$"),
     ]
@@ -450,7 +456,7 @@ def stage_slide_5() -> str:
     # Right: Solid checkmarks (verified) vs Dashed open circles (not run yet) — exact Slide 4 pattern!
     items = [
         (True, "Real scaling law holds (ds005927)", "loss drops monotonically 1.245 → 0.980 → 0.963 → 0.925"),
-        (True, "Decodes 3 unseen human tasks", "50.0% accuracy / 0.566 Macro-F1 (chance = 33.3%)"),
+        (True, "Decodes 3 unseen human tasks", f"{REAL_ACC} accuracy / {REAL_F1} Macro-F1 (chance = 33.3%)"),
         (True, "Multi-visit human reliability (ds006545)", "held-out tail P75 ICC rises 0.307 raw → 0.656 → 0.981"),
         (False, "Multi-hospital FDA clinical trial", "not run yet — requires prospective clinical cohort"),
         (False, "100,000-hour multimodal scaling ceiling", "not measured yet — public corpus is 1,955 hours"),
@@ -777,7 +783,7 @@ SLIDES = [
         "a": "Yes on 2.23 GB of real Kernel Flow 2 data — lowering error monotonically and reaching 0.981 multi-visit stability.",
         "why": "Synthetic demos fool teams; real human hair, motion, and heartbeat are where brain AI models usually break.",
         "stage": stage_slide_5,
-        "work": "Strictly held-out chronological 25% tails: 0.566 Macro-F1 across 3 tasks (ds005927) and 0.981 P75 ICC (ds006545).",
+        "work": f"Strictly held-out chronological 25% tails: {REAL_F1} Macro-F1 across 3 tasks (ds005927) and 0.981 P75 ICC (ds006545).",
         "pay": "Proves the physics and AI hold up on real human optical moments before spending on a multi-site hospital trial.",
         "src": "OpenNeuro ds005927 (394.7 MB) &amp; ds006545 (1.84 GB) · checkpoints/neuroflow_v02_flow2.pt",
     },

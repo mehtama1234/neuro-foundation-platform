@@ -54,7 +54,12 @@ export function ProvenanceDrawer({ entry, mode, onClose }: ProvenanceDrawerProps
         <div className="s2s-drawer-body">
           <div className="s2s-drawer-hero">
             <span className="s2s-drawer-val">{entry.value}</span>
-            <span className="s2s-drawer-basis">{entry.evidence_basis}</span>
+            <span className="s2s-drawer-basis">{entry.evidence_label}</span>
+          </div>
+
+          <div className="s2s-drawer-row">
+            <span className="s2s-drawer-k">How it was made</span>
+            <span className="s2s-drawer-v">{entry.evidence_basis}</span>
           </div>
 
           <div className="s2s-drawer-row">

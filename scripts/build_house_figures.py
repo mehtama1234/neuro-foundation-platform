@@ -1,4 +1,4 @@
-"""House-style figures drawn from this repo's own content (Sense to Silicon house kit).
+"""House-style figures drawn from this repo's own content (house kit).
 
 Two figures, both built at build time so pages ship plain SVG:
 - system_figure(): an isometric drawing of the five layers, headset to browser (words from the architecture deck).
