@@ -1,4 +1,4 @@
-/* Shell pieces around the ported S2S screens: skip link, More menu extras, rooms bar. */
+/* Shell pieces around the ported Guide screens: skip link, More menu extras, rooms bar. */
 .s2v-contents { display: contents; }
 .s2v-skip {
   position: absolute; left: -999px; top: 8px; z-index: 100;

@@ -1,6 +1,6 @@
 """Build NeuroFlow Architecture & System Design Deck in plain everyday English.
 
-8 hand-crafted widescreen SVG slides (1600 x 900) following Sense-to-Silicon Edition 57 standards:
+8 hand-crafted widescreen SVG slides (1600 x 900) following Drawing Set Edition 57 standards:
 - Warm archival paper (#f3ede2), espresso ink (#2b2622), warm sand (#ece4d5)
 - Strict ONE-RUST-MARK restraint (#9a4a22) per slide
 - Zero jargon, zero cliches — explains every architecture decision, data structure,

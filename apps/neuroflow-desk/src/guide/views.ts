@@ -1,4 +1,4 @@
-// S2S screens ported from the accepted design prototype. Drawings and copy are static;
+// Guide screens ported from the accepted design prototype. Drawings and copy are static;
 // numbers on wired screens are filled from the live API by bind.ts (or left as a ghost "—").
 /* eslint-disable */
 export type ViewId = 'home' | 'how' | 'signals' | 'answer' | 'evidence' | 'calculator' | 'console' | 'docs' | 'whitepaper' | 'deck' | 'about' | 'offer' | 'notfound';

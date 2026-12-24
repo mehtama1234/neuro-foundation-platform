@@ -119,7 +119,7 @@ export function LiveOperatorConsole() {
                 </text>
                 {LIVE_TRACE.coords_mm.map((c, i) => {
                   const val = currentHbo[i] ?? 0;
-                  // Sense-to-Silicon restraint: positive ΔHbO = rust, negative = ink hollow ring
+                  // drawing-set restraint: positive ΔHbO = rust, negative = ink hollow ring
                   const norm = Math.max(-1, Math.min(1, val / 2.2));
                   const isPos = norm >= 0;
                   const r = 4.5 + Math.abs(norm) * 5.5;
@@ -129,9 +129,9 @@ export function LiveOperatorConsole() {
                       cx={c[0]}
                       cy={-c[1]}
                       r={r}
-                      fill={isPos ? 'var(--s2s-rust)' : 'none'}
+                      fill={isPos ? 'var(--guide-rust)' : 'none'}
                       fillOpacity={0.35 + Math.abs(norm) * 0.65}
-                      stroke={isPos ? 'var(--s2s-rust)' : 'currentColor'}
+                      stroke={isPos ? 'var(--guide-rust)' : 'currentColor'}
                       strokeWidth={isPos ? 1 : 1.4}
                     />
                   );
@@ -142,7 +142,7 @@ export function LiveOperatorConsole() {
             <div className="nf-sensor-meta">
               <div className="nf-meta-row">
                 <span>Global Mean Cortical ΔHbO (z-score)</span>
-                <strong style={{ color: meanHbo >= 0 ? 'var(--s2s-rust)' : 'var(--s2s-ink)' }}>
+                <strong style={{ color: meanHbo >= 0 ? 'var(--guide-rust)' : 'var(--guide-ink)' }}>
                   {meanHbo >= 0 ? '+' : ''}
                   {meanHbo.toFixed(3)} σ
                 </strong>

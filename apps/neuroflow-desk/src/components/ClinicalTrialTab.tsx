@@ -57,7 +57,7 @@ export function ClinicalTrialTab() {
 
   return (
     <div className="nf-tab-body nf-stack">
-      <div className="s2s-fail-bar">
+      <div className="guide-fail-bar">
         <span className="nf-muted">
           Prove honesty — break the assumptions to see where wearable screening stops paying off:
         </span>
@@ -72,7 +72,7 @@ export function ClinicalTrialTab() {
       </div>
 
       {isConflict && (
-        <div className="s2s-conflict-banner" role="alert">
+        <div className="guide-conflict-banner" role="alert">
           <strong>CONFLICT · SCREENING DOES NOT PAY AT THESE INPUTS:</strong> With noisy stability ({biomarkerIcc.toFixed(2)}) and near-chance responder accuracy ({biomarkerAuc.toFixed(2)}), screening adds cost without shrinking the trial ({econ.netSavingsM.toFixed(1)}M net). Do not deploy.
         </div>
       )}
@@ -108,37 +108,37 @@ export function ClinicalTrialTab() {
           <div className="nf-sliders">
             <label className="nf-slider-row">
               <span>NeuroFlow Responder Accuracy (ROC-AUC): <strong>{biomarkerAuc.toFixed(2)}</strong></span>
-              <div className="s2s-slider-wrap">
-                <input type="range" className="s2s-range" min={0.50} max={0.96} step={0.01} value={biomarkerAuc} onChange={(e) => setBiomarkerAuc(Number(e.target.value))} />
-                <div className="s2s-detents">
+              <div className="guide-slider-wrap">
+                <input type="range" className="guide-range" min={0.50} max={0.96} step={0.01} value={biomarkerAuc} onChange={(e) => setBiomarkerAuc(Number(e.target.value))} />
+                <div className="guide-detents">
                   <span>0.55 · coin flip</span>
-                  <span style={{ color: 'var(--s2s-rust)' }}>◆ 0.62 break-even</span>
+                  <span style={{ color: 'var(--guide-rust)' }}>◆ 0.62 break-even</span>
                   <span>0.96 · ceiling</span>
                 </div>
               </div>
             </label>
             <label className="nf-slider-row">
               <span>NeuroFlow Repeat-Visit Stability (ICC): <strong>{biomarkerIcc.toFixed(2)}</strong></span>
-              <div className="s2s-slider-wrap">
-                <input type="range" className="s2s-range" min={0.30} max={0.99} step={0.01} value={biomarkerIcc} onChange={(e) => setBiomarkerIcc(Number(e.target.value))} />
-                <div className="s2s-detents">
+              <div className="guide-slider-wrap">
+                <input type="range" className="guide-range" min={0.30} max={0.99} step={0.01} value={biomarkerIcc} onChange={(e) => setBiomarkerIcc(Number(e.target.value))} />
+                <div className="guide-detents">
                   <span>0.40 · checklist</span>
-                  <span style={{ color: 'var(--s2s-rust)' }}>◆ 0.52 break-even</span>
+                  <span style={{ color: 'var(--guide-rust)' }}>◆ 0.52 break-even</span>
                   <span>0.98 · Flow 2</span>
                 </div>
               </div>
             </label>
             <label className="nf-slider-row">
               <span>Paper Questionnaire Baseline Stability (ICC): <strong>{baselineIcc.toFixed(2)}</strong></span>
-              <input type="range" className="s2s-range" min={0.20} max={0.70} step={0.02} value={baselineIcc} onChange={(e) => setBaselineIcc(Number(e.target.value))} />
+              <input type="range" className="guide-range" min={0.20} max={0.70} step={0.02} value={baselineIcc} onChange={(e) => setBaselineIcc(Number(e.target.value))} />
             </label>
             <label className="nf-slider-row">
               <span>True Drug / Therapy Strength (Cohen’s d): <strong>{trueD.toFixed(2)}</strong></span>
-              <input type="range" className="s2s-range" min={0.25} max={0.75} step={0.05} value={trueD} onChange={(e) => setTrueD(Number(e.target.value))} />
+              <input type="range" className="guide-range" min={0.25} max={0.75} step={0.05} value={trueD} onChange={(e) => setTrueD(Number(e.target.value))} />
             </label>
             <label className="nf-slider-row">
               <span>Trial Cost per Enrolled Patient: <strong>${costPerPatientK}k</strong></span>
-              <input type="range" className="s2s-range" min={25} max={120} step={5} value={costPerPatientK} onChange={(e) => setCostPerPatientK(Number(e.target.value))} />
+              <input type="range" className="guide-range" min={25} max={120} step={5} value={costPerPatientK} onChange={(e) => setCostPerPatientK(Number(e.target.value))} />
             </label>
           </div>
           <KeyFigure size="sm" value={`$${econ.netSavingsM.toFixed(2)}M`} tag={<StatusTag kind="reading">Modeled Trial ROI</StatusTag>}>

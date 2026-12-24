@@ -5,7 +5,7 @@ Thank you for helping build open, repeatable brain-measurement software!
 ## Before You Start
 1. Read [`AGENTS.md`](AGENTS.md) for the complete repository layout, build commands, and single-source provenance rules.
 2. Keep all user-facing copy in **plain everyday English** — no jargon, no clichés, and honest dashed/hatched representation for unmeasured clinical claims.
-3. Follow the **Sense-to-Silicon editorial visual standard** (warm archival paper, espresso ink, no green in charts, strict one-rust-mark focal restraint).
+3. Follow the **editorial visual standard** (warm archival paper, espresso ink, no green in charts, strict one-rust-mark focal restraint).
 
 ## Pull Request Checklist
 - [ ] All backend unit, streaming, physics, and API tests pass (`.\.venv\Scripts\pytest -q`).

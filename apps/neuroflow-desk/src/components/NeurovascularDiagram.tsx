@@ -63,41 +63,41 @@ export function NeurovascularDiagram() {
       <div className="nf-nvc-wrap">
         <svg viewBox="0 0 720 264" className="nf-nvc-svg" role="img" aria-label="EEG electrical burst followed 4.5 seconds later by cortical HbO wave">
           {/* Horizontal baselines */}
-          <line x1="56" y1="56" x2="686" y2="56" stroke="var(--s2s-hair2)" strokeDasharray="4 4" />
-          <line x1="56" y1="212" x2="686" y2="212" stroke="var(--s2s-hair2)" strokeDasharray="4 4" />
+          <line x1="56" y1="56" x2="686" y2="56" stroke="var(--guide-hair2)" strokeDasharray="4 4" />
+          <line x1="56" y1="212" x2="686" y2="212" stroke="var(--guide-hair2)" strokeDasharray="4 4" />
 
           {/* Lag bridge shading between t=1.0s and t=4.6s */}
-          <rect x={56 + (1.0 / 12) * 630} y="24" width={(3.6 / 12) * 630} height="218" fill="var(--s2s-sand)" opacity="0.55" />
+          <rect x={56 + (1.0 / 12) * 630} y="24" width={(3.6 / 12) * 630} height="218" fill="var(--guide-sand)" opacity="0.55" />
           <text
             x={56 + (2.8 / 12) * 630}
             y="102"
             textAnchor="middle"
             fontSize="11.5"
             fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-            fill="var(--s2s-mute)"
+            fill="var(--guide-mute)"
             fontWeight="600"
           >
             Δt ≈ 4.5 s HRF lag
           </text>
 
           {/* Track labels */}
-          <text x="56" y="18" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-ink)" fontWeight="600">
+          <text x="56" y="18" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-ink)" fontWeight="600">
             FAST ELECTRICAL EEG (256 Hz) · NEURAL FIRING AT t = 1.0 s
           </text>
-          <text x="56" y="128" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-rust)" fontWeight="600">
+          <text x="56" y="128" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-rust)" fontWeight="600">
             SLOW OPTICAL TD-fNIRS (960 ps) · CORTICAL +HbO (RUST) &amp; −HbR (DASHED)
           </text>
 
           {/* Waveforms */}
-          <path d={eegPath} fill="none" stroke="var(--s2s-ink)" strokeWidth="2.2" />
-          <path d={hbrPath} fill="none" stroke="var(--s2s-mute)" strokeWidth="1.8" strokeDasharray="5 4" />
+          <path d={eegPath} fill="none" stroke="var(--guide-ink)" strokeWidth="2.2" />
+          <path d={hbrPath} fill="none" stroke="var(--guide-mute)" strokeWidth="1.8" strokeDasharray="5 4" />
           {/* SINGLE RUST FOCAL MARK: the delayed cortical HbO wave */}
-          <path d={hboPath} fill="none" stroke="var(--s2s-rust)" strokeWidth="3.2" strokeLinecap="round" />
+          <path d={hboPath} fill="none" stroke="var(--guide-rust)" strokeWidth="3.2" strokeLinecap="round" />
 
           {/* Live vertical time hairline */}
-          <line x1={scrubX} y1="22" x2={scrubX} y2="242" stroke="var(--s2s-ink)" strokeWidth="1.6" />
-          <circle cx={scrubX} cy={56 - curEeg * 28} r="4.5" fill="var(--s2s-ink)" />
-          <circle cx={scrubX} cy={212 - curHbo * 52} r="5.5" fill="var(--s2s-rust)" />
+          <line x1={scrubX} y1="22" x2={scrubX} y2="242" stroke="var(--guide-ink)" strokeWidth="1.6" />
+          <circle cx={scrubX} cy={56 - curEeg * 28} r="4.5" fill="var(--guide-ink)" />
+          <circle cx={scrubX} cy={212 - curHbo * 52} r="5.5" fill="var(--guide-rust)" />
 
           {/* Time axis ticks */}
           {[0, 2, 4, 6, 8, 10, 12].map((sec) => {
@@ -110,7 +110,7 @@ export function NeurovascularDiagram() {
                 textAnchor="middle"
                 fontSize="11"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                fill="var(--s2s-mute)"
+                fill="var(--guide-mute)"
               >
                 {sec}s
               </text>
@@ -122,12 +122,12 @@ export function NeurovascularDiagram() {
           <span>
             Scrub Neurovascular Timeline: <strong>t = {timeSec.toFixed(1)} s</strong> · EEG{' '}
             <code>{curEeg >= 0 ? '+' : ''}{(curEeg * 42).toFixed(1)} μV</code> · Optical{' '}
-            <strong style={{ color: 'var(--s2s-rust)' }}>+{(curHbo * 6.15).toFixed(2)} μM HbO</strong> ·{' '}
+            <strong style={{ color: 'var(--guide-rust)' }}>+{(curHbo * 6.15).toFixed(2)} μM HbO</strong> ·{' '}
             <code>{(curHbr * 6.15).toFixed(2)} μM HbR</code>
           </span>
           <input
             type="range"
-            className="s2s-range"
+            className="guide-range"
             min={0}
             max={12}
             step={0.1}

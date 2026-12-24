@@ -22,9 +22,9 @@ export interface StoryRoomProps {
 
 function UnknownMark({ sr }: { sr: string }) {
   return (
-    <span className="s2s-unk-mk" aria-label={sr}>
-      <span className="s2s-unk-bar" aria-hidden="true" />
-      <span className="s2s-unk-word" aria-hidden="true">unknown</span>
+    <span className="guide-unk-mk" aria-label={sr}>
+      <span className="guide-unk-bar" aria-hidden="true" />
+      <span className="guide-unk-word" aria-hidden="true">unknown</span>
     </span>
   );
 }
@@ -47,13 +47,13 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
   return (
     <div className="nf-story">
       {/* Asymmetric Editorial Split Hero: Headline + WHY on left, Ruled Answer Sheet floating right at y=0 */}
-      <section className="s2s-hero-split" aria-label="Headline and ruled answer sheet">
-        <header className="s2s-hero-header" style={{ marginBottom: 0 }}>
-          <div className="s2s-sheet-eyebrow">NeuroFlow Platform · Shown working · Edition 52</div>
-          <h1 className="s2s-hero-h1">
+      <section className="guide-hero-split" aria-label="Headline and ruled answer sheet">
+        <header className="guide-hero-header" style={{ marginBottom: 0 }}>
+          <div className="guide-sheet-eyebrow">NeuroFlow Platform · Shown working · Edition 52</div>
+          <h1 className="guide-hero-h1">
             An ECG for the human brain — <em>without a $3M hospital scanner</em>
           </h1>
-          <p className="s2s-hero-lede">
+          <p className="guide-hero-lede">
             Doctors measure your heart with an ECG and your blood with a lab test, yet depression and memory
             disorders are still treated by 8-week trial and error on paper checklists. We built an open AI platform
             for lightweight headsets that combine <strong>harmless pulses of light</strong> with{' '}
@@ -62,38 +62,38 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
           </p>
         </header>
 
-        <aside className="s2s-sheet s2s-rise" aria-label="Ruled Answer Sheet">
-          <div className="s2s-sheet-eyebrow">
+        <aside className="guide-sheet guide-rise" aria-label="Ruled Answer Sheet">
+          <div className="guide-sheet-eyebrow">
             {mode === 'plain' ? 'Answer sheet · Click any number to inspect proof' : 'Provenance ledger · Click any row for source & formula'}
           </div>
-          <h2 className="s2s-sheet-title">Does the AI give stable, useful brain readings?</h2>
+          <h2 className="guide-sheet-title">Does the AI give stable, useful brain readings?</h2>
 
-          <button type="button" className="s2s-spec-row s2s-spec-btn" data-src-open="trait_icc" onClick={() => onOpenProvenance('trait_icc')}>
+          <button type="button" className="guide-spec-row guide-spec-btn" data-src-open="trait_icc" onClick={() => onOpenProvenance('trait_icc')}>
             <span>
               {labelFor('trait_icc', 'Repeat-visit stability (model score, 0–1)')}
               {basisFor('trait_icc') && <small> · {basisFor('trait_icc')}</small>}
             </span>
-            <span className="s2s-spec-val">{ev.trait_subspace.icc_2_1.toFixed(3)} ↗</span>
+            <span className="guide-spec-val">{ev.trait_subspace.icc_2_1.toFixed(3)} ↗</span>
           </button>
-          <button type="button" className="s2s-spec-row s2s-spec-btn" data-src-open="real_flow2_icc" onClick={() => onOpenProvenance('real_flow2_icc')}>
+          <button type="button" className="guide-spec-row guide-spec-btn" data-src-open="real_flow2_icc" onClick={() => onOpenProvenance('real_flow2_icc')}>
             <span>
               {labelFor('real_flow2_icc', 'Repeat-visit stability after tuning on the same people')}
             </span>
-            <span className="s2s-spec-val s2s-rust-focal">{tunedP75} ↗</span>
+            <span className="guide-spec-val guide-rust-focal">{tunedP75} ↗</span>
           </button>
-          <button type="button" className="s2s-spec-row s2s-spec-btn" data-src-open="real_task_f1" onClick={() => onOpenProvenance('real_task_f1')}>
+          <button type="button" className="guide-spec-row guide-spec-btn" data-src-open="real_task_f1" onClick={() => onOpenProvenance('real_task_f1')}>
             <span>{labelFor('real_task_f1', 'Decoding 3 real tasks (chance = 0.333)')}</span>
-            <span className="s2s-spec-val">{REAL_BENCH.macro_f1} ↗</span>
+            <span className="guide-spec-val">{REAL_BENCH.macro_f1} ↗</span>
           </button>
-          <button type="button" className="s2s-spec-row s2s-spec-btn" data-src-open="ds004514_real_mm" onClick={() => onOpenProvenance('ds004514_real_mm')}>
+          <button type="button" className="guide-spec-row guide-spec-btn" data-src-open="ds004514_real_mm" onClick={() => onOpenProvenance('ds004514_real_mm')}>
             <span>{labelFor('ds004514_real_mm', 'Real paired EEG + fNIRS zero-shot alignment')}</span>
-            <span className="s2s-spec-val">{provById('ds004514_real_mm')?.value ?? '—'} ↗</span>
+            <span className="guide-spec-val">{provById('ds004514_real_mm')?.value ?? '—'} ↗</span>
           </button>
-          <div className="s2s-spec-row">
+          <div className="guide-spec-row">
             <span>{mode === 'plain' ? 'Hospital / FDA diagnostic approval' : 'FDA 510(k) / De Novo SaMD clearance'}</span>
             <UnknownMark sr="Not measured yet: FDA clinical diagnostic accuracy" />
           </div>
-          <div className="s2s-spec-row">
+          <div className="guide-spec-row">
             <span>{mode === 'plain' ? 'Performance at 100,000 hours of data' : 'Empirical scaling law ceiling at 10⁵ hrs'}</span>
             <UnknownMark sr="Not measured yet: 100,000 hour scaling ceiling" />
           </div>
@@ -133,23 +133,23 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
 
       {/* THE WHY — Plain-English Human & Scientific Stakes */}
       <section className="nf-section">
-        <div className="s2s-sec-head">
-          <span className="s2s-sec-num">00</span>
+        <div className="guide-sec-head">
+          <span className="guide-sec-num">00</span>
           <div>
-            <div className="s2s-sheet-eyebrow">Why This Matters · Medicine’s Last Unmeasured Organ</div>
-            <h2 className="s2s-sec-title">Psychiatry and neurology are the only fields that rarely measure the organ they treat</h2>
+            <div className="guide-sheet-eyebrow">Why This Matters · Medicine’s Last Unmeasured Organ</div>
+            <h2 className="guide-sec-title">Psychiatry and neurology are the only fields that rarely measure the organ they treat</h2>
           </div>
         </div>
 
-        <figure className="s2s-plate s2s-rise">
-          <div className="s2s-plate-canvas">
+        <figure className="guide-plate guide-rise">
+          <div className="guide-plate-canvas">
             <img
-              className="s2s-plate-img"
+              className="guide-plate-img"
               src="plates/plate_02_mri_vs_wearable.jpg"
               alt="Hand-crafted ink diptych contrasting a massive hospital MRI machine with a calm everyday person wearing a lightweight optical brain headband"
             />
           </div>
-          <figcaption className="s2s-plate-cap">
+          <figcaption className="guide-plate-cap">
             <strong>PLATE II · THE ACCESS BOTTLENECK</strong>
             <span>Left: $3M hospital MRI vault (30-person studies) · Right: Lightweight wearable headband (100,000+ hours)</span>
           </figcaption>
@@ -192,11 +192,11 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
 
       {/* Tactile RevealPair Curtain Wipe */}
       <section className="nf-section">
-        <div className="s2s-sec-head">
-          <span className="s2s-sec-num">01</span>
+        <div className="guide-sec-head">
+          <span className="guide-sec-num">01</span>
           <div>
-            <div className="s2s-sheet-eyebrow">Drag to Compare · Why raw brain signals usually fail</div>
-            <h2 className="s2s-sec-title">Wipe from noisy raw scans to stable, repeat-visit brain scores</h2>
+            <div className="guide-sheet-eyebrow">Drag to Compare · Why raw brain signals usually fail</div>
+            <h2 className="guide-sec-title">Wipe from noisy raw scans to stable, repeat-visit brain scores</h2>
           </div>
         </div>
 
@@ -247,11 +247,11 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
 
       {/* Three Quiet Spatial Doors (BrDoors pattern) */}
       <section className="nf-section">
-        <div className="s2s-sec-head">
-          <span className="s2s-sec-num">02</span>
+        <div className="guide-sec-head">
+          <span className="guide-sec-num">02</span>
           <div>
-            <div className="s2s-sheet-eyebrow">Three Rooms · Choose Your Depth</div>
-            <h2 className="s2s-sec-title">Go deeper into the mechanism, live signals, or clinical economics</h2>
+            <div className="guide-sheet-eyebrow">Three Rooms · Choose Your Depth</div>
+            <h2 className="guide-sec-title">Go deeper into the mechanism, live signals, or clinical economics</h2>
           </div>
         </div>
 
@@ -304,11 +304,11 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
       </section>
       {/* Signal Desk Board Component: EvidenceKindMatrix (Areas × Evidence Kinds, unranked) */}
       <section className="nf-section">
-        <div className="s2s-sec-head">
-          <span className="s2s-sec-num">03</span>
+        <div className="guide-sec-head">
+          <span className="guide-sec-num">03</span>
           <div>
-            <div className="s2s-sheet-eyebrow">Signal Desk Board · Evidence Kind Matrix (Unranked)</div>
-            <h2 className="s2s-sec-title">Every claim sorted by how we know it — public data, model reading, or estimate</h2>
+            <div className="guide-sheet-eyebrow">Signal Desk Board · Evidence Kind Matrix (Unranked)</div>
+            <h2 className="guide-sec-title">Every claim sorted by how we know it — public data, model reading, or estimate</h2>
           </div>
         </div>
         <EvidenceKindMatrix

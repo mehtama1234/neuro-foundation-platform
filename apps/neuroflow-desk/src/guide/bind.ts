@@ -1,4 +1,4 @@
-// Behaviour for the S2S screens. Each binder receives the rendered view root, wires its
+// Behaviour for the Guide screens. Each binder receives the rendered view root, wires its
 // controls, fills numbers from the live API, and returns a cleanup function.
 // Request states drive the UI: loading shows a ghost, errors offer a retry, success fills values.
 import * as api from './api';

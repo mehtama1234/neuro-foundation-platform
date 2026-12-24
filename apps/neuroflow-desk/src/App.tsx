@@ -9,9 +9,9 @@ import { MechanismRoom } from './components/MechanismRoom';
 import { ProvenanceDrawer } from './components/ProvenanceDrawer';
 import { StoryRoom, type RoomId } from './components/StoryRoom';
 import { PROVENANCE_REGISTRY, type ProvenanceEntry } from './data/provenance';
-import { BINDERS } from './s2s/bind';
-import * as api from './s2s/api';
-import { VIEWS, VIEW_ORDER, type ViewId } from './s2s/views';
+import { BINDERS } from './guide/bind';
+import * as api from './guide/api';
+import { VIEWS, VIEW_ORDER, type ViewId } from './guide/views';
 
 export type LanguageMode = 'plain' | 'technical';
 
@@ -36,7 +36,7 @@ const PRIMARY: [Route, string][] = [
   ['deck', 'Deck'],
 ];
 const MORE: [ViewId, string][] = [
-  ['home', 'Overview (S2S)'],
+  ['home', 'Overview (Guide)'],
   ['how', 'How it works'],
   ['evidence', 'Evidence'],
   ['calculator', 'Calculator'],
@@ -57,7 +57,7 @@ function parseHash(): Route {
   return 'notfound';
 }
 
-/** One S2S screen: static drawing + copy, with behaviour and live data attached by its binder. */
+/** One Guide screen: static drawing + copy, with behaviour and live data attached by its binder. */
 function View({ id }: { id: ViewId }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -343,7 +343,7 @@ export function App() {
                 script, formula, and honest limits.
               </BoundaryNote>
               <ProvenanceLine repo="neuro-foundation-platform" commit="v1.1.0" date="12 Dec 2026" rule>
-                Sense-to-Silicon · Single-Source Provenance Registry
+                Drawing Set · Single-Source Provenance Registry
               </ProvenanceLine>
             </section>
           </div>

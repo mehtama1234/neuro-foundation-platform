@@ -17,12 +17,12 @@ export function MechanismRoom() {
 
   return (
     <div className="nf-stack">
-      <header className="s2s-hero-header">
-        <div className="s2s-sheet-eyebrow">Room 2 · How the System Works</div>
-        <h1 className="s2s-hero-h1">
+      <header className="guide-hero-header">
+        <div className="guide-sheet-eyebrow">Room 2 · How the System Works</div>
+        <h1 className="guide-hero-h1">
           Pull apart the <em>5-step brain AI pipeline</em> &amp; check the proof
         </h1>
-        <p className="s2s-hero-lede">
+        <p className="guide-hero-lede">
           Every stage below turns raw headset light and electricity into a clean, repeatable brain score.
           Drag the slider to pull the 5 stages apart in 3D, see what has been measured vs. what hasn’t, and
           trace a real human recording step by step.
@@ -30,15 +30,15 @@ export function MechanismRoom() {
       </header>
 
       {/* Hand-crafted Plate III: 3D MNI Signal-Separation Prism */}
-      <figure className="s2s-plate s2s-rise" style={{ marginTop: 20, marginBottom: 4 }}>
-        <div className="s2s-plate-canvas">
+      <figure className="guide-plate guide-rise" style={{ marginTop: 20, marginBottom: 4 }}>
+        <div className="guide-plate-canvas">
           <img
-            className="s2s-plate-img"
+            className="guide-plate-img"
             src="plates/plate_03_signal_prism.jpg"
             alt="Hand-crafted ink diagram of fast EEG and slow optical waves entering a 3D brain coordinate lattice and emerging cleanly separated into a steady Trait ribbon and dashed State wave"
           />
         </div>
-        <figcaption className="s2s-plate-cap">
+        <figcaption className="guide-plate-cap">
           <strong>PLATE III · 3D BRAIN SIGNAL-SEPARATION PRISM</strong>
           <span>Fast electrical EEG + slow optical blood-flow → 3D MNI Lattice → Steady Trait fingerprint (rust) + fleeting State (dashed)</span>
         </figcaption>
@@ -302,11 +302,11 @@ export function MechanismRoom() {
 
       {/* 2. Interactive Live Tensor DataFlowTrace (@mehtama1234/signal-desk-ui/flow) */}
       <section className="nf-section">
-        <div className="s2s-sec-head">
-          <span className="s2s-sec-num">01</span>
+        <div className="guide-sec-head">
+          <span className="guide-sec-num">01</span>
           <div>
-            <div className="s2s-sheet-eyebrow">Interactive Tensor Tracer · Real ds005927 Shape Contract</div>
-            <h2 className="s2s-sec-title">Step through a live recording from raw `.snirf` to biomarker head</h2>
+            <div className="guide-sheet-eyebrow">Interactive Tensor Tracer · Real ds005927 Shape Contract</div>
+            <h2 className="guide-sec-title">Step through a live recording from raw `.snirf` to biomarker head</h2>
           </div>
         </div>
 

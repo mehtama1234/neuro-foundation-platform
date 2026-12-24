@@ -47,18 +47,18 @@ const SENSITIVITY_ROWS: SensitivityRow[] = [
 
 /**
  * Room 4 — The Decision Desk:
- * Combines the Clinical Trial Enrichment Instrument, Sense-to-Silicon's "Does it turn the answer?"
+ * Combines the Clinical Trial Enrichment Instrument, Drawing Set's "Does it turn the answer?"
  * ruled sensitivity table, the 6-Rung Evidence Ladder, and 1-click Executive Deck & Booklet launch.
  */
 export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
   return (
     <div className="nf-stack">
-      <header className="s2s-hero-header">
-        <div className="s2s-sheet-eyebrow">Room 4 · Real-World Impact &amp; Executive Artifacts</div>
-        <h1 className="s2s-hero-h1">
+      <header className="guide-hero-header">
+        <div className="guide-sheet-eyebrow">Room 4 · Real-World Impact &amp; Executive Artifacts</div>
+        <h1 className="guide-hero-h1">
           Why steadier brain scans could cut <em>trial costs: {TRIAL_SAVINGS_MODELLED} modelled</em>
         </h1>
-        <p className="s2s-hero-lede">
+        <p className="guide-hero-lede">
           Nine out of ten brain-drug trials fail partly because questionnaires are noisy. When a headset gives
           repeatable brain measurements and spots likely responders early, pharma teams need far fewer patients
           to prove whether a new depression or memory therapy actually works. The {TRIAL_SAVINGS_MODELLED} assumes a
@@ -82,15 +82,15 @@ export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
         </div>
       </header>
 
-      <figure className="s2s-plate s2s-rise" style={{ marginTop: 12, marginBottom: 4 }}>
-        <div className="s2s-plate-canvas">
+      <figure className="guide-plate guide-rise" style={{ marginTop: 12, marginBottom: 4 }}>
+        <div className="guide-plate-canvas">
           <img
-            className="s2s-plate-img"
+            className="guide-plate-img"
             src="plates/plate_04_clinical_sieve.jpg"
             alt="Hand-crafted architectural illustration of a brass caliper sieve narrowing a wide crowd into a focused terracotta-rust cohort marching toward an apothecary scale"
           />
         </div>
-        <figcaption className="s2s-plate-cap">
+        <figcaption className="guide-plate-cap">
           <strong>PLATE IV · OBJECTIVE COHORT ENRICHMENT</strong>
           <span>Screening out noisy non-responders cuts required Phase II/III enrollment from 390 → 110 patients at equal statistical power</span>
         </figcaption>
@@ -310,7 +310,7 @@ export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
 
       <SpecialistSignOffGate mode={mode} />
 
-      <Card kicker="Sensitivity Audit · Sense-to-Silicon Pattern" title="Does It Turn the Answer? (Ruled Assumption Check)">
+      <Card kicker="Sensitivity Audit · Drawing Set Pattern" title="Does It Turn the Answer? (Ruled Assumption Check)">
         <Table<SensitivityRow>
           caption="Sensitivity of Phase II/III CNS trial net savings to ±50% swings in each assumption"
           showCaption

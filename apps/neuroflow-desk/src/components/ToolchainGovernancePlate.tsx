@@ -157,10 +157,10 @@ export function ToolchainGovernancePlate() {
         aria-label="Eight-station end-to-end NeuroFlow toolchain from LSL hardware bridge through PyTorch DDP and Signal Desk UI to FDA clinical gate"
       >
         {/* Row labels */}
-        <text x="24" y="20" fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill="var(--s2s-mute)">
+        <text x="24" y="20" fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill="var(--guide-mute)">
           ROW 1 · HARDWARE, PHYSICS &amp; FOUNDATION MODEL TRAINING
         </text>
-        <text x="24" y="132" fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill="var(--s2s-mute)">
+        <text x="24" y="132" fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill="var(--guide-mute)">
           ROW 2 · PRODUCTION RUNTIME, FRONTEND WORKTOOLS &amp; CLINICAL GATE
         </text>
 
@@ -172,7 +172,7 @@ export function ToolchainGovernancePlate() {
             y1={boxY(0) + 32}
             x2={boxX(c + 1)}
             y2={boxY(0) + 32}
-            stroke="var(--s2s-ink)"
+            stroke="var(--guide-ink)"
             strokeWidth="1.4"
           />
         ))}
@@ -181,7 +181,7 @@ export function ToolchainGovernancePlate() {
         <path
           d={`M ${boxX(3) + 76} ${boxY(0) + 64} L ${boxX(3) + 76} 112 L ${boxX(0) + 76} 112 L ${boxX(0) + 76} ${boxY(1)}`}
           fill="none"
-          stroke="var(--s2s-mute)"
+          stroke="var(--guide-mute)"
           strokeWidth="1.2"
           strokeDasharray="4 4"
         />
@@ -194,7 +194,7 @@ export function ToolchainGovernancePlate() {
             y1={boxY(1) + 32}
             x2={boxX(c + 1)}
             y2={boxY(1) + 32}
-            stroke={c === 2 ? 'var(--s2s-mute)' : 'var(--s2s-ink)'}
+            stroke={c === 2 ? 'var(--guide-mute)' : 'var(--guide-ink)'}
             strokeWidth="1.4"
             strokeDasharray={c === 2 ? '4 4' : undefined}
           />
@@ -214,8 +214,8 @@ export function ToolchainGovernancePlate() {
                 width="152"
                 height="64"
                 rx="6"
-                fill={sel ? 'rgba(154,74,34,0.14)' : unrun ? 'var(--s2s-paper)' : 'var(--s2s-sand)'}
-                stroke={sel ? 'var(--s2s-rust)' : unrun ? 'var(--s2s-mute)' : 'var(--s2s-ink)'}
+                fill={sel ? 'rgba(154,74,34,0.14)' : unrun ? 'var(--guide-paper)' : 'var(--guide-sand)'}
+                stroke={sel ? 'var(--guide-rust)' : unrun ? 'var(--guide-mute)' : 'var(--guide-ink)'}
                 strokeWidth={sel ? 2.3 : 1.3}
                 strokeDasharray={unrun && !sel ? '5 4' : undefined}
               />
@@ -225,7 +225,7 @@ export function ToolchainGovernancePlate() {
                 fontSize="9.5"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                 fontWeight="700"
-                fill={sel ? 'var(--s2s-rust)' : 'var(--s2s-mute)'}
+                fill={sel ? 'var(--guide-rust)' : 'var(--guide-mute)'}
               >
                 {s.num} · {s.status}
               </text>
@@ -235,7 +235,7 @@ export function ToolchainGovernancePlate() {
                 fontSize="12"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                 fontWeight="700"
-                fill={sel ? 'var(--s2s-rust)' : 'var(--s2s-ink)'}
+                fill={sel ? 'var(--guide-rust)' : 'var(--guide-ink)'}
               >
                 {s.short}
               </text>
@@ -244,7 +244,7 @@ export function ToolchainGovernancePlate() {
                 y={y + 54}
                 fontSize="8.8"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                fill="var(--s2s-mute)"
+                fill="var(--guide-mute)"
               >
                 {s.path.split('/').slice(-1)[0] || 'apps/neuroflow-desk'}
               </text>
@@ -256,26 +256,26 @@ export function ToolchainGovernancePlate() {
       {/* Active station worktool inspector */}
       <div className="nf-lat-detail" style={{ marginTop: 14 }}>
         <div>
-          <span className="s2s-drawer-k">
+          <span className="guide-drawer-k">
             STATION {active.num} · {active.status}
           </span>
           <div style={{ marginTop: 3, fontWeight: 700, fontSize: '0.95rem' }}>{active.name}</div>
-          <div style={{ marginTop: 5, fontSize: '0.875rem', color: 'var(--s2s-ink)', lineHeight: 1.5 }}>{active.why}</div>
+          <div style={{ marginTop: 5, fontSize: '0.875rem', color: 'var(--guide-ink)', lineHeight: 1.5 }}>{active.why}</div>
         </div>
         <div>
-          <span className="s2s-drawer-k">Repo File &amp; Runnable Worktool</span>
-          <div style={{ marginTop: 4, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.875rem', color: 'var(--s2s-ink)' }}>
+          <span className="guide-drawer-k">Repo File &amp; Runnable Worktool</span>
+          <div style={{ marginTop: 4, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.875rem', color: 'var(--guide-ink)' }}>
             {active.path}
           </div>
           <div
             style={{
               marginTop: 6,
               padding: '6px 9px',
-              background: 'var(--s2s-sand)',
+              background: 'var(--guide-sand)',
               borderRadius: 4,
               fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
               fontSize: '0.875rem',
-              color: 'var(--s2s-ink)',
+              color: 'var(--guide-ink)',
             }}
           >
             $ {active.cmd}

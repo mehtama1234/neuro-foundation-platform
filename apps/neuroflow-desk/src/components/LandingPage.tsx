@@ -17,9 +17,9 @@ export interface LandingPageProps {
 
 function UnknownMark({ sr }: { sr: string }) {
   return (
-    <span className="s2s-unk-mk" aria-label={sr}>
-      <span className="s2s-unk-bar" aria-hidden="true" />
-      <span className="s2s-unk-word" aria-hidden="true">unknown</span>
+    <span className="guide-unk-mk" aria-label={sr}>
+      <span className="guide-unk-bar" aria-hidden="true" />
+      <span className="guide-unk-word" aria-hidden="true">unknown</span>
     </span>
   );
 }
@@ -45,35 +45,35 @@ export function LandingPage({ onEnterWorkbench }: LandingPageProps) {
         scaleNote="Every figure shows its source; every unmeasured clinical boundary is marked explicitly as unknown."
       />
 
-      {/* Signature Sense-to-Silicon Hero Plate: FIG. 1 Isometric Cutaway + Ruled Answer Sheet */}
-      <section className="s2s-answer-grid" aria-label="Lead schematic and ruled answer sheet">
+      {/* Signature Drawing Set Hero Plate: FIG. 1 Isometric Cutaway + Ruled Answer Sheet */}
+      <section className="guide-answer-grid" aria-label="Lead schematic and ruled answer sheet">
         <IsoCorticalFigure />
 
-        <aside className="s2s-sheet" aria-label="Ruled Answer Sheet">
-          <div className="s2s-sheet-eyebrow">Answer sheet · What decides it</div>
-          <h2 className="s2s-sheet-title">Longitudinal reliability &amp; multimodal gain</h2>
+        <aside className="guide-sheet" aria-label="Ruled Answer Sheet">
+          <div className="guide-sheet-eyebrow">Answer sheet · What decides it</div>
+          <h2 className="guide-sheet-title">Longitudinal reliability &amp; multimodal gain</h2>
 
-          <div className="s2s-spec-row">
+          <div className="guide-spec-row">
             <span>Trait Subspace ICC(2,1)</span>
-            <span className="s2s-spec-val">{ev.trait_subspace.icc_2_1.toFixed(3)}</span>
+            <span className="guide-spec-val">{ev.trait_subspace.icc_2_1.toFixed(3)}</span>
           </div>
-          <div className="s2s-spec-row">
+          <div className="guide-spec-row">
             <span>ds006545 P75 ICC · {TUNED.caveat}</span>
-            <span className="s2s-spec-val">{TUNED.p75}</span>
+            <span className="guide-spec-val">{TUNED.p75}</span>
           </div>
-          <div className="s2s-spec-row">
+          <div className="guide-spec-row">
             <span>Real ds005927 3-Class Macro-F1</span>
-            <span className="s2s-spec-val">{REAL_BENCH.macro_f1}</span>
+            <span className="guide-spec-val">{REAL_BENCH.macro_f1}</span>
           </div>
-          <div className="s2s-spec-row">
+          <div className="guide-spec-row">
             <span>Multimodal vs. Best Unimodal MCI AUC</span>
-            <span className="s2s-spec-val">1.000 vs 0.925</span>
+            <span className="guide-spec-val">1.000 vs 0.925</span>
           </div>
-          <div className="s2s-spec-row">
+          <div className="guide-spec-row">
             <span>FDA clinical diagnostic accuracy</span>
             <UnknownMark sr="Not measured yet: FDA clinical diagnostic accuracy" />
           </div>
-          <div className="s2s-spec-row">
+          <div className="guide-spec-row">
             <span>100,000-hour scaling law ceiling</span>
             <UnknownMark sr="Not measured yet: 100,000 hour scaling law ceiling" />
           </div>
@@ -202,7 +202,7 @@ export function LandingPage({ onEnterWorkbench }: LandingPageProps) {
               onEnterWorkbench('operator');
             }}
           >
-            Built natively on `@mehtama1234/signal-desk-ui` with Sense-to-Silicon Edition 52 restraint — warm paper
+            Built natively on `@mehtama1234/signal-desk-ui` with Drawing Set Edition 52 restraint — warm paper
             in light mode, 24px measurement grid in dark instrument mode, and zero decorative color noise.
           </Card>
         </div>

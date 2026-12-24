@@ -78,11 +78,11 @@ export function PhotonPulseHero() {
   const cursorX = 34 + ((Math.min(timePs, 2400) - 40) / 2360) * 326;
 
   return (
-    <figure className="s2s-figure s2s-toy s2s-cinema-toy" data-rust-focus="true">
-      <div className="s2s-toy-head">
+    <figure className="guide-figure guide-toy guide-cinema-toy" data-rust-focus="true">
+      <div className="guide-toy-head">
         <div>
-          <div className="s2s-sheet-eyebrow">Interactive Physics · How timing light lets us see inside the brain</div>
-          <div className="s2s-toy-regime">{regime}</div>
+          <div className="guide-sheet-eyebrow">Interactive Physics · How timing light lets us see inside the brain</div>
+          <div className="guide-toy-regime">{regime}</div>
         </div>
         <button
           type="button"
@@ -93,32 +93,32 @@ export function PhotonPulseHero() {
         </button>
       </div>
 
-      <div className="s2s-toy-grid s2s-cinema-grid">
+      <div className="guide-toy-grid guide-cinema-grid">
         {/* Left: Wide Multi-Photon Scalp / Skull / Cortex Cutaway */}
-        <svg viewBox="0 0 480 230" className="s2s-iso-svg" role="img" aria-label="Interactive multi-photon cortical cutaway">
+        <svg viewBox="0 0 480 230" className="guide-iso-svg" role="img" aria-label="Interactive multi-photon cortical cutaway">
           <defs>
             <pattern id="toy-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
               <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" strokeOpacity="0.18" strokeWidth="1" />
             </pattern>
             <pattern id="toy-rust" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
-              <line x1="0" y1="0" x2="0" y2="6" stroke="var(--s2s-rust)" strokeOpacity="0.26" strokeWidth="1.1" />
+              <line x1="0" y1="0" x2="0" y2="6" stroke="var(--guide-rust)" strokeOpacity="0.26" strokeWidth="1.1" />
             </pattern>
           </defs>
 
-          <rect x="28" y="92" width="424" height="24" fill="var(--s2s-sand)" stroke="currentColor" strokeWidth="1.1" />
-          <text x="36" y="108" className="s2s-iso-sub">Scalp (skin &amp; heartbeat noise)</text>
+          <rect x="28" y="92" width="424" height="24" fill="var(--guide-sand)" stroke="currentColor" strokeWidth="1.1" />
+          <text x="36" y="108" className="guide-iso-sub">Scalp (skin &amp; heartbeat noise)</text>
 
           <rect x="28" y="116" width="424" height="26" fill="url(#toy-hatch)" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
-          <text x="36" y="133" className="s2s-iso-sub">Skull &amp; fluid</text>
+          <text x="36" y="133" className="guide-iso-sub">Skull &amp; fluid</text>
 
-          <rect x="28" y="142" width="424" height="72" fill="var(--s2s-paper)" stroke="currentColor" strokeWidth="1.25" />
-          <text x="36" y="204" className="s2s-iso-label">Cerebral Cortex (oxygenated brain tissue)</text>
+          <rect x="28" y="142" width="424" height="72" fill="var(--guide-paper)" stroke="currentColor" strokeWidth="1.25" />
+          <text x="36" y="204" className="guide-iso-label">Cerebral Cortex (oxygenated brain tissue)</text>
 
-          <rect x="98" y="72" width="24" height="20" fill="var(--s2s-ink)" rx="2" />
-          <text x="110" y="64" textAnchor="middle" className="s2s-iso-sub">Laser pulse (690/850 nm)</text>
+          <rect x="98" y="72" width="24" height="20" fill="var(--guide-ink)" rx="2" />
+          <text x="110" y="64" textAnchor="middle" className="guide-iso-sub">Laser pulse (690/850 nm)</text>
 
-          <rect x="358" y="72" width="24" height="20" fill="var(--s2s-paper)" stroke="currentColor" strokeWidth="1.4" rx="2" />
-          <text x="370" y="64" textAnchor="middle" className="s2s-iso-sub">Light detector (30 mm)</text>
+          <rect x="358" y="72" width="24" height="20" fill="var(--guide-paper)" stroke="currentColor" strokeWidth="1.4" rx="2" />
+          <text x="370" y="64" textAnchor="middle" className="guide-iso-sub">Light detector (30 mm)</text>
 
           {/* Shallow arc + multi-photon wavefront */}
           <path d="M 110 92 Q 240 132 370 92" fill="none" stroke="currentColor" strokeWidth="1.35" strokeDasharray="3 3" strokeOpacity="0.65" />
@@ -131,40 +131,40 @@ export function PhotonPulseHero() {
             d="M 110 92 C 145 204, 335 204, 370 92 C 325 174, 155 174, 110 92 Z"
             fill="url(#toy-rust)"
             fillOpacity={0.28 + 0.72 * (corticalSharePct / 100)}
-            stroke="var(--s2s-rust)"
+            stroke="var(--guide-rust)"
             strokeWidth="1.8"
           />
           {deepPhotons.map((pt, i) => (
-            <circle key={`d-${i}`} cx={pt.x} cy={pt.y} r={pt.r} fill="var(--s2s-rust)" fillOpacity={pt.opacity} />
+            <circle key={`d-${i}`} cx={pt.x} cy={pt.y} r={pt.r} fill="var(--guide-rust)" fillOpacity={pt.opacity} />
           ))}
         </svg>
 
         {/* Right: Synchronized Live Arrival Histogram */}
-        <svg viewBox="0 0 380 185" className="s2s-iso-svg" role="img" aria-label="Live photon arrival histogram">
+        <svg viewBox="0 0 380 185" className="guide-iso-svg" role="img" aria-label="Live photon arrival histogram">
           <line x1="34" y1="152" x2="362" y2="152" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1" />
           <line x1="34" y1="22" x2="34" y2="152" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1" />
           <path d={toPath(shallow.time_ps, shallow.dtof, 2400)} fill="none" stroke="currentColor" strokeOpacity="0.18" strokeWidth="1.2" strokeDasharray="2 2" />
-          <path d={toPath(deep.time_ps, deep.dtof, 2400)} fill="none" stroke="var(--s2s-rust)" strokeOpacity="0.22" strokeWidth="1.2" />
+          <path d={toPath(deep.time_ps, deep.dtof, 2400)} fill="none" stroke="var(--guide-rust)" strokeOpacity="0.22" strokeWidth="1.2" />
           <path d={toPath(shallow.time_ps, shallow.dtof, timePs)} fill="none" stroke="currentColor" strokeWidth="1.9" />
-          <path d={toPath(deep.time_ps, deep.dtof, timePs)} fill="none" stroke="var(--s2s-rust)" strokeWidth="2.5" />
+          <path d={toPath(deep.time_ps, deep.dtof, timePs)} fill="none" stroke="var(--guide-rust)" strokeWidth="2.5" />
           <line x1={cursorX} y1="20" x2={cursorX} y2="152" stroke="currentColor" strokeDasharray="3 2" strokeWidth="1.15" />
-          <text x="34" y="170" className="s2s-iso-sub">0 ps</text>
-          <text x="198" y="170" textAnchor="middle" className="s2s-iso-label">Arrival time t = {timePs} ps</text>
-          <text x="360" y="170" textAnchor="end" className="s2s-iso-sub">2400 ps</text>
+          <text x="34" y="170" className="guide-iso-sub">0 ps</text>
+          <text x="198" y="170" textAnchor="middle" className="guide-iso-label">Arrival time t = {timePs} ps</text>
+          <text x="360" y="170" textAnchor="end" className="guide-iso-sub">2400 ps</text>
         </svg>
       </div>
 
       {/* Engraved Detent Scrub Slider */}
-      <div className="s2s-toy-controls">
+      <div className="guide-toy-controls">
         <label className="nf-slider-row" style={{ flex: 1 }}>
           <span>
             Scrub light arrival time: <strong>{timePs} ps</strong> (trillionths of a second) · Share from deep brain:{' '}
-            <strong style={{ color: 'var(--s2s-rust)' }}>{corticalSharePct}%</strong>
+            <strong style={{ color: 'var(--guide-rust)' }}>{corticalSharePct}%</strong>
           </span>
-          <div className="s2s-slider-wrap">
+          <div className="guide-slider-wrap">
             <input
               type="range"
-              className="s2s-range"
+              className="guide-range"
               min={60}
               max={2350}
               step={10}
@@ -174,7 +174,7 @@ export function PhotonPulseHero() {
                 setTimePs(Number(e.target.value));
               }}
             />
-            <div className="s2s-detents">
+            <div className="guide-detents">
               <span>273 ps · skin avg</span>
               <span>957 ps · deep cortex avg</span>
               <span>2350 ps · late tail</span>
@@ -183,8 +183,8 @@ export function PhotonPulseHero() {
         </label>
       </div>
 
-      <figcaption className="s2s-fig-plate">
-        <span className="s2s-fig-num">FIG. 1</span>
+      <figcaption className="guide-fig-plate">
+        <span className="guide-fig-num">FIG. 1</span>
         <span>
           Short path avg = {shallow.m1_ps} ps (skin/skull) · Long path avg = {deep.m1_ps} ps (brain tissue) · Drag slider or fire pulse
         </span>

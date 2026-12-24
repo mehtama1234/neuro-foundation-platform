@@ -160,7 +160,7 @@ export function ArchitectureDocsView() {
             </div>
             <div className="nf-meta-row">
               <span>Rung 3 · ds006545 longitudinal fine-tuning ({TUNED.p75} P75, {TUNED.caveat})</span>
-              <strong style={{ color: 'var(--s2s-rust)' }}>VERIFIED</strong>
+              <strong style={{ color: 'var(--guide-rust)' }}>VERIFIED</strong>
             </div>
             <div className="nf-meta-row">
               <span>Rung 4 · 3-Way Multimodal Ablation &amp; Docker Stack</span>
@@ -168,11 +168,11 @@ export function ArchitectureDocsView() {
             </div>
             <div className="nf-meta-row">
               <span>Rung 5 · Multi-Site FDA Clinical Biomarker Validation</span>
-              <span className="s2s-unk-mk"><span className="s2s-unk-bar" /><span className="s2s-unk-word">unknown</span></span>
+              <span className="guide-unk-mk"><span className="guide-unk-bar" /><span className="guide-unk-word">unknown</span></span>
             </div>
             <div className="nf-meta-row">
               <span>Rung 6 · 100,000-Hour Multimodal Scaling Ceiling</span>
-              <span className="s2s-unk-mk"><span className="s2s-unk-bar" /><span className="s2s-unk-word">unknown</span></span>
+              <span className="guide-unk-mk"><span className="guide-unk-bar" /><span className="guide-unk-word">unknown</span></span>
             </div>
           </div>
         </Card>
@@ -193,11 +193,11 @@ export function ArchitectureDocsView() {
             </div>
             <div className="nf-meta-row">
               <span>Gen 3 · Kernel Flow 2e + NeuroFlow-FM v0.2</span>
-              <strong style={{ color: 'var(--s2s-rust)' }}>TD-fNIRS + 30-ch dry EEG · Criss-Cross MoE</strong>
+              <strong style={{ color: 'var(--guide-rust)' }}>TD-fNIRS + 30-ch dry EEG · Criss-Cross MoE</strong>
             </div>
             <div className="nf-meta-row">
               <span>Northstar · 100,000-Hour Foundation Model OS</span>
-              <span className="s2s-unk-mk"><span className="s2s-unk-bar" /><span className="s2s-unk-word">unknown</span></span>
+              <span className="guide-unk-mk"><span className="guide-unk-bar" /><span className="guide-unk-word">unknown</span></span>
             </div>
           </div>
         </Card>

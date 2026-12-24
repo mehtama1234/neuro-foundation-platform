@@ -71,22 +71,22 @@ export function OpticalWindowPlate() {
         aria-label="Near-infrared optical window showing HbO and HbR absorption spectra at 690 nm and 850 nm"
       >
         {/* Shaded biological optical window (650 - 900 nm) */}
-        <rect x={xOf(650)} y="26" width={xOf(900) - xOf(650)} height="180" fill="var(--s2s-sand)" opacity="0.5" />
+        <rect x={xOf(650)} y="26" width={xOf(900) - xOf(650)} height="180" fill="var(--guide-sand)" opacity="0.5" />
         <text
           x={(xOf(650) + xOf(900)) / 2}
           y="42"
           textAnchor="middle"
           fontSize="11"
           fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-          fill="var(--s2s-mute)"
+          fill="var(--guide-mute)"
           fontWeight="600"
         >
           BIOLOGICAL OPTICAL WINDOW (SKIN &amp; WATER NEARLY TRANSPARENT)
         </text>
 
         {/* Axes */}
-        <line x1="58" y1="206" x2="686" y2="206" stroke="var(--s2s-ink)" strokeWidth="1.4" />
-        <line x1="58" y1="26" x2="58" y2="206" stroke="var(--s2s-ink)" strokeWidth="1.4" />
+        <line x1="58" y1="206" x2="686" y2="206" stroke="var(--guide-ink)" strokeWidth="1.4" />
+        <line x1="58" y1="26" x2="58" y2="206" stroke="var(--guide-ink)" strokeWidth="1.4" />
 
         {/* Vertical laser markers */}
         {([690, 805, 850] as ProbeNm[]).map((w) => {
@@ -99,7 +99,7 @@ export function OpticalWindowPlate() {
                 y1="70"
                 x2={px}
                 y2="206"
-                stroke={active ? 'var(--s2s-rust)' : 'var(--s2s-mute)'}
+                stroke={active ? 'var(--guide-rust)' : 'var(--guide-mute)'}
                 strokeWidth={active ? 2.4 : 1.3}
                 strokeDasharray={active ? undefined : '4 4'}
               />
@@ -109,7 +109,7 @@ export function OpticalWindowPlate() {
                 textAnchor="middle"
                 fontSize="11.5"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                fill={active ? 'var(--s2s-rust)' : 'var(--s2s-mute)'}
+                fill={active ? 'var(--guide-rust)' : 'var(--guide-mute)'}
                 fontWeight="700"
               >
                 {w} nm
@@ -119,14 +119,14 @@ export function OpticalWindowPlate() {
         })}
 
         {/* Curves: HbR dashed espresso, HbO single rust focal mark */}
-        <path d={hbrPts.join(' ')} fill="none" stroke="var(--s2s-ink)" strokeWidth="2.4" strokeDasharray="6 4" />
-        <path d={hboPts.join(' ')} fill="none" stroke="var(--s2s-rust)" strokeWidth="3.2" strokeLinecap="round" />
+        <path d={hbrPts.join(' ')} fill="none" stroke="var(--guide-ink)" strokeWidth="2.4" strokeDasharray="6 4" />
+        <path d={hboPts.join(' ')} fill="none" stroke="var(--guide-rust)" strokeWidth="3.2" strokeLinecap="round" />
 
         {/* Curve labels */}
-        <text x={xOf(712)} y="82" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-ink)" fontWeight="600">
+        <text x={xOf(712)} y="82" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-ink)" fontWeight="600">
           HbR (deoxy, dashed)
         </text>
-        <text x={xOf(864)} y="100" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--s2s-rust)" fontWeight="600">
+        <text x={xOf(864)} y="100" fontSize="11.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--guide-rust)" fontWeight="600">
           HbO (oxy, rust)
         </text>
 
@@ -139,7 +139,7 @@ export function OpticalWindowPlate() {
             textAnchor="middle"
             fontSize="11"
             fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-            fill="var(--s2s-mute)"
+            fill="var(--guide-mute)"
           >
             {w} nm
           </text>
@@ -148,12 +148,12 @@ export function OpticalWindowPlate() {
 
       <div className="nf-lat-detail" style={{ marginTop: 10 }}>
         <div>
-          <span className="s2s-drawer-k">{info.title}</span>
+          <span className="guide-drawer-k">{info.title}</span>
           <div style={{ marginTop: 3, fontWeight: 600, fontSize: '0.88rem' }}>{info.role}</div>
         </div>
         <div>
-          <span className="s2s-drawer-k">Why this wavelength matters</span>
-          <div style={{ marginTop: 3, fontSize: '0.88rem', color: 'var(--s2s-mute)' }}>{info.note}</div>
+          <span className="guide-drawer-k">Why this wavelength matters</span>
+          <div style={{ marginTop: 3, fontSize: '0.88rem', color: 'var(--guide-mute)' }}>{info.note}</div>
         </div>
       </div>
     </Card>

@@ -80,7 +80,7 @@ export function CorticalAtlas3D() {
         <text x="0" y="103" textAnchor="middle" fontSize="8" fill="currentColor" opacity="0.6">Posterior</text>
         {sensors.map((s) => {
           const isPicked = pickedSensor?.id === s.id;
-          // Sense-to-Silicon restraint: ink for EEG/Flow2, single rust accent for TD-fNIRS focus
+          // drawing-set restraint: ink for EEG/Flow2, single rust accent for TD-fNIRS focus
           const isRust = s.modality === 'TD-fNIRS';
           return (
             <circle
@@ -88,9 +88,9 @@ export function CorticalAtlas3D() {
               cx={s.coords[0]}
               cy={-s.coords[1]}
               r={isPicked ? 6 : 4}
-              fill={isRust ? 'var(--s2s-rust)' : s.modality === 'EEG' ? 'none' : 'currentColor'}
+              fill={isRust ? 'var(--guide-rust)' : s.modality === 'EEG' ? 'none' : 'currentColor'}
               fillOpacity={isPicked ? 1 : 0.8}
-              stroke={isRust ? 'var(--s2s-rust)' : 'currentColor'}
+              stroke={isRust ? 'var(--guide-rust)' : 'currentColor'}
               strokeWidth={isPicked ? 2 : 1.35}
               style={{ cursor: 'pointer' }}
               onClick={() => setPickedId(s.id)}

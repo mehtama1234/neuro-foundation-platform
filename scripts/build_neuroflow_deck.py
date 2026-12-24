@@ -1,6 +1,6 @@
-"""Build NeuroFlow Executive Deck in the Sense-to-Silicon hand-crafted SVG style.
+"""Build NeuroFlow Executive Deck in the drawing-set hand-crafted SVG style.
 
-Directly modeled on `sense-to-silicon/design/deck-direction` (v3) + Edition 57 `decks_v5.py`:
+Directly modeled on `drawing-set/design/deck-direction` (v3) + Edition 57 `decks_v5.py`:
 - 1600 x 900 widescreen canvas on warm archival paper (#f3ede2)
 - Top journey spine with custom 24x24 micro-icons + active rust underline
 - Question (Fraunces 40px) -> Rust Italic Answer (25px) -> WHY IT MATTERS pill
@@ -947,7 +947,7 @@ SVG_DEFS = """<svg width="0" height="0" style="position:absolute">
 """
 
 HTML_HEAD = (
-    shell.head("NeuroFlow Platform — Hand-Crafted Illustrated Deck (Sense-to-Silicon Style)", SLIDE_CSS)
+    shell.head("NeuroFlow Platform — Hand-Crafted Illustrated Deck (Style)", SLIDE_CSS)
     + SVG_DEFS
     + shell.bar([("../", "← Signal Desk"), ("../booklet/", "Whitepaper Booklet ↗")],
                 "SLIDE 01 / 12 · NeuroFlow Platform (Hand-Crafted SVG Edition)", "neuroflow_deck.pdf", heading="NeuroFlow Platform — Hand-Crafted Illustrated Deck")

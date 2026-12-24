@@ -59,27 +59,27 @@ export function FeedbackModal({ open, room, mode, theme, onClose }: FeedbackModa
   };
 
   return (
-    <div className="s2s-drawer-backdrop" role="presentation" onClick={onClose}>
+    <div className="guide-drawer-backdrop" role="presentation" onClick={onClose}>
       <aside
-        className="s2s-drawer"
+        className="guide-drawer"
         role="dialog"
         aria-modal="true"
         aria-label="User testing feedback"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="s2s-drawer-head">
+        <div className="guide-drawer-head">
           <div>
-            <div className="s2s-sheet-eyebrow">User Testing · Room: {room} · Mode: {mode}</div>
-            <h3 className="s2s-drawer-title">Report confusion, bugs, or ideas</h3>
+            <div className="guide-sheet-eyebrow">User Testing · Room: {room} · Mode: {mode}</div>
+            <h3 className="guide-drawer-title">Report confusion, bugs, or ideas</h3>
           </div>
-          <button type="button" className="s2s-drawer-close" onClick={onClose} aria-label="Close feedback">
+          <button type="button" className="guide-drawer-close" onClick={onClose} aria-label="Close feedback">
             ✕
           </button>
         </div>
 
-        <form className="s2s-drawer-body" onSubmit={handleSubmit} style={{ marginTop: 16 }}>
-          <div className="s2s-drawer-row">
-            <span className="s2s-drawer-k">How clear is this screen? (1 = confusing, 5 = instant aha)</span>
+        <form className="guide-drawer-body" onSubmit={handleSubmit} style={{ marginTop: 16 }}>
+          <div className="guide-drawer-row">
+            <span className="guide-drawer-k">How clear is this screen? (1 = confusing, 5 = instant aha)</span>
             <div className="nf-mode-group" style={{ marginTop: 6 }}>
               {[1, 2, 3, 4, 5].map((n) => (
                 <button
@@ -94,8 +94,8 @@ export function FeedbackModal({ open, room, mode, theme, onClose }: FeedbackModa
             </div>
           </div>
 
-          <div className="s2s-drawer-row">
-            <span className="s2s-drawer-k">Category</span>
+          <div className="guide-drawer-row">
+            <span className="guide-drawer-k">Category</span>
             <div className="nf-mode-group" style={{ marginTop: 6, flexWrap: 'wrap' }}>
               {(
                 [
@@ -117,8 +117,8 @@ export function FeedbackModal({ open, room, mode, theme, onClose }: FeedbackModa
             </div>
           </div>
 
-          <div className="s2s-drawer-row">
-            <label htmlFor="nf-fb-note" className="s2s-drawer-k">
+          <div className="guide-drawer-row">
+            <label htmlFor="nf-fb-note" className="guide-drawer-k">
               What worked or felt unclear?
             </label>
             <textarea
@@ -132,9 +132,9 @@ export function FeedbackModal({ open, room, mode, theme, onClose }: FeedbackModa
                 width: '100%',
                 padding: 10,
                 borderRadius: 4,
-                border: '1px solid var(--s2s-hair2)',
-                background: 'var(--s2s-page)',
-                color: 'var(--s2s-ink)',
+                border: '1px solid var(--guide-hair2)',
+                background: 'var(--guide-page)',
+                color: 'var(--guide-ink)',
                 fontFamily: 'inherit',
                 fontSize: '0.92rem',
               }}
@@ -157,12 +157,12 @@ export function FeedbackModal({ open, room, mode, theme, onClose }: FeedbackModa
           </div>
 
           {status === 'sent' && (
-            <div className="s2s-drawer-limit" style={{ marginTop: 14 }}>
+            <div className="guide-drawer-limit" style={{ marginTop: 14 }}>
               <strong>Saved.</strong> Your feedback was recorded to the NeuroFlow user-testing log.
             </div>
           )}
           {status === 'fallback' && (
-            <div className="s2s-drawer-limit" style={{ marginTop: 14 }}>
+            <div className="guide-drawer-limit" style={{ marginTop: 14 }}>
               <strong>Static GitHub Pages mode:</strong> Live backend isn’t attached to this static host yet — click{' '}
               <strong>Open Pre-Filled GitHub Issue ↗</strong> above to log your note in 1 click.
             </div>
