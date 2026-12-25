@@ -1,5 +1,5 @@
 {
-  "name": "neuroflow-signal-desk",
+  "name": "neuroflow-house-desk",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -13,7 +13,7 @@
   "dependencies": {
     "@fontsource/inter-tight": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",
-    "@mehtama1234/signal-desk-ui": "file:../../../signal-desk-ui",
+    "house-ui": "file:../../../house-ui",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "three": "^0.170.0"

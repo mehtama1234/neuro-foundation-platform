@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, ButtonRow, Card } from '@mehtama1234/signal-desk-ui';
+import { Button, ButtonRow, Card } from 'house-ui';
 import { FiveYearHorizonPlate } from './FiveYearHorizonPlate';
 import { FourToolsLandscapePlate } from './FourToolsLandscapePlate';
 import type { RoomId } from './StoryRoom';

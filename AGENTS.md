@@ -16,7 +16,7 @@ neuro-foundation-platform/
 │   ├── clinical/trial_simulator.py# Parametric Phase II/III CNS trial enrichment & power calculator
 │   └── api/server.py              # Hardened FastAPI server (singleton model cache, 25 MB HDF5 guard,
 │                                  # optional X-API-Key enterprise auth, zero-PHI audit_log.jsonl)
-├── apps/neuroflow-desk/           # React + Vite + Three.js + @mehtama1234/signal-desk-ui v0.5.0
+├── apps/neuroflow-desk/           # React + Vite + Three.js + house-ui v0.5.0
 │   └── src/components/            # 5 interactive rooms (Story, FieldGuide, Mechanism, Control, Decision)
 ├── dashboard/                     # Single-source JSON telemetry & provenance_registry.json
 ├── decks/                         # Generated HTML + PDF executive & architecture decks
@@ -45,9 +45,9 @@ neuro-foundation-platform/
    - **Strict One-Rust-Mark Restraint:** Reserve terracotta rust (`#9b4019` / `#9a4a22`) for **one focal element** per visual/slide.
 4. **Plain-English Clarity:**
    - Write in everyday words anyone without a neuroscience or AI background can understand. Avoid clichés and unexplained acronyms.
-5. **House kit (`vendor/house-kit/`):** The decks and booklet link the vendored house kit (tokens, self-hosted fonts, drawkit) from `site/house-kit/`; the app uses signal-desk-ui tokens. See `docs/house-style/README.md`. Figure evidence labels are exactly Measured, Simulated, Planning estimate, Assumed, Not known; "Illustrative" only for drawings.
+5. **House kit (`vendor/house-kit/`):** The decks and booklet link the vendored house kit (tokens, self-hosted fonts, drawkit) from `site/house-kit/`; the app uses house-ui tokens. See `docs/house-style/README.md`. Figure evidence labels are exactly Measured, Simulated, Planning estimate, Assumed, Not known; "Illustrative" only for drawings.
 6. **Signal Desk UI Chart Guards (`PictureDataError`):**
-   - `@mehtama1234/signal-desk-ui/charts` strictly validates invariants at runtime (e.g. `Dumbbell` bounds, `SankeyFlow` matching stage labels). Always verify with headless Playwright and assert `Page errors: 0`.
+   - `house-ui/charts` strictly validates invariants at runtime (e.g. `Dumbbell` bounds, `SankeyFlow` matching stage labels). Always verify with headless Playwright and assert `Page errors: 0`.
 
 ---
 
@@ -66,7 +66,7 @@ python scripts/build_architecture_deck.py
 python scripts/build_neuroflow_booklet.py
 
 cd apps/neuroflow-desk
-npm install --ignore-scripts   # Required on Windows due to signal-desk-ui case-sensitivity
+npm install --ignore-scripts   # Required on Windows due to house-ui case-sensitivity
 npm run build                  # Strict tsc --noEmit + Vite bundle
 
 cd ../..

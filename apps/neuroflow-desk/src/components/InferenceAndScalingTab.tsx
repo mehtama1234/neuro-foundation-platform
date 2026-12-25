@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent } from 'react';
-import { Badge, Button, ButtonRow, Card, StatusTag, Table } from '@mehtama1234/signal-desk-ui';
-import { LineChart } from '@mehtama1234/signal-desk-ui/charts';
+import { Badge, Button, ButtonRow, Card, StatusTag, Table } from 'house-ui';
+import { LineChart } from 'house-ui/charts';
 import { OPENNEURO, SCALING_LAWS } from '../data/telemetry';
 
 interface TopChannel {

@@ -6,7 +6,7 @@ import {
   StatStrip,
   StatusTag,
   StepChain,
-} from '@mehtama1234/signal-desk-ui';
+} from 'house-ui';
 import { TUNED } from '../data/derived';
 import { DS6545, REAL_BENCH, TELEMETRY } from '../data/telemetry';
 import { IsoCorticalFigure } from './IsoCorticalFigure';
@@ -202,7 +202,7 @@ export function LandingPage({ onEnterWorkbench }: LandingPageProps) {
               onEnterWorkbench('operator');
             }}
           >
-            Built natively on `@mehtama1234/signal-desk-ui` with Drawing Set Edition 52 restraint — warm paper
+            Built natively on `house-ui` with Drawing Set Edition 52 restraint — warm paper
             in light mode, 24px measurement grid in dark instrument mode, and zero decorative color noise.
           </Card>
         </div>

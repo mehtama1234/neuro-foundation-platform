@@ -242,7 +242,7 @@ def create_app():
     def health():
         return {
             "status": "ok",
-            "service": "neuroflow-signal-desk",
+            "service": "neuroflow-house-desk",
             "version": "1.1.0",
             "enterprise_auth_enabled": bool(os.environ.get("NEUROFLOW_API_KEY", "").strip()),
         }

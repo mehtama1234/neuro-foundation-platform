@@ -139,7 +139,7 @@ FIGURE_CSS = """
 """
 
 
-# The React app runs on signal-desk-ui's own tokens (src/tokens.css). Inside .nf-house this maps the house kit's
+# The React app runs on house-ui's own tokens (src/tokens.css). Inside .nf-house this maps the house kit's
 # drawing tokens onto them, so the drawing follows the app's light and dark themes with no second drawing.
 APP_TOKEN_MAP = """
 .nf-house{--card:var(--paper);--mute:var(--muted);--quiet:var(--muted);--face-top:var(--paper);--face-left:var(--sand);

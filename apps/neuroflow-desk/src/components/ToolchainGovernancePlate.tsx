@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, ButtonRow, Card } from '@mehtama1234/signal-desk-ui';
+import { Button, ButtonRow, Card } from 'house-ui';
 
 type StationId = 'lsl' | 'physics' | 'ddp' | 'prov' | 'api' | 'ui' | 'deck' | 'fda';
 
@@ -89,7 +89,7 @@ const STATIONS: Station[] = [
     status: 'VERIFIED',
     path: 'apps/neuroflow-desk/',
     cmd: 'npm run build && python scripts/build_public_site.py',
-    why: 'Unifies plain-English storytelling, 3D cortical visualization, live sensor QC, and trial economics on @mehtama1234/signal-desk-ui v0.5.0.',
+    why: 'Unifies plain-English storytelling, 3D cortical visualization, live sensor QC, and trial economics on house-ui v0.5.0.',
   },
   {
     id: 'deck',

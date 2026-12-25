@@ -1,6 +1,6 @@
-import { Button, ButtonRow, Card, StatStrip, StatusTag } from '@mehtama1234/signal-desk-ui';
-import { EvidenceKindMatrix } from '@mehtama1234/signal-desk-ui/charts';
-import { RevealPair } from '@mehtama1234/signal-desk-ui/story';
+import { Button, ButtonRow, Card, StatStrip, StatusTag } from 'house-ui';
+import { EvidenceKindMatrix } from 'house-ui/charts';
+import { RevealPair } from 'house-ui/story';
 import { PROVENANCE_REGISTRY } from '../data/provenance';
 import { DS6545, MULTIMODAL_ABLATION, REAL_BENCH, TELEMETRY } from '../data/telemetry';
 import { CrissCrossMoEPlate } from './CrissCrossMoEPlate';

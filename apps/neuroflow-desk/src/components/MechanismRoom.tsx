@@ -1,7 +1,7 @@
-import { Card, Table } from '@mehtama1234/signal-desk-ui';
-import { AdjacencyMatrix, BumpChart, ChartSyncProvider, ChordDiagram, DotPlot, Dumbbell, FalsifierGauge, LineChart, ParallelCoords, SankeyFlow, Scatter, ScoreRadar, SlopeChart } from '@mehtama1234/signal-desk-ui/charts';
-import { DataFlowTrace } from '@mehtama1234/signal-desk-ui/flow';
-import { ExplodedChain3D } from '@mehtama1234/signal-desk-ui/three';
+import { Card, Table } from 'house-ui';
+import { AdjacencyMatrix, BumpChart, ChartSyncProvider, ChordDiagram, DotPlot, Dumbbell, FalsifierGauge, LineChart, ParallelCoords, SankeyFlow, Scatter, ScoreRadar, SlopeChart } from 'house-ui/charts';
+import { DataFlowTrace } from 'house-ui/flow';
+import { ExplodedChain3D } from 'house-ui/three';
 import { SCALING_FULL_F1, TUNED } from '../data/derived';
 import { DS6545, MULTIMODAL_ABLATION, OPENNEURO, REAL_BENCH, SCALING_LAWS, TELEMETRY } from '../data/telemetry';
 import { NeurovascularDiagram } from './NeurovascularDiagram';
@@ -48,7 +48,7 @@ export function MechanismRoom() {
         <NeurovascularDiagram />
       </section>
 
-      {/* 1. Interactive 3D Exploded Chain (@mehtama1234/signal-desk-ui/three) */}
+      {/* 1. Interactive 3D Exploded Chain (house-ui/three) */}
       <section className="nf-section" style={{ marginTop: 24 }}>
         <SankeyFlow
           title="From Raw Optical Moments to Clean 3D Biomarker Space"
@@ -300,7 +300,7 @@ export function MechanismRoom() {
         />
       </section>
 
-      {/* 2. Interactive Live Tensor DataFlowTrace (@mehtama1234/signal-desk-ui/flow) */}
+      {/* 2. Interactive Live Tensor DataFlowTrace (house-ui/flow) */}
       <section className="nf-section">
         <div className="guide-sec-head">
           <span className="guide-sec-num">01</span>

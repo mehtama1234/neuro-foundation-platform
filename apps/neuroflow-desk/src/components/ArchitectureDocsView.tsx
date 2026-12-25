@@ -1,4 +1,4 @@
-import { Badge, Card, StatusTag, StepChain, Table } from '@mehtama1234/signal-desk-ui';
+import { Badge, Card, StatusTag, StepChain, Table } from 'house-ui';
 import { SCALING_FULL_F1, TUNED } from '../data/derived';
 
 interface ModuleRow {

@@ -119,4 +119,4 @@ flowchart LR
 | **Foundation Model** | `src/neuroflow/models/neuroflow_fm.py` | `NeuroFlowFM v0.2` (Criss-Cross Attention + Vectorized Top-2 Sparse MoE + Quad-Objective Pretraining). |
 | **Evaluation** | `src/neuroflow/eval/metrics.py` | Strict subject-disjoint splits, Shrout & Fleiss `ICC(2,1)`, MCI ROC-AUC & Brain-Age MAE linear probes. |
 | **Live API** | `src/neuroflow/api/server.py` | FastAPI endpoints for real-time DTOF physics, chromophore inversion, and unified telemetry. |
-| **Signal Desk UI** | `apps/neuroflow-desk/` | Production React 18 + TypeScript + Three.js app powered by `@mehtama1234/signal-desk-ui`. |
+| **Signal Desk UI** | `apps/neuroflow-desk/` | Production React 18 + TypeScript + Three.js app powered by `house-ui`. |

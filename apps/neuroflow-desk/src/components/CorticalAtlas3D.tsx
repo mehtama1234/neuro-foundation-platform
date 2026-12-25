@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Scene3D } from '@mehtama1234/signal-desk-ui/three';
-import { ChipGroup, Card, Badge, StatusTag } from '@mehtama1234/signal-desk-ui';
+import { Scene3D } from 'house-ui/three';
+import { ChipGroup, Card, Badge, StatusTag } from 'house-ui';
 import { OPENNEURO, TELEMETRY } from '../data/telemetry';
 
 type AtlasMode = 'both' | 'fnirs' | 'eeg' | 'openneuro';

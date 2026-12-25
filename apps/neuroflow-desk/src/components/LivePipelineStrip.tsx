@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Badge, Card, Icon } from '@mehtama1234/signal-desk-ui';
+import { Badge, Card, Icon } from 'house-ui';
 
 interface StageDef {
   id: string;

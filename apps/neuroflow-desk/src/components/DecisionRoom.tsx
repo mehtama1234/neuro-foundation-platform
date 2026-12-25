@@ -1,5 +1,5 @@
-import { Button, ButtonRow, Card, Table } from '@mehtama1234/signal-desk-ui';
-import { FanChart, Funnel, HeatGrid, StackedArea, TwoByTwo, Waterfall } from '@mehtama1234/signal-desk-ui/charts';
+import { Button, ButtonRow, Card, Table } from 'house-ui';
+import { FanChart, Funnel, HeatGrid, StackedArea, TwoByTwo, Waterfall } from 'house-ui/charts';
 import { TRIAL_SAVINGS_MODELLED } from '../data/derived';
 import { ArchitectureDocsView } from './ArchitectureDocsView';
 import { ClinicalTrialTab } from './ClinicalTrialTab';
