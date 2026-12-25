@@ -1,6 +1,6 @@
-import { Button, ButtonRow, Card, StatStrip, StatusTag } from '@mehtama1234/signal-desk-ui';
-import { EvidenceKindMatrix } from '@mehtama1234/signal-desk-ui/charts';
-import { RevealPair } from '@mehtama1234/signal-desk-ui/story';
+import { Button, ButtonRow, Card, StatStrip, StatusTag } from 'house-ui';
+import { EvidenceKindMatrix } from 'house-ui/charts';
+import { RevealPair } from 'house-ui/story';
 import { PROVENANCE_REGISTRY } from '../data/provenance';
 import { DS6545, MULTIMODAL_ABLATION, REAL_BENCH, TELEMETRY } from '../data/telemetry';
 import { CrissCrossMoEPlate } from './CrissCrossMoEPlate';
@@ -302,12 +302,12 @@ export function StoryRoom({ onNavigate, mode, onOpenProvenance }: StoryRoomProps
           </Card>
         </div>
       </section>
-      {/* Signal Desk Board Component: EvidenceKindMatrix (Areas × Evidence Kinds, unranked) */}
+      {/* House Desk Board Component: EvidenceKindMatrix (Areas × Evidence Kinds, unranked) */}
       <section className="nf-section">
         <div className="guide-sec-head">
           <span className="guide-sec-num">03</span>
           <div>
-            <div className="guide-sheet-eyebrow">Signal Desk Board · Evidence Kind Matrix (Unranked)</div>
+            <div className="guide-sheet-eyebrow">House Desk Board · Evidence Kind Matrix (Unranked)</div>
             <h2 className="guide-sec-title">Every claim sorted by how we know it — public data, model reading, or estimate</h2>
           </div>
         </div>

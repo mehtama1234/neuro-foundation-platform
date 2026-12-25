@@ -21,11 +21,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Verify TypeScript & Vite build (when signal-desk-ui is available)
+      - name: Verify TypeScript & Vite build (when house-ui is available)
         working-directory: apps/neuroflow-desk
         run: |
-          if [ -d "../../../signal-desk-ui" ]; then
+          if [ -d "../../../house-ui" ]; then
             npm install && npm run build
           else
-            echo "Skipping local file: signal-desk-ui build in standalone checkout"
+            echo "Skipping local file: house-ui build in standalone checkout"
           fi

@@ -1,6 +1,6 @@
 # NeuroFlow Platform — End-to-End System Architecture
 
-This document defines the complete 5-layer architecture of **NeuroFlow Platform (`v0.2`)**—from picosecond photon physics and OpenNeuro `.snirf` ingestion through `NeuroFlow-FM` multimodal pretraining, strict subject-disjoint biomarker evaluation, and the React + Three.js **Signal Desk UI**.
+This document defines the complete 5-layer architecture of **NeuroFlow Platform (`v0.2`)**—from picosecond photon physics and OpenNeuro `.snirf` ingestion through `NeuroFlow-FM` multimodal pretraining, strict subject-disjoint biomarker evaluation, and the React + Three.js **House Desk UI**.
 
 ---
 
@@ -33,9 +33,9 @@ flowchart TD
         D3["Frozen Linear Probes: MCI ROC-AUC, Brain-Age MAE, 3-Class Task Decoding"]
     end
 
-    subgraph L5["Layer 5: NeuroFlow Signal Desk (React + Three.js + FastAPI)"]
+    subgraph L5["Layer 5: NeuroFlow House Desk (React + Three.js + FastAPI)"]
         E1["FastAPI Optical Physics & Telemetry API (/api/physics/dtof, /api/telemetry)"]
-        E2["Signal Desk UI: WebGL 3D MNI Atlas, Dumbbell ICC, FalsifierGauge, Live DTOF Lab"]
+        E2["House Desk UI: WebGL 3D MNI Atlas, Dumbbell ICC, FalsifierGauge, Live DTOF Lab"]
     end
 
     A1 --> A2 --> B1
@@ -93,7 +93,7 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-    Browser["User Browser (NeuroFlow Signal Desk)"]
+    Browser["User Browser (NeuroFlow House Desk)"]
     Static["Static Vite Production Bundle (apps/neuroflow-desk/dist)"]
     Three["Lazy-Loaded Three.js WebGL Cortical Atlas (Scene3D)"]
     API["FastAPI Backend (src/neuroflow/api/server.py :8008)"]
@@ -119,4 +119,4 @@ flowchart LR
 | **Foundation Model** | `src/neuroflow/models/neuroflow_fm.py` | `NeuroFlowFM v0.2` (Criss-Cross Attention + Vectorized Top-2 Sparse MoE + Quad-Objective Pretraining). |
 | **Evaluation** | `src/neuroflow/eval/metrics.py` | Strict subject-disjoint splits, Shrout & Fleiss `ICC(2,1)`, MCI ROC-AUC & Brain-Age MAE linear probes. |
 | **Live API** | `src/neuroflow/api/server.py` | FastAPI endpoints for real-time DTOF physics, chromophore inversion, and unified telemetry. |
-| **Signal Desk UI** | `apps/neuroflow-desk/` | Production React 18 + TypeScript + Three.js app powered by `@mehtama1234/signal-desk-ui`. |
+| **House Desk UI** | `apps/neuroflow-desk/` | Production React 18 + TypeScript + Three.js app powered by `house-ui`. |

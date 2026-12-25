@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Card, KeyFigure, StatStrip, StatusTag } from '@mehtama1234/signal-desk-ui';
-import { Dumbbell } from '@mehtama1234/signal-desk-ui/charts';
+import { Card, KeyFigure, StatStrip, StatusTag } from 'house-ui';
+import { Dumbbell } from 'house-ui/charts';
 
 function reqNPerArm(d: number): number {
   const safeD = Math.max(Math.abs(d), 0.05);

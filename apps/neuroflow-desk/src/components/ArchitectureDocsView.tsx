@@ -1,4 +1,4 @@
-import { Badge, Card, StatusTag, StepChain, Table } from '@mehtama1234/signal-desk-ui';
+import { Badge, Card, StatusTag, StepChain, Table } from 'house-ui';
 import { SCALING_FULL_F1, TUNED } from '../data/derived';
 
 interface ModuleRow {
@@ -46,9 +46,9 @@ const MODULES: ModuleRow[] = [
     status: 'Verified',
   },
   {
-    layer: 'L5 · Live API & Signal Desk',
+    layer: 'L5 · Live API & House Desk',
     path: 'src/neuroflow/api/server.py + apps/neuroflow-desk/',
-    responsibility: 'FastAPI optical physics, /api/infer/snirf checkpoint inference, WebSocket /ws/stream playback, React + Three.js Signal Desk UI.',
+    responsibility: 'FastAPI optical physics, /api/infer/snirf checkpoint inference, WebSocket /ws/stream playback, React + Three.js House Desk UI.',
     status: 'Production Built',
   },
 ];
@@ -91,7 +91,7 @@ export function ArchitectureDocsView() {
               kind: 'reading',
             },
             {
-              title: 'L5 · Signal Desk Command Center',
+              title: 'L5 · House Desk Command Center',
               text: 'WebGL 3D MNI atlas, live WebSocket /ws/stream operator console, .snirf dropzone, and explicit scientific boundaries.',
               kind: 'decides',
             },

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Badge, Button, ButtonRow, Card, StatusTag, Table } from '@mehtama1234/signal-desk-ui';
+import { Badge, Button, ButtonRow, Card, StatusTag, Table } from 'house-ui';
 import { LIVE_TRACE, MULTIMODAL_ABLATION } from '../data/telemetry';
 
 interface AblationRow {

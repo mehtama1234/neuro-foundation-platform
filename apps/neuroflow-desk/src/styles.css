@@ -1,6 +1,6 @@
-/* House-style design layer ("Shown working") for NeuroFlow Signal Desk */
+/* House-style design layer ("Shown working") for NeuroFlow House Desk */
 :root {
-  /* House style: the old guide token names now point at signal-desk-ui's tokens (src/tokens.css),
+  /* House style: the old guide token names now point at house-ui's tokens (src/tokens.css),
      which change with data-theme (research-light / research-dark). No colour is defined here. */
   --guide-page: var(--page);
   --guide-paper: var(--paper);

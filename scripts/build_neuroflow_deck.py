@@ -720,7 +720,7 @@ def stage_slide_12() -> str:
     h.append(t(776, 86, "OPEN RESEARCH COMMUNITY &amp; BENCHMARKS", 14, RUST, 700, ls=1.8))
     h.append(t(776, 122, "Verify Every Number · Contribute Recordings", 26, INK, 700))
     com = [
-        "100% open MIT code, physics solver, and Signal Desk UI",
+        "100% open MIT code, physics solver, and House Desk UI",
         "Live OpenNeuro benchmarks (ds005927, ds006545, ds004514)",
         "1-click interactive web console + .snirf browser uploader",
         "Public benchmark leaderboard &amp; reproducible PyTorch DDP trainer",
@@ -829,7 +829,7 @@ SLIDES = [
         "stage": stage_slide_9,
         "work": "Pairs 1.5–2.2 cm cortical oxygen depth with millisecond dry EEG in under 5 minutes of setup.",
         "pay": "Unlocks thousands of clinic visits per year instead of 30-person hospital MRI studies.",
-        "src": "Plain-English Field Guide · live at #guide in the NeuroFlow Signal Desk",
+        "src": "Plain-English Field Guide · live at #guide in the NeuroFlow House Desk",
     },
     {
         "step": "future",
@@ -860,7 +860,7 @@ SLIDES = [
         "a": "Private VPC Docker deployment with API keys and audit logs for enterprises; open MIT code and benchmarks for researchers.",
         "why": "Open science builds trust and data velocity; enterprise security and honest clinical gates make hospitals comfortable.",
         "stage": stage_slide_12,
-        "work": "19/19 automated tests passing, hardened FastAPI runtime, live Signal Desk UI, and 6-chapter whitepaper PDF.",
+        "work": "19/19 automated tests passing, hardened FastAPI runtime, live House Desk UI, and 6-chapter whitepaper PDF.",
         "pay": "Ready today for pilot partnerships with pharma CROs, specialty clinics, and open neuroimaging labs.",
         "src": "github.com/mehtama1234/neuro-foundation-platform · mehtama1234.github.io/neuro-foundation-platform/",
     },
@@ -949,7 +949,7 @@ SVG_DEFS = """<svg width="0" height="0" style="position:absolute">
 HTML_HEAD = (
     shell.head("NeuroFlow Platform — Hand-Crafted Illustrated Deck (Style)", SLIDE_CSS)
     + SVG_DEFS
-    + shell.bar([("../", "← Signal Desk"), ("../booklet/", "Whitepaper Booklet ↗")],
+    + shell.bar([("../", "← House Desk"), ("../booklet/", "Whitepaper Booklet ↗")],
                 "SLIDE 01 / 12 · NeuroFlow Platform (Hand-Crafted SVG Edition)", "neuroflow_deck.pdf", heading="NeuroFlow Platform — Hand-Crafted Illustrated Deck")
 )
 

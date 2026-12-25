@@ -1,13 +1,13 @@
 # House style: what changed and why
 
-The public pages now use the house kit from `signal-desk-ui`.
+The public pages now use the house kit from `house-ui`.
 The words, numbers and research content are unchanged.
 
 ## What people see
 
 | Page | Before | After |
 |---|---|---|
-| `/` Signal Desk app | Paper look on its own copy of the colours; ignored the reader's dark setting; many labels at 11–13 px; toggles 27 px tall | Colours from signal-desk-ui tokens; follows the reader's light or dark setting; text 14 px or more; targets 44 px or more; FIG. 1 drawing in the Story room |
+| `/` House Desk app | Paper look on its own copy of the colours; ignored the reader's dark setting; many labels at 11–13 px; toggles 27 px tall | Colours from house-ui tokens; follows the reader's light or dark setting; text 14 px or more; targets 44 px or more; FIG. 1 drawing in the Story room |
 | `/deck/` investor deck | Fonts from an outside server; slides pushed off the right edge (sideways scroll at 1440 and 390); 24 px controls | Self-hosted fonts; slides scale inside the column; dark app bar with 44 px controls; slide 5 draws the real stability chart |
 | `/architecture-deck/` | Same shell problems as the investor deck | Same shell as the investor deck |
 | `/booklet/` whitepaper | Fonts from an outside server; floating buttons over the text; tables scrolled sideways on a phone; no dark mode | Kit tokens and fonts; dark app bar; tables stack on a phone; follows dark mode; FIG. 1 and FIG. 2 |
@@ -16,7 +16,7 @@ Before and after screenshots, 1440 and 390, light and dark: `before-after-*.jpg`
 
 ## Three directions per key page, and the pick
 
-**Signal Desk app, Story room**
+**House Desk app, Story room**
 1. Rebuild the first screen as a kit board (app bar, "you are here" strip, side panel).
 2. Keep the layout; move every colour onto kit tokens; add one isometric drawing of the system under the answer sheet.
 3. Replace the answer sheet with a count row of display figures.

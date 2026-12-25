@@ -60,7 +60,7 @@ def build() -> None:
 <link rel="stylesheet" href="../house-kit/components.css" />
 <link rel="stylesheet" href="../house-kit/drawkit/drawkit.css" />
 <style>
-  /* House style (signal-desk-ui house kit): tokens only, light and dark from the reader's setting. */
+  /* House style (house-ui house kit): tokens only, light and dark from the reader's setting. */
   @page {{ size: letter; margin: 0.75in 0.8in; }}
   body {{ padding: 0 0 var(--s6); }}
   .hk-appbar {{
@@ -168,7 +168,7 @@ def build() -> None:
   <header class="hk-appbar">
     <nav class="hk-appbar__in" aria-label="NeuroFlow pages">
       <span class="hk-appbar__brand">NeuroFlow</span>
-      <a href="../">← Signal Desk</a>
+      <a href="../">← House Desk</a>
       <a href="../deck/">12-Slide Deck ↗</a>
       <a href="neuroflow_booklet.pdf" download>Download PDF ↓</a>
       <button type="button" onclick="window.print()">Print</button>
@@ -233,7 +233,7 @@ def build() -> None:
     <h2>2. Single-Source Provenance Ledger (Every Claim &amp; Its Honest Limit)</h2>
     <p>
       Every figure below is generated automatically from <code>dashboard/provenance_registry.json</code> — the
-      exact same file served by <code>GET /api/provenance</code> and rendered inside the Signal Desk web app.
+      exact same file served by <code>GET /api/provenance</code> and rendered inside the House Desk web app.
     </p>
     <table>
       <thead>

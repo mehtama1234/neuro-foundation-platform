@@ -32,7 +32,7 @@ LAYERS = [
     ("2", "Physics Cleanup", "splits brain light from heartbeat"),
     ("3", "3D Brain AI", "scores in 42 ms"),
     ("4", "Safe Web API", "checks file size and API key"),
-    ("5", "Signal Desk UI", "charts, decks and booklet"),
+    ("5", "House Desk UI", "charts, decks and booklet"),
 ]
 FOCUS_LAYER = 2  # zero-based: the AI layer, the same focus the architecture deck gives it
 
@@ -139,7 +139,7 @@ FIGURE_CSS = """
 """
 
 
-# The React app runs on signal-desk-ui's own tokens (src/tokens.css). Inside .nf-house this maps the house kit's
+# The React app runs on house-ui's own tokens (src/tokens.css). Inside .nf-house this maps the house kit's
 # drawing tokens onto them, so the drawing follows the app's light and dark themes with no second drawing.
 APP_TOKEN_MAP = """
 .nf-house{--card:var(--paper);--mute:var(--muted);--quiet:var(--muted);--face-top:var(--paper);--face-left:var(--sand);

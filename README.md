@@ -1,14 +1,14 @@
 # NeuroFlow Platform (`v1.1`)
 
-**End-to-End Multimodal TD-fNIRS + EEG Brain Foundation Model, Optical Physics Engine, Real OpenNeuro Kernel Flow 2 Benchmarks, Hardened FastAPI Runtime, and Interactive Signal Desk UI.**
+**End-to-End Multimodal TD-fNIRS + EEG Brain Foundation Model, Optical Physics Engine, Real OpenNeuro Kernel Flow 2 Benchmarks, Hardened FastAPI Runtime, and Interactive House Desk UI.**
 
-- **Live Signal Desk App:** [https://mehtama1234.github.io/neuro-foundation-platform/](https://mehtama1234.github.io/neuro-foundation-platform/)
+- **Live House Desk App:** [https://mehtama1234.github.io/neuro-foundation-platform/](https://mehtama1234.github.io/neuro-foundation-platform/)
 - **12-Slide Investor & Product Deck (+ PDF):** [https://mehtama1234.github.io/neuro-foundation-platform/deck/](https://mehtama1234.github.io/neuro-foundation-platform/deck/)
 - **8-Slide Architecture & System Design Deck (+ PDF):** [https://mehtama1234.github.io/neuro-foundation-platform/architecture-deck/](https://mehtama1234.github.io/neuro-foundation-platform/architecture-deck/)
 - **6-Chapter Executive Whitepaper (+ PDF):** [https://mehtama1234.github.io/neuro-foundation-platform/booklet/](https://mehtama1234.github.io/neuro-foundation-platform/booklet/)
 - **Agent-Ready Operating Guide:** [`AGENTS.md`](AGENTS.md)
 
-> Inspired by the measurement physics of **Kernel Flow / Flow 2e** (picosecond Time-Domain fNIRS + active dry EEG) and 2024–2026 brain foundation architectures (**CBraMod**, **Brain-OF**, **LaBraM**, **NeurIPT**, and the 67-dataset MNI corpus `arXiv:2610.40277`). Built with `@mehtama1234/signal-desk-ui` (`v0.5.0`) and editorial standards.
+> Inspired by the measurement physics of **Kernel Flow / Flow 2e** (picosecond Time-Domain fNIRS + active dry EEG) and 2024–2026 brain foundation architectures (**CBraMod**, **Brain-OF**, **LaBraM**, **NeurIPT**, and the 67-dataset MNI corpus `arXiv:2610.40277`). Built with `house-ui` (`v0.5.0`) and editorial standards.
 
 ---
 
@@ -56,7 +56,7 @@ uv run python scripts/build_neuroflow_deck.py
 uv run python scripts/build_neuroflow_booklet.py
 ```
 
-### 2. NeuroFlow Signal Desk Frontend (React + Three.js + `@mehtama1234/signal-desk-ui`)
+### 2. NeuroFlow House Desk Frontend (React + Three.js + `house-ui`)
 ```powershell
 cd apps/neuroflow-desk
 npm install --ignore-scripts
@@ -68,7 +68,7 @@ python scripts/build_public_site.py
 
 ### 3. Production FastAPI Runtime (Docker or Local)
 ```powershell
-docker compose up --build                     # Hardened FastAPI + static Signal Desk
+docker compose up --build                     # Hardened FastAPI + static House Desk
 # Or locally:
 uv run uvicorn neuroflow.api.server:app --port 8008 --reload
 ```

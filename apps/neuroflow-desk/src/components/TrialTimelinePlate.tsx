@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card } from '@mehtama1234/signal-desk-ui';
+import { Card } from 'house-ui';
 
 type Lens = 'patient' | 'pharma';
 
