@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@mehtama1234/signal-desk-ui/fonts.css';
-import '@mehtama1234/signal-desk-ui/style.css';
+import 'house-ui/fonts.css';
+import 'house-ui/style.css';
 import '@fontsource/inter-tight/400.css';
 import '@fontsource/inter-tight/500.css';
 import '@fontsource/inter-tight/600.css';

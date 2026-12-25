@@ -16,7 +16,7 @@ Built directly around your verified engineering & scientific artifacts in `neuro
 > - **Multimodal HRF Alignment & Ablation:** Factorized Criss-Cross Spatial-Temporal Attention (CBraMod) + Shared/Routed Sparse MoE (Brain-OF) with HRF-lagged `EEG(t) ↔ TD-fNIRS(t + 4s)` InfoNCE outperformed both unimodal baselines across every unseen-subject metric (`1.000` MCI AUC, `13.07 yr` Brain-Age MAE vs `17.73` EEG-only / `22.22` fNIRS-only).
 > - **Real Human Scaling (`ds005927`):** Monotonic masked time-frequency recon scaling (`1.245 → 0.925`) with `50.0%` accuracy / `0.566` Macro-F1 (chance `33.3%`) on strictly held-out chronological 3-class blocks.
 >
-> Repo & live interactive Signal Desk demo: `[GITHUB_REPO_URL]` | `[LIVE_DEMO_URL]`  
+> Repo & live interactive House Desk demo: `[GITHUB_REPO_URL]` | `[LIVE_DEMO_URL]`  
 > Technical 1-page memo: `docs/KERNEL_RESEARCH_MEMO.md`
 >
 > I’d love to share a 5-minute walkthrough and discuss how I can contribute to Kernel’s AI Research team.

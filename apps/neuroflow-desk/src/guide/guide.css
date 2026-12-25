@@ -1,4 +1,4 @@
-/* Screen layout for the ported screens, scoped to .s2v. Colours come from signal-desk-ui tokens via the --x-* aliases. */
+/* Screen layout for the ported screens, scoped to .s2v. Colours come from house-ui tokens via the --x-* aliases. */
 :root{--x-page:var(--page);--x-paper:var(--paper);--x-sand:var(--sand);--x-line:var(--line);--x-ink:var(--ink);--x-mute:var(--muted);--x-rust:var(--rust);--x-esp:var(--espresso);--x-peach:var(--peach)}
 .s2v,.s2v *{box-sizing:border-box;min-width:0}
 

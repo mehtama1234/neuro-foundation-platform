@@ -2,7 +2,7 @@
 
 Reads all verified JSON outputs under `dashboard/` and writes:
 - `dashboard/provenance_registry.json` (served by FastAPI `GET /api/provenance`)
-- `apps/neuroflow-desk/src/data/provenance.ts` (bundled into static Signal Desk UI)
+- `apps/neuroflow-desk/src/data/provenance.ts` (bundled into static House Desk UI)
 """
 
 from __future__ import annotations

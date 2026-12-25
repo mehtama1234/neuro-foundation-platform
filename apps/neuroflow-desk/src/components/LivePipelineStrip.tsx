@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Badge, Card, Icon } from '@mehtama1234/signal-desk-ui';
+import { Badge, Card, Icon } from 'house-ui';
 
 interface StageDef {
   id: string;
@@ -52,7 +52,7 @@ const STAGES: StageDef[] = [
     label: 'Biomarker Emit',
     ms: 4,
     trigger: 'WebSocket JSON broadcast',
-    detail: 'Streams live Trait stability, attention weights, and QC flags over /ws/stream to the Signal Desk.',
+    detail: 'Streams live Trait stability, attention weights, and QC flags over /ws/stream to the House Desk.',
   },
 ];
 

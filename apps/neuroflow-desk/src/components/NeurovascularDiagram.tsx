@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Card } from '@mehtama1234/signal-desk-ui';
+import { Card } from 'house-ui';
 
 /**
  * Bespoke Interactive SVG Visual Explainer: Neurovascular Coupling & +4.5s HRF Alignment.

@@ -86,7 +86,7 @@ def s1_system_map() -> str:
         ("LAYER 2", "Physics Cleanup", "dtof.py + qc", "Splits deep brain light", "from scalp heartbeat", False),
         ("LAYER 3", "3D Brain AI", "neuroflow_fm.py", "Maps to 3D brain grid", "and scores in 42 ms", True),
         ("LAYER 4", "Safe Web API", "server.py", "Caches model, checks", "file size &amp; API key", False),
-        ("LAYER 5", "Signal Desk UI", "apps/neuroflow-desk", "Interactive 3D charts,", "decks &amp; PDF booklet", False),
+        ("LAYER 5", "House Desk UI", "apps/neuroflow-desk", "Interactive 3D charts,", "decks &amp; PDF booklet", False),
     ]
     for i, (k, title, file, l1, l2, focal) in enumerate(layers):
         x = i * 296
@@ -332,7 +332,7 @@ def s7_one_ledger() -> str:
     h.append(t(160, 272, "in one single file", 15, MUTE, 500, "middle"))
 
     targets = [
-        (56, "Signal Desk Web App", "Answer Sheet &amp; Drawers"),
+        (56, "House Desk Web App", "Answer Sheet &amp; Drawers"),
         (152, "FastAPI /api/provenance", "Live JSON endpoint"),
         (248, "12-Slide &amp; 8-Slide Decks", "Auto-synced metrics"),
         (344, "6-Chapter Whitepaper", "Zero-drift print PDF"),
@@ -531,7 +531,7 @@ SLIDE_CSS = r"""
 
 HTML_HEAD = (
     shell.head("NeuroFlow Platform — Architecture &amp; System Design Deck (Plain English)", SLIDE_CSS)
-    + shell.bar([("../", "← Signal Desk"), ("../deck/", "12-Slide Investor Deck ↗"), ("../booklet/", "Whitepaper ↗")],
+    + shell.bar([("../", "← House Desk"), ("../deck/", "12-Slide Investor Deck ↗"), ("../booklet/", "Whitepaper ↗")],
                 "SLIDE 01 / 08 · Architecture &amp; System Design Deck", "neuroflow_architecture_deck.pdf", heading="NeuroFlow Platform — Architecture &amp; System Design Deck")
 )
 

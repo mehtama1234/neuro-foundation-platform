@@ -1,7 +1,7 @@
 """Assemble unified static public site (`site/`) for GitHub Pages / Vercel deployment.
 
 Combines:
-- `/`        -> Full React + Three.js NeuroFlow Signal Desk (`apps/neuroflow-desk/dist`)
+- `/`        -> Full React + Three.js NeuroFlow House Desk (`apps/neuroflow-desk/dist`)
 - `/deck/`   -> Edition 52 10-Slide Executive Deck (`decks/neuroflow_deck.html`)
 - `/booklet/` -> Print-Calibrated Whitepaper Booklet + SVG Figures (`docs/neuroflow_booklet.html`)
 """

@@ -1,4 +1,4 @@
-"""NeuroFlow Signal Desk Live API (FastAPI) for real-time optical physics & telemetry."""
+"""NeuroFlow House Desk Live API (FastAPI) for real-time optical physics & telemetry."""
 
 from __future__ import annotations
 
@@ -229,7 +229,7 @@ def create_app():
     if FastAPI is None:
         raise RuntimeError("Install fastapi and uvicorn to run the live API: `uv add fastapi uvicorn`")
 
-    app = FastAPI(title="NeuroFlow Signal Desk API", version="0.2.0")
+    app = FastAPI(title="NeuroFlow House Desk API", version="0.2.0")
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["*"],
@@ -242,7 +242,7 @@ def create_app():
     def health():
         return {
             "status": "ok",
-            "service": "neuroflow-signal-desk",
+            "service": "neuroflow-house-desk",
             "version": "1.1.0",
             "enterprise_auth_enabled": bool(os.environ.get("NEUROFLOW_API_KEY", "").strip()),
         }

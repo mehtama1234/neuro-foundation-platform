@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, ButtonRow, Card } from '@mehtama1234/signal-desk-ui';
+import { Button, ButtonRow, Card } from 'house-ui';
 
 type StationId = 'lsl' | 'physics' | 'ddp' | 'prov' | 'api' | 'ui' | 'deck' | 'fda';
 
@@ -82,14 +82,14 @@ const STATIONS: Station[] = [
   {
     id: 'ui',
     num: '06',
-    short: 'Signal Desk UI',
+    short: 'House Desk UI',
     row: 1,
     col: 1,
-    name: '4-Room Interactive Signal Desk Platform',
+    name: '4-Room Interactive House Desk Platform',
     status: 'VERIFIED',
     path: 'apps/neuroflow-desk/',
     cmd: 'npm run build && python scripts/build_public_site.py',
-    why: 'Unifies plain-English storytelling, 3D cortical visualization, live sensor QC, and trial economics on @mehtama1234/signal-desk-ui v0.5.0.',
+    why: 'Unifies plain-English storytelling, 3D cortical visualization, live sensor QC, and trial economics on house-ui v0.5.0.',
   },
   {
     id: 'deck',
@@ -154,7 +154,7 @@ export function ToolchainGovernancePlate() {
         viewBox="0 0 760 236"
         style={{ width: '100%', height: 'auto', display: 'block' }}
         role="img"
-        aria-label="Eight-station end-to-end NeuroFlow toolchain from LSL hardware bridge through PyTorch DDP and Signal Desk UI to FDA clinical gate"
+        aria-label="Eight-station end-to-end NeuroFlow toolchain from LSL hardware bridge through PyTorch DDP and House Desk UI to FDA clinical gate"
       >
         {/* Row labels */}
         <text x="24" y="20" fontSize="9.5" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontWeight="700" fill="var(--guide-mute)">

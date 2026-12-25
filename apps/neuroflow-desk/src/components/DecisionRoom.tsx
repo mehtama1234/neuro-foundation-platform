@@ -1,5 +1,5 @@
-import { Button, ButtonRow, Card, Table } from '@mehtama1234/signal-desk-ui';
-import { FanChart, Funnel, HeatGrid, StackedArea, TwoByTwo, Waterfall } from '@mehtama1234/signal-desk-ui/charts';
+import { Button, ButtonRow, Card, Table } from 'house-ui';
+import { FanChart, Funnel, HeatGrid, StackedArea, TwoByTwo, Waterfall } from 'house-ui/charts';
 import { TRIAL_SAVINGS_MODELLED } from '../data/derived';
 import { ArchitectureDocsView } from './ArchitectureDocsView';
 import { ClinicalTrialTab } from './ClinicalTrialTab';
@@ -98,7 +98,7 @@ export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
 
       <ClinicalTrialTab />
 
-      {/* Signal Desk VzHOP FanChart: Measured OpenNeuro Milestones -> Prospective Clinical Uncertainty Fan */}
+      {/* House Desk VzHOP FanChart: Measured OpenNeuro Milestones -> Prospective Clinical Uncertainty Fan */}
       <FanChart
         title="Biomarker Stability Forecast: Measured Benchmarks → Clinical Trial Horizon"
         subtitle="Measured open-source milestones on the left; prospective clinical horizons widen into 50% and 90% uncertainty bands — click to draw single plausible outcomes"
@@ -183,7 +183,7 @@ export function DecisionRoom({ mode, onOpenProvenance }: DecisionRoomProps) {
         source="Measured OpenNeuro archives (2024–2026) + planned H100 DDP clinical scaling roadmap (2027–2028)"
       />
 
-      {/* Signal Desk Board Charts: Cost Bridge Waterfall + Honest Cohort Funnel */}
+      {/* House Desk Board Charts: Cost Bridge Waterfall + Honest Cohort Funnel */}
       <div className="nf-grid-2">
         <Waterfall
           build="from-whole"

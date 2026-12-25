@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BoundaryNote, Icon, ProvenanceLine } from '@mehtama1234/signal-desk-ui';
+import { BoundaryNote, Icon, ProvenanceLine } from 'house-ui';
 import { CommandBar, type CommandItem } from './components/CommandBar';
 import { ControlRoom } from './components/ControlRoom';
 import { DecisionRoom } from './components/DecisionRoom';
@@ -112,7 +112,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    // The kit's own theme names, so signal-desk-ui's light and dark tokens drive every colour.
+    // The kit's own theme names, so house-ui's light and dark tokens drive every colour.
     document.documentElement.dataset.theme = theme === 'dark' ? 'research-dark' : 'research-light';
   }, [theme]);
 

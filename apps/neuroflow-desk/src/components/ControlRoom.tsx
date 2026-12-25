@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Badge, Card, ChipGroup, StatusTag } from '@mehtama1234/signal-desk-ui';
-import { BarChart, Beeswarm, Bullet, CalendarHeat, Treemap } from '@mehtama1234/signal-desk-ui/charts';
+import { Badge, Card, ChipGroup, StatusTag } from 'house-ui';
+import { BarChart, Beeswarm, Bullet, CalendarHeat, Treemap } from 'house-ui/charts';
 import { LIVE_TRACE, OPENNEURO } from '../data/telemetry';
 import { CorticalAtlas3D } from './CorticalAtlas3D';
 import { CorticalTopomapSVG } from './CorticalTopomapSVG';

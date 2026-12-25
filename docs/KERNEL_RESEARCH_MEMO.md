@@ -6,7 +6,7 @@
 ---
 
 ## Executive Thesis
-Kernel’s 100,000-hour multimodal TD-fNIRS + EEG dataset represents a **~50× scale advantage** over the entire combined 67-dataset public fNIRS corpus (1,955 hours, `arXiv:2610.40277`) on a single standardized, depth-resolved sensor geometry. To explore the hardest scientific bottlenecks in turning raw Flow 2 / Flow 2e streams into FDA-grade clinical biomarkers (Brain Age, MCI, depression treatment response), I built **NeuroFlow Platform (`v0.2`)** end-to-end from measurement physics to a live Signal Desk UI and benchmarked it directly on **2.23 GB of Kernel’s public OpenNeuro Flow 2 `.snirf` recordings**.
+Kernel’s 100,000-hour multimodal TD-fNIRS + EEG dataset represents a **~50× scale advantage** over the entire combined 67-dataset public fNIRS corpus (1,955 hours, `arXiv:2610.40277`) on a single standardized, depth-resolved sensor geometry. To explore the hardest scientific bottlenecks in turning raw Flow 2 / Flow 2e streams into FDA-grade clinical biomarkers (Brain Age, MCI, depression treatment response), I built **NeuroFlow Platform (`v0.2`)** end-to-end from measurement physics to a live House Desk UI and benchmarked it directly on **2.23 GB of Kernel’s public OpenNeuro Flow 2 `.snirf` recordings**.
 
 ## Three Concrete Engineering & Scientific Findings
 1. **Solving the Longitudinal $\text{ICC}(2,1)$ Bottleneck via Subject-Balanced Trait/State Disentanglement:**
@@ -19,5 +19,5 @@ Kernel’s 100,000-hour multimodal TD-fNIRS + EEG dataset represents a **~50× s
 
 ## Production Stack & Live Artifacts
 - **Physics & Data:** Analytical semi-infinite DTOF Green's function ($m_0, m_1, m_2$, 690/850 nm inversion, double-gamma HRF), native HDF5 `.snirf` + Welch cardiac-SNR QC, BIDS-EEG 10–20 MNI loader, and 67-dataset MNI adapter (`arXiv:2610.40277`).
-- **Live Platform & UI:** FastAPI real-time physics, WebSocket `/ws/stream` cortical playback, and `.snirf` inference API paired with a React + TypeScript + Three.js **Signal Desk UI** (`apps/neuroflow-desk/`).
+- **Live Platform & UI:** FastAPI real-time physics, WebSocket `/ws/stream` cortical playback, and `.snirf` inference API paired with a React + TypeScript + Three.js **House Desk UI** (`apps/neuroflow-desk/`).
 - **Rigor:** 100% reproducible (`uv sync && uv run pytest -v`), GitHub Actions CI, strict subject-disjoint splits, and explicit epistemic boundaries on every chart.

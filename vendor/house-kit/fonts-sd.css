@@ -1,5 +1,5 @@
-/* Self-hosted Signal Desk faces used inside the fixed 1600 x 900 slides (SIL Open Font Licence, licences in fonts/),
-   copied from signal-desk-ui src/fonts.css. No outside font request is made. */
+/* Self-hosted House Desk faces used inside the fixed 1600 x 900 slides (SIL Open Font Licence, licences in fonts/),
+   copied from house-ui src/fonts.css. No outside font request is made. */
 @font-face{font-family:'Fraunces';src:url('fonts/fraunces-normal.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
 @font-face{font-family:'Fraunces';src:url('fonts/fraunces-italic.woff2') format('woff2');font-weight:300 700;font-style:italic;font-display:swap}
 @font-face{font-family:'IBM Plex Sans Condensed';src:url('fonts/plex-condensed-500.woff2') format('woff2');font-weight:400 500;font-style:normal;font-display:swap}
